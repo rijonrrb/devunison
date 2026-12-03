@@ -10,6 +10,7 @@
   --text: #e7edf5;
   --muted: #9aa9bd;
   --accent: #75d2ff;
+  --accent-foreground: #0b2435;
   --active: #1e3446;
   --shadow: rgba(0, 0, 0, 0.18);
 }
@@ -23,6 +24,7 @@
   --text: #162336;
   --muted: #56687d;
   --accent: #12628e;
+  --accent-foreground: #fff;
   --active: #e1effa;
   --shadow: rgba(17, 37, 59, 0.07);
 }
@@ -38,6 +40,7 @@
     --text: #162336;
     --muted: #56687d;
     --accent: #12628e;
+    --accent-foreground: #fff;
     --active: #e1effa;
     --shadow: rgba(17, 37, 59, 0.07);
   }
@@ -373,7 +376,7 @@ h1 {
   border: 1px solid var(--accent);
   border-radius: 5px;
   background: var(--accent);
-  color: #0b2435;
+  color: var(--accent-foreground);
   font-weight: 650;
   padding: 9px 12px;
   font-size: 12px;
@@ -389,9 +392,6 @@ h1 {
 .primary:hover,
 .secondary:hover {
   filter: brightness(0.92);
-}
-:root[data-theme="light"] .primary {
-  color: #fff;
 }
 .hero-graphic {
   position: relative;
