@@ -39,3 +39,6 @@ Windows-first foundation completed and verified locally plus hosted CI at code c
 
 ## Phase 4 local acceptance — 2026-12-03
 Windows-first hardware compatibility engine implemented and locally verified. Final CI/integration gate remains; see PHASE-4-ACCEPTANCE.md. Phase 5 dependency planning next after integration. Full requirement/provider support expands with later version-specific gates; macOS native work deferred.
+
+## Phase 5 implementation checkpoint
+Windows-first static inventory, manifest/lock evidence and wizard baseline implemented/tested. Do not mark full Phase 5 complete: native resolver and active-runtime/extension validation, workspace/conditional graph fidelity and wider real-world testing remain open. See PHASE-5-ACCEPTANCE.md and research/phase-5/RESEARCH.md.

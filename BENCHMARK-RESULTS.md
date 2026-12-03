@@ -5,3 +5,6 @@ Proposed measurement protocol (approve/refine before Phase 2): record OS/archite
 
 ## Phase 4 single-host development benchmark
 Three hardware scans 3241, 2942, 2978 ms; average 3053.7 ms. Final native QA: 367 ms to window handle; 7703 ms to UI checkpoint (includes UI automation and inventory scan, not pure startup). Eight application/WebView2 processes: aggregate working set 413278208 bytes (~394 MiB), private bytes 299884544 (~286 MiB). Working set summation can double-count shared memory. Single Windows x64 development build measurement, not an official minimum or low/mid/high-end matrix. No CPU/GPU stress test.
+
+## Phase 5 read-only scanner
+Final actual repository: 11 files, 81 requirements, 1041 locked records, 3062 edges; no scan truncation. Project 232 ms, host discovery 385 ms, 61 tool/service candidates, 36 directories, two service registrations. Earlier native UI checkpoint 3293 ms to inventory view and 6020 ms to project view (includes automation/picker overhead). Single Windows host, warm filesystem/cache may affect timings; not universal performance guarantee.

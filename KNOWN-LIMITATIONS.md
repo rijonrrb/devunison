@@ -19,3 +19,6 @@ Windows x64 foundation verified on local host and standard hosted Windows CI, no
 
 ## Phase 4
 Only Windows x64 actual machine verified. Native macOS, ARM64, multi-host benchmarks, DevUnison minimum resource envelope, complete vendor version-by-version requirements, Vulkan/OpenGL/D3D12 capability, WSL runtime/kernel readiness and licensing/OS lifecycle remain unverified. CUDA driver max is not toolkit/model compatibility; individual asset match is not full installation readiness. Generic catalog profiles explicitly unverified. No installation or changes to Windows settings.
+
+## Phase 5 remaining acceptance work
+Passive file/SDK metadata is not a verified active runtime; wrappers and aliases can be unresolved. PHP DLL presence does not establish loaded extensions or ABI. Native package-manager dry-run/resolution, complete workspace/peer/marker/target semantics, installed package verification, full dynamic Gradle/Maven/MSBuild/Ruby/CMake models, binary Bun lock, every framework version's recipe, approved probe isolation and broader real-world project coverage remain unverified. Scan bounds and lock graph ambiguity are explicit. macOS/ARM64 native execution deferred. Phase 5 remains open.

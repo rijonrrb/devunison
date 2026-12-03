@@ -17,3 +17,6 @@ Windows-first implementation locally verified; code b9edc02 on phase-4/compatibi
 
 ## Phase 4 final review
 Original code b9edc02 CI passed (47127088819) and PR #1 merged at 71a028d. Local hardening regression 63 Rust, 5 frontend, 15 native checks; real WSL CLI/kernel and D3D12 queries passed. Hardening hosted CI pending; Phase 5 research and bounded analysis foundation in progress. No claim of universal tool support.
+
+## Phase 5 checkpoint
+Phase 4 original and final review CI passed; 05284d1 fast-forwarded to main. Phase 5 branch phase-5/dependencies: read-only dependency analysis and setup planning baseline verified, initial CI e6acbb8 succeeded (47136559763), expanded local tests 82 Rust (19 dependency), 5 frontend, 20 smoke. Real picker/project/requirements/wizard UI passed. Final hosted CI pending. Native resolver execution and verified active runtime/extension checks remain open; Phase 5 not fully closed. Do not begin Phase 6 yet.

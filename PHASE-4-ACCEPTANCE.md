@@ -1,5 +1,5 @@
 # Phase 4 — Windows-first system compatibility checker
-Date: 2026-12-03. Status: implementation and local acceptance passed; original hosted Windows CI passed; merged by PR #1 at 71a028d. Final-review hardening locally verified; its hosted CI pending.
+Date: 2026-12-03. Status: implementation and local acceptance passed; original hosted Windows CI passed; merged by PR #1 at 71a028d. Final-review hardening locally verified; its hosted CI passed and integrated into main 05284d1.
 | Gate | Evidence |
 |---|---|
 | Hardware and OS inventory | PASS: CPU model/native architecture/core/thread counts, physically installed and OS-visible/free RAM, fixed volumes, caller-available space, OS build/edition, hypervisor/WSL/VMP |
@@ -11,7 +11,7 @@ Date: 2026-12-03. Status: implementation and local acceptance passed; original h
 | Real Windows inventory comparison | PASS 20/20 checks, three scans 3241/2942/2978 ms; two GPUs, two D3D11 levels, five fixed volumes, zero warnings. |
 | Real Windows UI | PASS: navigation, native profile selection (Xcode -> incompatible), cached release result. Initial accessibility locator failed because text was split into separate elements; corrected. |
 | Performance | Observed on one real Windows x64 host: Final build: 367 ms to native window handle, 7703 ms to UI QA checkpoint including automation overhead; 8 app/WebView2 processes, summed working set 413278208 bytes and private bytes 299884544. Not a minimum system requirement, not unique physical memory. |
-| Hosted clean Windows CI | PASS for b9edc02, run 47127088819; user merge 71a028d. Hardening CI pending. |
+| Hosted clean Windows CI | PASS for b9edc02, run 47127088819; user merge 71a028d. Hardening CI passed 47133029245 and main 05284d1. |
 ## Scope and limitations
 Windows-first baseline; no hardware setting, registry, global PATH, WSL enablement, runtime installation, GPU stress test, network upload of inventory or production release. macOS native validation deferred, portable typed core retained. Exact project/workload compatibility, Vulkan/OpenGL/D3D12, non-NVIDIA CUDA alternatives, actual WSL runtime/kernel readiness, vendor OS servicing policy, multiple actual low/mid/high-end machines, ARM64 and minimum DevUnison resource requirements remain separately gated. Profiles are embedded reviewed snapshots, not live vendor requirements. Asset matching is not an install guarantee; extraction overhead/other disks and permissions need later validation. No production installer. See research/phase-4/RESEARCH.md and local-results.json.
 

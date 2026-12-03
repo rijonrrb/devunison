@@ -1,0 +1,25 @@
+{
+    "files":  11,
+    "requirements":  81,
+    "locked":  1041,
+    "edges":  3062,
+    "frameworks":  [
+                       "React",
+                       "Tauri"
+                   ],
+    "truncated":  false,
+    "analysis_ms":  232,
+    "inventory_ms":  385,
+    "inventory_candidates":  61,
+    "service_candidates":  2,
+    "service_scan_complete":  true,
+    "inventory_directories":  36,
+    "native_arch":  "x64",
+    "plan_steps":  8,
+    "plan_checks":  16,
+    "executable":  false,
+    "formats":  {
+                    "Name":  "parsed",
+                    "Count":  11
+                }
+}

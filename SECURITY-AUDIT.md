@@ -27,3 +27,6 @@ Full npm audit 0 known vulnerabilities. OSV 442 registry lock entries, four advi
 
 ## Phase 4 targeted review
 Read-only hardware scan, fixed system executable paths and no profile, process-local module path, bounded stdout/time, no arbitrary command/path from IPC. Typed provider/channel, bounded version/space, volume must be enumerated. No secrets or hardware inventory uploaded or persisted publicly. 494 registry packages rechecked via OSV; package versions/checksums unchanged; four records on three packages absent from Windows x64 dependency graph. npm audit zero known vulnerabilities. Full release audit and other platform graphs remain open. See research/phase-4/RESEARCH.md and local-results.json.
+
+## Phase 5 scoped review
+OSV 518 registry entries, 24 new, 0 removed, prior checksums unchanged. Four advisory records in existing chrono/glib/proc-macro-error packages absent from Windows x64 tree. npm audit zero known vulnerabilities. Static scanning only; root selected through native folder dialog, bounded local fixed-drive reads, reparse/hardlink and resolved-handle checks, strict JSON/YAML/XML limits, URL/complex spec redaction, no project scripts/configs or executable invocation. No direct filesystem or dialog plugin commands granted to frontend. Native resolver sandbox/approved binary trust and comprehensive production security audit remain open.

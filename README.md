@@ -14,3 +14,6 @@ Already built: set DEVUNISON_DATA_DIR and WEBVIEW2_USER_DATA_FOLDER to absolute 
 ## Verify
 npm ci --ignore-scripts; npm run format:check; npm test; npm run build; cargo fmt --all -- --check; cargo clippy --locked --workspace --all-targets -- -D warnings; cargo test --locked --workspace; cargo build --locked -p devunison-desktop; .\scripts\smoke-windows.ps1. Use project-local cache/temp as in run-dev.
 [Roadmap](ROADMAP.md) | [Architecture](ARCHITECTURE.md) | [Phase 2 acceptance](PHASE-2-ACCEPTANCE.md) | [Phase 3 acceptance](PHASE-3-ACCEPTANCE.md) | [Catalog provider contract](CATALOG-PROVIDER-CONTRACT.md) | [Phase 4 acceptance](PHASE-4-ACCEPTANCE.md) | [Test evidence](TEST-RESULTS.md) | [Status](DEVELOPMENT-STATUS.md)
+
+## Phase 5 development preview
+Read-only dependency inventory, native local folder selection, static manifest/lock graph evidence, and setup planning are implemented in the development branch. Native resolution and installation are not yet available. See [Phase 5 acceptance](PHASE-5-ACCEPTANCE.md).

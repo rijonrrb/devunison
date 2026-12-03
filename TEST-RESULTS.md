@@ -48,3 +48,6 @@ Code b9edc02 (UI correction after e0a13a0): 60 Rust tests, 5 frontend tests, 15 
 
 ## Phase 4 final review
 63 Rust, 5 frontend, 15 native smoke passed, clippy and build passed. WSL CLI/kernel and D3D12 live query verified. Original CI passed and main merged. New hardening CI pending.
+
+## Phase 5 final local regression
+82 Rust tests: 28 catalog + 22 core + 19 dependency + 5 platform + 8 storage. 5 frontend, 20 native smoke checks passed; strict Clippy, TypeScript, native build passed. 19 dependency tests include malformed/duplicate manifests, DTD, YAML depth, oversized files, hardlinks, stale root lock, runtime pin conflict, architecture mismatch, ambiguity, Node/Composer/Python/Rust/Go/Dart/.NET/Maven/Gradle/Bun/Ruby fixtures. Actual native picker selected E:/DevUnison, requirement table and wizard plan rendered. Initial UIA controls generic Pane; exact DevUnison-owned Win32 dialog control QA succeeded. Final CLI aggregate in research/phase-5/local-scan-summary.json. Initial hosted CI passed; expanded hosted CI pending.

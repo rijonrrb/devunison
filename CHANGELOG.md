@@ -11,3 +11,6 @@
 - Phase 3: technology catalog and nine live release adapters, local shared website export, conditional HTTP cache, validated batch replacement and rate-limit recovery; patched cryptographic dependency. Windows baseline tested. Production signing/deployment and broader provider coverage remain future work.
 
 - Phase 4: read-only Windows hardware inventory, native GPU/RAM/volume probes, 19 reviewed requirement profiles and 156 unverified catalog fallback entries, compatibility assessment, cached release platform/download checks and native UI. 60 Rust, 5 frontend, 15 smoke, 20 real hardware comparisons passed locally. Hosted CI pending.
+
+- Phase 4 final review: WSL CLI/kernel, D3D12 feature query and conservative platform/asset rules; verified and merged 05284d1.
+- Phase 5 read-only baseline: bounded inventory and manifest/lock parsing, native folder selection, graph evidence, conflict reviews, preview plans, setup wizard and service registration discovery. Full native resolution and active runtime verification remain open.
