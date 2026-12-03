@@ -17,4 +17,4 @@ quick-xml = "=0.42.0"
 sha2 = "=0.10.9"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "=0.61.2", features = ["Win32_Storage_FileSystem","Win32_Foundation","Win32_System_SystemInformation","Win32_System_Services"] }
+windows-sys = { version = "=0.61.2", features = ["Win32_Storage_FileSystem","Win32_Foundation","Win32_System_SystemInformation","Win32_System_Services","Win32_System_JobObjects","Win32_Security","Win32_System_Threading"] }

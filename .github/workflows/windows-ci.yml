@@ -45,6 +45,12 @@ jobs:
           cargo test --locked --workspace
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --locked -p devunison-desktop
+      - name: Native dependency verifier QA
+        shell: pwsh
+        run: |
+          cargo build --locked -p devunison-dependencies --bin dependency-probe --bin dependency-resolve
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\scripts\phase5-npm-qa.ps1 -Node (Get-Command node -CommandType Application).Source
       - name: Verify embedded desktop executable exists
         shell: pwsh
         run: |

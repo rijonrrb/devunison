@@ -279,7 +279,10 @@ function App() {
         dependency_rendered = false,
         setup_rendered = false,
         invalid_dependency_page_denied = false,
-        invalid_target_denied = false;
+        invalid_target_denied = false,
+        invalid_probe_denied = false,
+        invalid_resolver_denied = false,
+        installed_evidence_loaded = false;
       try {
         const d = await invoke<{
           generation: number;
@@ -322,6 +325,36 @@ function App() {
           });
         } catch {
           invalid_target_denied = true;
+        }
+        const installed = await invoke<{ total: number; rows: unknown[] }>(
+          "dependency_page",
+          {
+            table: "installed",
+            generation: d.generation,
+            offset: 0,
+            limit: 20,
+            search: "",
+          },
+        );
+        installed_evidence_loaded =
+          installed.total > 0 && installed.rows.length > 0;
+        try {
+          await invoke("dependency_probe_candidate", {
+            generation: d.generation,
+            path: "invalid.exe",
+            tool: "node",
+            mode: "clean",
+          });
+        } catch {
+          invalid_probe_denied = true;
+        }
+        try {
+          await invoke("dependency_resolve_npm", {
+            generation: d.generation,
+            path: "invalid.exe",
+          });
+        } catch {
+          invalid_resolver_denied = true;
         }
         setPage("Dependencies");
         for (let i = 0; i < 60; i++) {
@@ -367,6 +400,9 @@ function App() {
           setup_rendered,
           invalid_dependency_page_denied,
           invalid_target_denied,
+          invalid_probe_denied,
+          invalid_resolver_denied,
+          installed_evidence_loaded,
         },
       }).catch((e) => setError(readableError(e)));
     })();

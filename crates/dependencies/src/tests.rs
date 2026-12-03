@@ -403,3 +403,145 @@ fn deeply_nested_yaml_rejected() {
     let a = f.scan();
     assert!(a.files.iter().any(|r| r.status == "malformed"));
 }
+
+#[test]
+fn installed_evidence_distinguishes_match_mismatch_unobserved() {
+    let f = Fixture::new();
+    f.write(
+        "package.json",
+        r#"{"dependencies":{"react":"^19.0.0","missing":"1.0.0"}}"#,
+    );
+    f.write(
+        "node_modules/react/package.json",
+        r#"{"name":"react","version":"18.3.0","scripts":{"install":"must-not-run"}}"#,
+    );
+    f.write("composer.json", r#"{"require":{"example/lib":"^1.2"}}"#);
+    f.write(
+        "vendor/composer/installed.json",
+        r#"{"packages":[{"name":"example/lib","version":"1.3.0"}]}"#,
+    );
+    f.write(
+        "pyproject.toml",
+        "[project]\nname='sample'\nrequires-python='>=3.10'\ndependencies=['My_Package>=2.0']\n",
+    );
+    f.write(
+        ".venv/Lib/site-packages/my_package-2.1.dist-info/METADATA",
+        "Name: my-package\nVersion: 2.1\n\n",
+    );
+    let a = f.scan();
+    let status = |n: &str| {
+        a.installed
+            .iter()
+            .find(|x| x.name == n)
+            .unwrap()
+            .status
+            .as_str()
+    };
+    assert_eq!(status("react"), "installed_metadata_mismatch");
+    assert_eq!(status("missing"), "not_observed");
+    assert_eq!(status("example/lib"), "installed_metadata_match");
+    assert_eq!(status("My_Package"), "installed_metadata_match");
+    assert!(!f.0.join("must-not-run").exists());
+}
+#[test]
+fn npm_snapshot_is_bound_to_scan_hash() {
+    let f = Fixture::new();
+    f.write("package.json", r#"{"name":"app","version":"1.0.0"}"#);
+    f.write(
+        "package-lock.json",
+        r#"{"lockfileVersion":3,"packages":{"":{"name":"app","version":"1.0.0"}}}"#,
+    );
+    let a = f.scan();
+    assert!(NpmSnapshot::prepare(&a).is_ok());
+    f.write("package.json", r#"{"name":"app","version":"2.0.0"}"#);
+    assert!(NpmSnapshot::prepare(&a).is_err());
+}
+#[test]
+fn approved_probe_evidence_is_scoped() {
+    let a = Analysis {
+        requirements: vec![Requirement {
+            module: ".".into(),
+            ecosystem: Ecosystem::Php,
+            kind: Kind::Extension,
+            name: "ext-mbstring".into(),
+            constraint: "*".into(),
+            source: "composer.json".into(),
+            conditional: false,
+        }],
+        ..Default::default()
+    };
+    let probe = ProbeEvidence {
+        tool: "php".into(),
+        path: "test".into(),
+        sha256: "test".into(),
+        status: "verified".into(),
+        version: Some("8.4.0".into()),
+        extensions: vec!["mbstring".into()],
+        extension_versions: [("mbstring".into(), "8.4.0".into())].into_iter().collect(),
+        mode: "clean".into(),
+        elapsed_ms: 1,
+    };
+    let mut i = Inventory {
+        probes: vec![probe],
+        ..Default::default()
+    };
+    assert_eq!(
+        plan(&a, &i)
+            .checks
+            .iter()
+            .find(|c| c.tool == "ext-mbstring")
+            .unwrap()
+            .status,
+        "unverified"
+    );
+    i.probes[0].mode = "configured".into();
+    assert_eq!(
+        plan(&a, &i)
+            .checks
+            .iter()
+            .find(|c| c.tool == "ext-mbstring")
+            .unwrap()
+            .status,
+        "probe_match"
+    );
+}
+
+#[test]
+fn npm_workspace_snapshot_binds_child_manifest_and_rejects_external_link() {
+    let f = Fixture::new();
+    f.write(
+        "package.json",
+        r#"{"name":"root","version":"1.0.0","private":true,"workspaces":["packages/*"]}"#,
+    );
+    f.write(
+        "packages/a/package.json",
+        r#"{"name":"du-a","version":"1.0.0","scripts":{"postinstall":"never-run"}}"#,
+    );
+    f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{"name":"root","version":"1.0.0","workspaces":["packages/*"]},"node_modules/du-a":{"resolved":"packages/a","link":true},"packages/a":{"name":"du-a","version":"1.0.0"}}}"#);
+    let a = f.scan();
+    let snap = NpmSnapshot::prepare(&a).unwrap();
+    assert_eq!(snap.workspace_count(), 1);
+    assert!(snap.workspace_sha256().is_some());
+    f.write(
+        "packages/a/package.json",
+        r#"{"name":"du-a","version":"2.0.0"}"#,
+    );
+    assert!(NpmSnapshot::prepare(&a).is_err());
+    assert!(NpmSnapshot::prepare(&f.scan()).is_err());
+    f.write(
+        "packages/a/package.json",
+        r#"{"name":"du-a","version":"1.0.0"}"#,
+    );
+    f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{"name":"root","version":"1.0.0","workspaces":["packages/*"]},"node_modules/du-a":{"resolved":"../../outside","link":true},"packages/a":{"name":"du-a","version":"1.0.0"}}}"#);
+    assert!(NpmSnapshot::prepare(&f.scan()).is_err());
+}
+#[test]
+fn npm_recursive_workspace_glob_is_not_supported() {
+    let f = Fixture::new();
+    f.write(
+        "package.json",
+        r#"{"name":"root","version":"1.0.0","workspaces":["**/packages/*"]}"#,
+    );
+    f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{"name":"root","version":"1.0.0","workspaces":["**/packages/*"]}}}"#);
+    assert!(NpmSnapshot::prepare(&f.scan()).is_err());
+}

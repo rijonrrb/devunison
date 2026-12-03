@@ -102,6 +102,9 @@ struct SmokeResult {
     setup_rendered: bool,
     invalid_dependency_page_denied: bool,
     invalid_target_denied: bool,
+    invalid_probe_denied: bool,
+    invalid_resolver_denied: bool,
+    installed_evidence_loaded: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -134,7 +137,10 @@ fn report_smoke(
         && result.dependency_rendered
         && result.setup_rendered
         && result.invalid_dependency_page_denied
-        && result.invalid_target_denied;
+        && result.invalid_target_denied
+        && result.invalid_probe_denied
+        && result.invalid_resolver_denied
+        && result.installed_evidence_loaded;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -408,6 +414,8 @@ fn main() {
             dependency_ipc::dependency_page,
             dependency_ipc::dependency_targets,
             dependency_ipc::dependency_preset,
+            dependency_ipc::dependency_probe_candidate,
+            dependency_ipc::dependency_resolve_npm,
             dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())

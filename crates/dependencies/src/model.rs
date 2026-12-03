@@ -75,6 +75,7 @@ pub struct Issue {
 pub struct Analysis {
     pub root: String,
     pub files: Vec<Manifest>,
+    pub installed: Vec<crate::installed::InstalledCheck>,
     pub requirements: Vec<Requirement>,
     pub locked: Vec<Locked>,
     pub lock_roots: Vec<String>,
@@ -98,6 +99,7 @@ pub struct Candidate {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Inventory {
     pub candidates: Vec<Candidate>,
+    pub probes: Vec<crate::probe::ProbeEvidence>,
     pub searched_dirs: usize,
     pub native_architecture: Option<String>,
     pub service_scan_complete: bool,

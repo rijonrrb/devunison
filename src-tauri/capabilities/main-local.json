@@ -23,6 +23,8 @@
                         "allow-dependency-page",
                         "allow-dependency-targets",
                         "allow-dependency-preset",
-                        "allow-dependency-smoke-fixture"
+                        "allow-dependency-smoke-fixture",
+                        "allow-dependency-probe-candidate",
+                        "allow-dependency-resolve-npm"
                     ]
 }

@@ -66,7 +66,7 @@ fn canonical_root(p: &Path) -> Result<PathBuf, Error> {
     Ok(c)
 }
 #[cfg(windows)]
-fn final_path(file: &File) -> Option<PathBuf> {
+pub(crate) fn final_path(file: &File) -> Option<PathBuf> {
     use std::os::windows::{ffi::OsStringExt, io::AsRawHandle};
     use windows_sys::Win32::Storage::FileSystem::GetFinalPathNameByHandleW;
     let mut buf = vec![0u16; 32768];
@@ -419,6 +419,7 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
             });
         }
     }
+    a.installed = crate::installed::inspect(&root, &a);
     a.elapsed_ms = now.elapsed().as_millis() as u64;
     if a.truncated {
         issue(&mut a,".","scan_limit","review","Analysis reached a bounded scan limit. Select a narrower workspace for a complete local inspection.")

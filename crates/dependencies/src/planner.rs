@@ -182,11 +182,59 @@ fn candidate_check(r: &Requirement, inv: &Inventory) -> ToolCheck {
                 .iter()
                 .all(|c| c.architecture.as_ref().is_some_and(|a| a != native))
     });
+    // A successful approved diagnostic is scoped to that executable and probe environment,
+    // not an assertion of the shell's active runtime or every project configuration.
+    let probe_match = inv.probes.iter().any(|p| {
+        p.status == "verified"
+            && p.tool == r.name
+            && p.version
+                .as_ref()
+                .is_some_and(|v| version_match(r.ecosystem, &r.constraint, v) == Match::Match)
+    });
+    let php_probes: Vec<_> = inv
+        .probes
+        .iter()
+        .filter(|p| p.tool == "php" && p.mode == "configured" && p.status == "verified")
+        .collect();
+    let extension = r.name.strip_prefix("ext-");
+    let ext_loaded = r.kind == Extension
+        && php_probes.iter().any(|p| {
+            extension.is_some_and(|n| {
+                p.extensions.iter().any(|x| x == n)
+                    && (r.constraint == "*"
+                        || p.extension_versions
+                            .get(n)
+                            .is_some_and(|v| version_match(Php, &r.constraint, v) == Match::Match))
+            })
+        });
+    let ext_absent = r.kind == Extension
+        && !php_probes.is_empty()
+        && extension.is_some_and(|n| {
+            php_probes
+                .iter()
+                .all(|p| !p.extensions.iter().any(|x| x == n))
+        });
+    let probe_mismatch = r.kind != Extension
+        && inv.probes.iter().any(|p| {
+            p.status == "verified"
+                && p.tool == r.name
+                && p.version.as_ref().is_some_and(|v| {
+                    version_match(r.ecosystem, &r.constraint, v) == Match::Mismatch
+                })
+        });
     let (status, explanation) = if r.conditional {
         (
             "conditional_review",
             "Conditional/target/transitive constraint; native environment selection required.",
         )
+    } else if ext_loaded {
+        ("probe_match","Extension loaded and declared supported version constraint matched in an approved default configured PHP CLI probe. Project/SAPI selection remains unverified.")
+    } else if probe_match && !architecture_conflict && r.kind != Extension {
+        ("probe_match","A user-approved executable returned a matching runtime version in a clean diagnostic environment; project selection remains separate.")
+    } else if ext_absent {
+        ("probe_not_loaded","Extension absent from the tested configured PHP CLI; other PHP installations and SAPIs may differ.")
+    } else if probe_mismatch && !probe_match {
+        ("probe_mismatch","An approved executable returned a version that does not meet this requirement. Other installations remain unverified.")
     } else if r.kind == Extension {
         (
             "unverified",

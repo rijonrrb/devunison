@@ -12,6 +12,30 @@ type Summary = {
   inventory_ms: number | null;
   analysis_ms: number | null;
   candidates: number;
+  installed: number;
+  probes: {
+    tool: string;
+    path: string;
+    sha256: string;
+    status: string;
+    version: string | null;
+    extensions: string[];
+    extension_versions: Record<string, string>;
+    mode: string;
+    elapsed_ms: number;
+  }[];
+  resolution: {
+    status: string;
+    manager: string;
+    manager_version: string | null;
+    workspace_count: number;
+    workspace_sha256: string | null;
+    manifest_sha256: string;
+    lock_sha256: string;
+    runtime_sha256: string;
+    elapsed_ms: number;
+    explanation: string;
+  } | null;
   files: number;
   requirements: number;
   locked: number;
@@ -25,6 +49,7 @@ type Summary = {
 type Table =
   | "candidates"
   | "files"
+  | "installed"
   | "requirements"
   | "locked"
   | "edges"
@@ -69,6 +94,7 @@ const headings: Record<Table, string> = {
   candidates: "Detected tool candidates",
   files: "Inspected files",
   requirements: "Declared requirements",
+  installed: "Installed package evidence",
   locked: "Locked package inventory",
   edges: "Lock dependency edges",
   issues: "Review and conflicts",
@@ -97,6 +123,15 @@ const columns: Record<Table, [string, string][]> = {
     ["constraint", "Constraint"],
     ["source", "Source"],
     ["conditional", "Conditional"],
+  ],
+  installed: [
+    ["module", "Module"],
+    ["ecosystem", "Ecosystem"],
+    ["name", "Package"],
+    ["constraint", "Declared"],
+    ["version", "Observed"],
+    ["status", "Evidence status"],
+    ["evidence", "Source"],
   ],
   locked: [
     ["module", "Module"],
@@ -147,22 +182,48 @@ const value = (v: unknown) =>
           : "No"
         : String(v);
 const tableStatus = (s: string) =>
-  ["blocker", "error", "metadata_mismatch", "malformed"].includes(s)
+  [
+    "blocker",
+    "error",
+    "metadata_mismatch",
+    "installed_metadata_mismatch",
+    "malformed",
+  ].includes(s)
     ? "incompatible"
     : [
           "review",
           "not_found",
           "architecture_review",
           "conditional_review",
+          "probe_mismatch",
+          "probe_not_loaded",
+          "not_observed",
           "recognized_partial",
           "unverified",
         ].includes(s)
       ? "limited"
-      : ["parsed", "metadata_match", "detected", "unique_candidate"].includes(s)
+      : [
+            "parsed",
+            "metadata_match",
+            "detected",
+            "unique_candidate",
+            "probe_match",
+            "installed_metadata_match",
+            "verified",
+            "native_dry_run_passed",
+          ].includes(s)
         ? "compatible"
         : "unknown";
 const label = (x: unknown) => value(x).replaceAll("_", " ");
-function Rows({ table, rows }: { table: Table; rows: Row[] }) {
+function Rows({
+  table,
+  rows,
+  action,
+}: {
+  table: Table;
+  rows: Row[];
+  action?: (row: Row) => React.ReactNode;
+}) {
   return (
     <div className="deps-table-wrap">
       <table className="deps-table">
@@ -171,6 +232,7 @@ function Rows({ table, rows }: { table: Table; rows: Row[] }) {
             {columns[table].map(([id, title]) => (
               <th key={id}>{title}</th>
             ))}
+            {action && <th>Approved diagnostic</th>}
           </tr>
         </thead>
         <tbody>
@@ -189,6 +251,7 @@ function Rows({ table, rows }: { table: Table; rows: Row[] }) {
                   )}
                 </td>
               ))}
+              {action && <td>{action(r)}</td>}
             </tr>
           ))}
         </tbody>
@@ -202,13 +265,25 @@ function Rows({ table, rows }: { table: Table; rows: Row[] }) {
 function Paged({
   summary,
   mode,
+  run,
+  working,
 }: {
   summary: Summary;
   mode: "dependencies" | "setup";
+  run: (command: string, args: Record<string, unknown>) => void;
+  working: boolean;
 }) {
   const tabs: Table[] =
     mode === "dependencies"
-      ? ["candidates", "files", "requirements", "locked", "edges", "issues"]
+      ? [
+          "candidates",
+          "files",
+          "requirements",
+          "installed",
+          "locked",
+          "edges",
+          "issues",
+        ]
       : ["checks", "steps", "issues"];
   const [table, setTable] = useState<Table>(
       mode === "dependencies" ? "candidates" : "checks",
@@ -284,8 +359,9 @@ function Paged({
       )}
       {table === "candidates" && (
         <p className="muted">
-          Read-only executable, wrapper and SDK metadata. Paths were not
-          executed or trusted; not found does not mean absent everywhere.
+          Discovery uses read-only executable, wrapper and SDK metadata.
+          Explicitly approved diagnostics appear separately; not found does not
+          mean absent everywhere.
         </p>
       )}
       <form
@@ -322,7 +398,76 @@ function Paged({
       )}
       {page && (
         <>
-          <Rows table={table} rows={page.rows} />
+          <Rows
+            table={table}
+            rows={page.rows}
+            action={
+              table === "candidates"
+                ? (r) => {
+                    const tool = String(r.tool),
+                      path = String(r.path);
+                    const allowed =
+                      [
+                        "node",
+                        "php",
+                        "python",
+                        "rustc",
+                        "go",
+                        "dotnet",
+                        "java",
+                      ].includes(tool) &&
+                      r.wrapper === false &&
+                      path.toLowerCase().endsWith(".exe");
+                    if (!allowed) return <small>Passive evidence only</small>;
+                    const args = { generation: summary.generation, path, tool };
+                    return (
+                      <div className="deps-actions">
+                        <button
+                          className="secondary"
+                          disabled={working}
+                          onClick={() =>
+                            run("dependency_probe_candidate", {
+                              ...args,
+                              mode: "clean",
+                            })
+                          }
+                        >
+                          Verify version
+                        </button>
+                        {tool === "php" && (
+                          <button
+                            className="secondary"
+                            disabled={working}
+                            onClick={() =>
+                              run("dependency_probe_candidate", {
+                                ...args,
+                                mode: "configured",
+                              })
+                            }
+                          >
+                            Verify configured PHP
+                          </button>
+                        )}
+                        {tool === "node" && summary.root && (
+                          <button
+                            className="secondary"
+                            disabled={working}
+                            onClick={() =>
+                              run("dependency_resolve_npm", {
+                                generation: summary.generation,
+                                path,
+                              })
+                            }
+                          >
+                            Validate npm lock offline
+                          </button>
+                        )}
+                      </div>
+                    );
+                  }
+                : undefined
+            }
+          />
           <div className="section-title deps-pagination">
             <small>
               {page.total ? offset + 1 : 0}–
@@ -709,6 +854,7 @@ export default function Dependencies({
                 ["Tool candidates", summary.candidates],
                 ["Manifest files", summary.files],
                 ["Requirements", summary.requirements],
+                ["Installed evidence", summary.installed],
                 ["Locked records", summary.locked],
                 ["Edges", summary.edges],
                 ["Review items", summary.issues],
@@ -747,6 +893,96 @@ export default function Dependencies({
           </>
         )}
       </section>
+      {summary && summary.probes.length > 0 && (
+        <section className="panel deps-panel">
+          <h2>Approved runtime diagnostics</h2>
+          <p className="muted">
+            Evidence for specific executable fingerprints and probe
+            environments, not the project's active runtime. Rescanning clears
+            runtime evidence.
+          </p>
+          <div className="deps-table-wrap">
+            <table className="deps-table">
+              <thead>
+                <tr>
+                  <th>Tool / mode</th>
+                  <th>Version / status</th>
+                  <th>Executable fingerprint</th>
+                  <th>Loaded extensions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {summary.probes.map((p, i) => (
+                  <tr key={i}>
+                    <td>
+                      {p.tool} / {p.mode}
+                    </td>
+                    <td>
+                      {p.version ?? "Unknown"} · {label(p.status)} ·{" "}
+                      {p.elapsed_ms} ms
+                    </td>
+                    <td>
+                      {p.path}
+                      <br />
+                      <code>{p.sha256}</code>
+                    </td>
+                    <td>
+                      {p.extensions.length > 0 ? (
+                        <details>
+                          <summary>{p.extensions.length} modules</summary>
+                          {p.extensions
+                            .map((n) =>
+                              p.extension_versions[n]
+                                ? n + " " + p.extension_versions[n]
+                                : n,
+                            )
+                            .join(", ")}
+                        </details>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      {summary?.resolution && (
+        <section className="panel deps-panel">
+          <h2>Native npm snapshot evidence</h2>
+          <p>
+            <strong>{label(summary.resolution.status)}</strong> ·{" "}
+            {summary.resolution.elapsed_ms} ms · npm{" "}
+            {summary.resolution.manager_version ?? "Unknown"} ·{" "}
+            {summary.resolution.workspace_count} workspace manifests
+          </p>
+          <p>{summary.resolution.explanation}</p>
+          <p className="muted">
+            Evidence is tied to the scanned manifest and lock fingerprints.
+            Rescan after any project change.
+          </p>
+          <details>
+            <summary>Snapshot fingerprints</summary>
+            {summary.resolution.workspace_sha256 && (
+              <p>
+                Workspace aggregate:{" "}
+                <code>{summary.resolution.workspace_sha256}</code>
+              </p>
+            )}
+            <p>
+              Manifest: <code>{summary.resolution.manifest_sha256}</code>
+            </p>
+            <p>
+              Lock: <code>{summary.resolution.lock_sha256}</code>
+            </p>
+            <p>
+              Runtime: <code>{summary.resolution.runtime_sha256}</code>
+            </p>
+          </details>
+        </section>
+      )}
       {mode === "setup" && (
         <Wizard refreshSummary={() => void load("dependency_state")} />
       )}
@@ -755,6 +991,8 @@ export default function Dependencies({
           key={mode + ":" + summary.generation}
           summary={summary}
           mode={mode}
+          run={(command, args) => void load(command, args)}
+          working={busy}
         />
       )}
     </div>

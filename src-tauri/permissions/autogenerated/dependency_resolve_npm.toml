@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-resolve-npm"
+description = "Enables the dependency_resolve_npm command without any pre-configured scope."
+commands.allow = ["dependency_resolve_npm"]
+
+[[permission]]
+identifier = "deny-dependency-resolve-npm"
+description = "Denies the dependency_resolve_npm command without any pre-configured scope."
+commands.deny = ["dependency_resolve_npm"]
