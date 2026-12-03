@@ -9,6 +9,7 @@ use std::{
     path::Path,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
+mod http_cache;
 pub mod providers;
 pub const MAX_BODY: usize = 24 * 1024 * 1024;
 pub const TTL: u64 = 6 * 3600;
@@ -388,10 +389,12 @@ pub fn latest(s: &Snapshot, lts: bool) -> Option<&Release> {
 }
 pub struct Http {
     client: Client,
+    feeds: Option<http_cache::FeedStore>,
 }
 impl Http {
     pub fn new() -> Result<Self> {
         Ok(Self {
+            feeds: None,
             client: Client::builder()
                 .user_agent("DevUnison/0.3 catalog")
                 .redirect(reqwest::redirect::Policy::none())
@@ -401,12 +404,27 @@ impl Http {
                 .map_err(|_| Error::Network)?,
         })
     }
+    pub fn with_cache(path: &Path) -> Result<Self> {
+        let mut http = Self::new()?;
+        http.feeds = Some(http_cache::FeedStore::open(path)?);
+        Ok(http)
+    }
     pub fn text(&self, p: Provider, url: &str) -> Result<String> {
         if !allowed(p, url, false) {
             return Err(Error::Invalid);
         }
+        if let Some(feeds) = &self.feeds {
+            return feeds.fetch(&self.client, p, url);
+        }
         let response = self.client.get(url).send().map_err(|_| Error::Network)?;
-        if response.status().as_u16() == 429 {
+        if response.status().as_u16() == 429
+            || (response.status().as_u16() == 403
+                && response
+                    .headers()
+                    .get("x-ratelimit-remaining")
+                    .and_then(|v| v.to_str().ok())
+                    == Some("0"))
+        {
             return Err(Error::RateLimited);
         }
         if !response.status().is_success() {
@@ -437,7 +455,29 @@ pub trait Discovery {
 }
 impl Discovery for Http {
     fn discover(&self, p: Provider) -> Result<Vec<Release>> {
-        providers::discover(self, p)
+        if let Some(feeds) = &self.feeds {
+            feeds.clear();
+        }
+        let releases = providers::discover(self, p)?;
+        if let Some(feeds) = &self.feeds {
+            let snapshot = Snapshot {
+                schema_version: 1,
+                provider: p,
+                source: p.source().into(),
+                fetched_at: now(),
+                releases: releases.clone(),
+            };
+            validate_snapshot(&snapshot)?;
+            if serde_json::to_vec(&snapshot)
+                .map_err(|_| Error::Invalid)?
+                .len()
+                > MAX_BODY
+            {
+                return Err(Error::Invalid);
+            }
+            feeds.commit(p)?;
+        }
+        Ok(releases)
     }
 }
 pub struct Cache {

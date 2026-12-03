@@ -24,7 +24,7 @@ fn main() -> Result<()> {
                 scope.spawn(move || -> Result<View> {
                     let mut cache = Cache::open(&path)?;
                     if live {
-                        cache.refresh(p, now(), true, &Http::new()?)
+                        cache.refresh(p, now(), true, &Http::with_cache(&path)?)
                     } else {
                         cache.read(p, now())
                     }

@@ -148,7 +148,7 @@ async fn catalog_versions(
         if offline {
             return cache.read(provider, t).map_err(catalog_error);
         }
-        let http = devunison_catalog::Http::new().map_err(catalog_error)?;
+        let http = devunison_catalog::Http::with_cache(&path).map_err(catalog_error)?;
         cache
             .refresh(provider, t, refresh, &http)
             .map_err(catalog_error)
