@@ -323,6 +323,130 @@ fn native_architecture() -> Option<String> {
 fn native_architecture() -> Option<String> {
     Some(std::env::consts::ARCH.into())
 }
+#[cfg(windows)]
+fn service_candidates() -> (Vec<Candidate>, bool) {
+    use windows_sys::Win32::{
+        Foundation::{GetLastError, ERROR_MORE_DATA},
+        System::Services::*,
+    };
+    struct Handle(SC_HANDLE);
+    impl Drop for Handle {
+        fn drop(&mut self) {
+            unsafe { CloseServiceHandle(self.0) };
+        }
+    }
+    let h = unsafe {
+        OpenSCManagerW(
+            std::ptr::null(),
+            std::ptr::null(),
+            SC_MANAGER_ENUMERATE_SERVICE,
+        )
+    };
+    if h.is_null() {
+        return (vec![], false);
+    }
+    let h = Handle(h);
+    // Aligned, initialized buffer. Native enumeration returns only service names and status.
+    let mut buffer = vec![0u64; 32768];
+    let mut resume = 0;
+    let mut out = Vec::new();
+    let mut complete = false;
+    for _ in 0..4 {
+        let (mut needed, mut count) = (0u32, 0u32);
+        let bytes = buffer.len() * 8;
+        let ok = unsafe {
+            EnumServicesStatusExW(
+                h.0,
+                SC_ENUM_PROCESS_INFO,
+                SERVICE_WIN32,
+                SERVICE_STATE_ALL,
+                buffer.as_mut_ptr().cast(),
+                bytes as u32,
+                &mut needed,
+                &mut count,
+                &mut resume,
+                std::ptr::null(),
+            )
+        };
+        let err = if ok == 0 {
+            unsafe { GetLastError() }
+        } else {
+            0
+        };
+        if ok == 0 && err != ERROR_MORE_DATA {
+            break;
+        }
+        let size = std::mem::size_of::<ENUM_SERVICE_STATUS_PROCESSW>();
+        if (count as usize).checked_mul(size).is_none_or(|n| n > bytes) {
+            break;
+        }
+        // SAFETY: API writes count entries into aligned buffer; check all string pointers before reading.
+        let entries = unsafe {
+            std::slice::from_raw_parts(
+                buffer.as_ptr().cast::<ENUM_SERVICE_STATUS_PROCESSW>(),
+                count as usize,
+            )
+        };
+        let start = buffer.as_ptr() as usize;
+        let end = start + bytes;
+        for e in entries {
+            let ptr = e.lpServiceName as usize;
+            if ptr < start || ptr >= end || !ptr.is_multiple_of(2) {
+                continue;
+            }
+            let max = ((end - ptr) / 2).min(256);
+            let chars = unsafe { std::slice::from_raw_parts(e.lpServiceName, max) };
+            let Some(n) = chars.iter().position(|c| *c == 0) else {
+                continue;
+            };
+            let Ok(name) = String::from_utf16(&chars[..n]) else {
+                continue;
+            };
+            let lower = name.to_ascii_lowercase();
+            let Some(tool) = [
+                "mysql",
+                "mariadb",
+                "postgresql",
+                "redis",
+                "apache",
+                "nginx",
+                "mongodb",
+                "mongod",
+                "com.docker.service",
+            ]
+            .into_iter()
+            .find(|p| lower.starts_with(p)) else {
+                continue;
+            };
+            if safe_name(&name).is_none() {
+                continue;
+            }
+            let state = match e.ServiceStatusProcess.dwCurrentState {
+                SERVICE_RUNNING => "running",
+                SERVICE_STOPPED => "stopped",
+                SERVICE_PAUSED => "paused",
+                _ => "transition/unknown",
+            };
+            if out.len() >= 128 {
+                return (out, false);
+            }
+            out.push(Candidate{tool:format!("service:{tool}"),path:format!("SCM:{name}"),architecture:None,version:None,evidence:format!("Windows service registration: {state}; product identity and binary version unverified"),wrapper:false})
+        }
+        if ok != 0 {
+            complete = true;
+            break;
+        }
+        if resume == 0 {
+            break;
+        }
+    }
+    (out, complete)
+}
+#[cfg(not(windows))]
+fn service_candidates() -> (Vec<Candidate>, bool) {
+    (vec![], false)
+}
+
 pub fn discover() -> Inventory {
     let now = Instant::now();
     let mut dirs = Vec::new();
@@ -470,6 +594,16 @@ pub fn discover() -> Inventory {
                 }
             }
         }
+    }
+    let (services, complete) = service_candidates();
+    out.service_scan_complete = complete;
+    out.service_candidates = services.len();
+    for c in services {
+        if out.candidates.len() >= 512 {
+            out.truncated = true;
+            break;
+        }
+        out.candidates.push(c)
     }
     out.searched_dirs = dirs.len();
     out.truncated |= dirs.len() >= 256;

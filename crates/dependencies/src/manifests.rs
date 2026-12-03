@@ -62,7 +62,7 @@ impl<'de> Deserialize<'de> for Strict {
         d.deserialize_any(Vis)
     }
 }
-fn json(s: &str) -> Result<V, ()> {
+pub(crate) fn json(s: &str) -> Result<V, ()> {
     serde_json::from_str::<Strict>(s)
         .map(|x| x.0)
         .map_err(|_| ())
@@ -807,7 +807,7 @@ fn xml(a: &mut Analysis, m: &str, p: &str, s: &str, maven: bool) -> bool {
                 framework(a, n)
             }
         }
-        if !maven && x.name == "PackageReference" {
+        if !maven && matches!(x.name.as_str(), "PackageReference" | "PackageVersion") {
             let n = x.attrs.get("Include").or_else(|| x.attrs.get("Update"));
             let v = x
                 .attrs
@@ -824,7 +824,7 @@ fn xml(a: &mut Analysis, m: &str, p: &str, s: &str, maven: bool) -> bool {
                     n,
                     v,
                     p,
-                    x.conditional || x.attrs.contains_key("Update"),
+                    x.conditional || x.name == "PackageVersion" || x.attrs.contains_key("Update"),
                 )
             }
         }
@@ -913,12 +913,16 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
         a.locked.len(),
         a.frameworks.len(),
         a.issues.len(),
+        a.lock_roots.len(),
+        a.edge_budget_used,
     );
     let malformed = |a: &mut Analysis| {
         a.requirements.truncate(before.0);
         a.locked.truncate(before.1);
         a.frameworks.truncate(before.2);
         a.issues.truncate(before.3);
+        a.lock_roots.truncate(before.4);
+        a.edge_budget_used = before.5;
         issue(a,m,"malformed_manifest","error","Manifest or lockfile was malformed or exceeded parser limits. No partial result trusted.");
         "malformed"
     };
@@ -937,7 +941,21 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
                 return malformed(a);
             }
             match name {
-                "package.json" => node(a, m, p, &v),
+                "package.json" => {
+                    if [
+                        "dependencies",
+                        "devDependencies",
+                        "optionalDependencies",
+                        "peerDependencies",
+                        "engines",
+                    ]
+                    .iter()
+                    .any(|k| v.get(*k).is_some_and(|x| !x.is_object()))
+                    {
+                        return malformed(a);
+                    }
+                    node(a, m, p, &v)
+                }
                 "package-lock.json" | "npm-shrinkwrap.json" => {
                     if v["packages"].as_object().is_none()
                         && v["dependencies"].as_object().is_none()
@@ -1022,7 +1040,8 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
         | "Cargo.lock"
         | "rust-toolchain.toml"
         | "Pipfile"
-        | "mise.toml" => {
+        | "mise.toml"
+        | "libs.versions.toml" => {
             let Ok(v) = toml(s) else { return malformed(a) };
             match name {
                 "pyproject.toml" => python(a, m, p, &v),
@@ -1045,6 +1064,7 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
                     map_req(a, m, Python, Direct, &v["packages"], p, false);
                     map_req(a, m, Python, Dev, &v["dev-packages"], p, true)
                 }
+                "libs.versions.toml" => super::extra_formats::gradle_catalog(a, m, p, &v),
                 "mise.toml" => {
                     issue(
                         a,
@@ -1162,12 +1182,19 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
         | "settings.gradle"
         | "settings.gradle.kts"
         | "gradle-wrapper.properties" => {
+            if name == "gradle-wrapper.properties" {
+                super::extra_formats::gradle_wrapper(a, m, p, s)
+            } else {
+                super::extra_formats::gradle_static(a, m, p, s)
+            }
             runtime(a, m, Java, "java", "*", p);
             tool(a, m, Java, "gradle", "*", p);
             issue(a,m,"dynamic_gradle","review","Gradle is executable DSL. Wrapper/build scripts were not executed; native model resolution requires trust.");
             return "recognized_partial";
         }
-        "Gemfile" | "Gemfile.lock" => {
+        "gradle.lockfile" => super::extra_formats::gradle_lock(a, m, p, s),
+        "Gemfile.lock" => super::extra_formats::gem_lock(a, m, p, s),
+        "Gemfile" => {
             runtime(a, m, Ruby, "ruby", "*", p);
             tool(a, m, Ruby, "bundler", "*", p);
             issue(
@@ -1217,14 +1244,15 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
             );
             return "recognized_partial";
         }
-        "bun.lock" | "bun.lockb" => {
+        "bun.lock" => super::extra_formats::bun_lock(a, m, p, s),
+        "bun.lockb" => {
             tool(a, m, Node, "bun", "*", p);
             issue(
                 a,
                 m,
                 "bun_lock",
                 "review",
-                "Bun lock recognized; JSONC/binary format not yet decoded.",
+                "Bun binary lock recognized; not decoded.",
             );
             return "recognized_partial";
         }

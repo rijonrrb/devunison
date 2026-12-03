@@ -1,4 +1,5 @@
 //! Read-only dependency inventory and planning. No project execution, network or writes.
+mod extra_formats;
 mod fs;
 mod inventory;
 mod manifests;

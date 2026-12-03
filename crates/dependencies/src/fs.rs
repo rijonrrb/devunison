@@ -163,7 +163,8 @@ fn format(name: &str) -> Option<&'static str> {
         | "Cargo.lock"
         | "rust-toolchain.toml"
         | "Pipfile"
-        | "mise.toml" => Some("toml"),
+        | "mise.toml"
+        | "libs.versions.toml" => Some("toml"),
         "pnpm-lock.yaml"
         | "pnpm-workspace.yaml"
         | "pubspec.yaml"
@@ -188,6 +189,7 @@ fn format(name: &str) -> Option<&'static str> {
         | "settings.gradle"
         | "settings.gradle.kts"
         | "gradle-wrapper.properties"
+        | "gradle.lockfile"
         | "Dockerfile"
         | "yarn.lock"
         | ".nvmrc"
@@ -331,6 +333,7 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
             }
             let Some(fmt) = format(&name) else { continue };
             let rel = relative(&root, &p);
+
             let limit = MAX_FILE.min(MAX_TOTAL.saturating_sub(total));
             let mut file = Manifest {
                 path: rel.clone(),

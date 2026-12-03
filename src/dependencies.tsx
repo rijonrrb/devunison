@@ -7,6 +7,8 @@ type Summary = {
   frameworks: string[];
   inventory_ready: boolean;
   native_architecture: string | null;
+  service_scan_complete: boolean;
+  service_candidates: number;
   inventory_ms: number | null;
   analysis_ms: number | null;
   candidates: number;
@@ -732,10 +734,15 @@ export default function Dependencies({
               </p>
             )}
             <p className="muted">
-              Depth-limited local scan; excluded caches, generated folders and
-              linked paths. Private registry configuration and environment files
-              are not read. Package graph is not an installed-package or
-              resolved-version guarantee.
+              Windows service candidates: {summary.service_candidates} (
+              {summary.service_scan_complete
+                ? "bounded name scan completed"
+                : "scan incomplete or unavailable"}
+              ). Service registrations are not runtime readiness. Depth-limited
+              local scan; excluded caches, generated folders and linked paths.
+              Private registry configuration and environment files are not read.
+              Package graph is not an installed-package or resolved-version
+              guarantee.
             </p>
           </>
         )}

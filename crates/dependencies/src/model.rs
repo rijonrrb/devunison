@@ -79,6 +79,8 @@ pub struct Analysis {
     pub locked: Vec<Locked>,
     pub lock_roots: Vec<String>,
     pub edges: Vec<GraphEdge>,
+    #[serde(skip)]
+    pub(crate) edge_budget_used: usize,
     pub issues: Vec<Issue>,
     pub frameworks: Vec<String>,
     pub truncated: bool,
@@ -98,6 +100,8 @@ pub struct Inventory {
     pub candidates: Vec<Candidate>,
     pub searched_dirs: usize,
     pub native_architecture: Option<String>,
+    pub service_scan_complete: bool,
+    pub service_candidates: usize,
     pub truncated: bool,
     pub elapsed_ms: u64,
 }
@@ -262,5 +266,11 @@ pub(crate) fn add_locked(a: &mut Analysis, mut row: Locked) {
         .collect();
     row.dependencies.sort();
     row.dependencies.dedup();
+    let remaining = 30000usize.saturating_sub(a.edge_budget_used);
+    if row.dependencies.len() > remaining {
+        row.dependencies.truncate(remaining);
+        a.truncated = true
+    }
+    a.edge_budget_used += row.dependencies.len();
     a.locked.push(row)
 }

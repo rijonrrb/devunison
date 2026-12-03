@@ -256,3 +256,150 @@ fn scan_does_not_modify_files() {
     );
     assert_eq!(fs::read_dir(&f.0).unwrap().count(), 1);
 }
+
+#[test]
+fn expanded_lock_formats_and_runtime_pin_conflict() {
+    let f = Fixture::new();
+    f.write("app/package.json",r#"{"packageManager":"bun@1.3.0","engines":{"node":">=20 <23"},"dependencies":{"react":"^19.0.0"}}"#);
+    f.write("app/.nvmrc", "18.20.8");
+    f.write(
+        "app/bun.lock",
+        r#"{
+ // preserved URLs never displayed
+ "lockfileVersion": 1,
+ "packages": {
+ "react": ["react@19.0.0", "", {"dependencies":{"foo":"1.0.0"}}, "sha512-test",],
+ "foo": ["foo@1.0.0", "https://user:SECRET@example.com", {}, "sha512-test"],
+ },
+ }"#,
+    );
+    f.write("java/build.gradle.kts","dependencies {\n implementation(\"org.example:demo:1.2.3\")\n testImplementation(\"org.example:test:2.0.0\")\n}\n");
+    f.write(
+        "java/gradle.lockfile",
+        "org.example:demo:1.2.3=runtimeClasspath\n",
+    );
+    f.write("java/gradle/libs.versions.toml","[versions]\nlib='1.2.3'\n[libraries]\nexample={module='org.example:demo',version.ref='lib'}\n");
+    f.write(
+        "java/gradle/wrapper/gradle-wrapper.properties",
+        "distributionUrl=https\\://services.gradle.org/distributions/gradle-8.14-bin.zip\n",
+    );
+    f.write(
+        "ruby/Gemfile",
+        "source 'https://rubygems.org'\ngem 'rails'\n",
+    );
+    f.write("ruby/Gemfile.lock","GEM\n  remote: https://rubygems.org/\n  specs:\n    rails (8.0.2)\n      rack (>= 3)\n    rack (3.1.0)\n\nDEPENDENCIES\n  rails\n\nBUNDLED WITH\n   2.6.8\n");
+    f.write("dotnet/Directory.Packages.props",r#"<Project><ItemGroup><PackageVersion Include="Example.Package" Version="2.1.0"/></ItemGroup></Project>"#);
+    let a = f.scan();
+    assert!(a
+        .locked
+        .iter()
+        .any(|r| r.name == "react" && r.dependencies.contains(&"foo".into())));
+    assert!(a
+        .locked
+        .iter()
+        .any(|r| r.name == "rails" && r.dependencies.contains(&"rack".into())));
+    assert!(a.locked.iter().any(|r| r.name == "org.example:demo"));
+    assert!(req(&a, "Example.Package", Kind::Direct));
+    assert!(a
+        .requirements
+        .iter()
+        .any(|r| r.name == "gradle" && r.constraint == "8.14"));
+    assert!(!serde_json::to_string(&a).unwrap().contains("SECRET"));
+    assert!(plan(&a, &Inventory::default())
+        .issues
+        .iter()
+        .any(|r| r.code == "runtime_pin_conflict"));
+}
+#[test]
+fn ambiguous_lock_edges_never_invent_target() {
+    let f = Fixture::new();
+    f.write("package-lock.json",r#"{"packages":{"":{},"node_modules/a":{"version":"1.0.0","dependencies":{"b":"*"}},"node_modules/b":{"version":"1.0.0"},"node_modules/a/node_modules/b":{"version":"2.0.0"}}}"#);
+    let a = f.scan();
+    assert!(a
+        .edges
+        .iter()
+        .any(|r| r.dependency == "b" && r.status == "ambiguous" && r.candidate.is_none()));
+}
+#[test]
+fn root_lock_missing_dependency_and_wrong_shape() {
+    let f = Fixture::new();
+    f.write("package.json", r#"{"dependencies":{"foo":"^1.0.0"}}"#);
+    f.write(
+        "package-lock.json",
+        r#"{"packages":{"":{},"node_modules/bar":{"version":"1.0.0"}}}"#,
+    );
+    f.write("other/package.json", r#"{"dependencies":["wrong"]}"#);
+    let a = f.scan();
+    assert!(a
+        .files
+        .iter()
+        .any(|r| r.path == "other/package.json" && r.status == "malformed"));
+    assert!(plan(&a, &Inventory::default())
+        .issues
+        .iter()
+        .any(|i| i.code == "manifest_lock_delta"));
+}
+#[test]
+fn native_architecture_mismatch_requires_review() {
+    let inv = Inventory {
+        native_architecture: Some("x64".into()),
+        candidates: vec![Candidate {
+            tool: "node".into(),
+            path: "example".into(),
+            architecture: Some("arm64".into()),
+            version: Some("22.0.0".into()),
+            evidence: "fixture".into(),
+            wrapper: false,
+        }],
+        ..Default::default()
+    };
+    let p = preset_plan("node", Some("22.0.0"), &inv).unwrap();
+    assert!(p
+        .checks
+        .iter()
+        .any(|c| c.tool == "node" && c.status == "architecture_review"));
+}
+#[cfg(windows)]
+#[test]
+fn hardlinked_manifest_rejected() {
+    let f = Fixture::new();
+    let outside = Fixture::new();
+    outside.write(
+        "secret.txt",
+        r#"{"dependencies":{"SHOULD_NOT_READ":"1.0.0"}}"#,
+    );
+    fs::hard_link(outside.0.join("secret.txt"), f.0.join("package.json")).unwrap();
+    let a = f.scan();
+    assert!(!req(&a, "SHOULD_NOT_READ", Kind::Direct));
+    assert!(a
+        .files
+        .iter()
+        .any(|r| r.status == "linked_or_unverified_handle"));
+}
+#[test]
+fn oversized_manifest_is_not_read() {
+    let f = Fixture::new();
+    let file = fs::File::create(f.0.join("package.json")).unwrap();
+    file.set_len(24 * 1024 * 1024 + 1).unwrap();
+    drop(file);
+    let a = f.scan();
+    assert!(a
+        .files
+        .iter()
+        .any(|r| r.status == "too_large" && r.sha256.is_none()));
+    assert!(a.requirements.is_empty())
+}
+#[test]
+fn deeply_nested_yaml_rejected() {
+    let f = Fixture::new();
+    f.write(
+        "pubspec.yaml",
+        &format!(
+            "name: example\nvalue: {}0{}\n",
+            "[".repeat(60),
+            "]".repeat(60)
+        ),
+    );
+    let a = f.scan();
+    assert!(a.files.iter().any(|r| r.status == "malformed"));
+}
