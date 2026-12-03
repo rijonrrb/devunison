@@ -13,3 +13,6 @@
 
 ## Checkpoint 3
 Portable Node, PHP/Python fixture and Tauri typecheck pass. Full desktop launch, real installers and framework-specific installation not tested. Windows 10 general support ended 2025-10-14; recommend Windows 11 clean tests. macOS native implementation/build/test/signing deferred; ARM64 unverified. License metadata not legal clearance. Windows-first Phase 1 planning baseline closed; exact provider checks and security/release audits remain delivery gates.
+
+## Phase 2
+Windows x64 foundation verified on local host and standard hosted Windows CI, not consumer Windows11/ARM64 or macOS compatibility. Debug build only. Future modules visibly planned. Three advisory-bearing lockfile packages absent from Windows x64 tree; revisit other target graphs. GitHub CI actions v4 runtime deprecation warning is nonblocking; maintenance update later. No production credentials, updater, installer, full hardware or provider functionality.

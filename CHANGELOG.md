@@ -5,3 +5,5 @@
 - Windows-first Phase 1 planning closure: portable official Node download/hash/serve, PHP/Python runner and venv, Tauri native builder check, 31 license metadata records, provider matrix and architecture/phase gates. No app release yet.
 
 - Phase 2: local Windows foundation (Rust/Tauri, SQLite, UI, IPC, native facts, tests and CI); hosted runner acceptance pending.
+
+- Phase 2 Windows foundation acceptance completed: CI LF normalization, light-theme contrast fix, 23 local automated checks, successful clean hosted Windows CI. Phase 3 ready. No stable release.

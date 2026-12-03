@@ -21,3 +21,6 @@ Portable Node hash matched and localhost process stopped; PHP/Python fixtures/ve
 ## Phase 2 implemented controls
 AppManifest lists custom commands explicitly; main-local capability grants only dashboard, set_theme, smoke report. Registered restricted probe and unknown invoke rejected in native WebView smoke. CSP local assets, no privileged remote origins or shell/network/filesystem plugins. Strict theme enum, parameterized SQLite settings and bounded fixed-message events. Smoke mode debug-only and fixed file under local data dir; no arbitrary path in IPC. npm production audit 0 known vulnerabilities at test time. Rust transitive audit, signed release, privilege, process tree, credential and provider tests later. Not a full audit.
 Sources: https://v2.tauri.app/security/capabilities/ ; https://v2.tauri.app/security/permissions/ .
+
+## Phase 2 final dependency review
+Full npm audit 0 known vulnerabilities. OSV 442 registry lock entries, four advisory records on three packages (glib alias pair, chrono/proc-macro-error maintenance); all three exact versions absent from current Windows x64 cargo tree. Do not claim all target lockfiles advisory-free. Recheck before other platforms/release. Direct pinned licenses checked; full SBOM and notices later. See research/phase-2/dependency-review.md. Phase 2 security gate limited to foundation; actual full audit open.

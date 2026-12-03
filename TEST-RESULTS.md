@@ -36,3 +36,6 @@ From repo root: node research/probes/feasibility.mjs (public network endpoints a
 
 ## Phase 2 local Windows verification
 13 Rust tests (core 3, platform 2, storage 8) passed; 5 frontend model tests passed; Rust fmt and Clippy -D warnings, Prettier, strict TS, Vite, native debug build passed. WebView2 actual embedded UI smoke passed twice: dashboard rendered, theme persisted, invalid theme rejected, ungranted registered command denied, unknown command denied. Disk reopen preserves theme and event. No macOS, installer, full security audit, or future providers tested. Raw summary research/phase-2/local-results.json. Hosted CI gate pending.
+
+## Phase 2 final acceptance
+Hosted clean Windows CI passed exact code 8b0df34: https://github.com/rijonrrb/devunison/actions/runs/47081082202 (verify job 3m49s). Initial CI failed on Windows line endings, fixed via repository policy cde82f5; visual contrast fix 8b0df34 validated in local rebuilt smoke. Local 13 Rust + 5 frontend + 5 WebView checks, final smoke passed; actual native light/dark windows visually reviewed. No macOS, installer, real provider or full accessibility/security tests. CI action runtime deprecation warning nonblocking and tracked.

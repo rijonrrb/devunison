@@ -33,3 +33,6 @@ E:\DevUnison on owner PC; no unrelated projects, registry, global PATH, system c
 
 ## 2026-12-03 Windows-first amendment (supersedes conflicting earlier gates)
 Phase 1 Windows-first research/planning baseline COMPLETE, see PHASE-1-CLOSURE.md. Windows x64 primary, Windows 11 recommended release target, Windows 10 legacy compatibility observed, ARM64 separately gated. macOS native implementation/build/test/signing deferred at owner direction; portable shared core and adapter contract mandatory. Earlier macOS milestone and both-platform Phase 2 test requirement deferred. P12 Windows release only unless macOS work is resumed. Per-provider exact release/asset/license research and integration tests are mandatory at feature delivery gates; no feature removed from long-term scope. PHASE-EXECUTION-PLAN.md gives updated gates.
+
+## Phase 2 closure — 2026-12-03
+Windows-first foundation completed and verified locally plus hosted CI at code commit 8b0df34. See PHASE-2-ACCEPTANCE.md. Phase 3 next; macOS native work deferred. All subsequent feature gates remain mandatory.

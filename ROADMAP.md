@@ -1,7 +1,7 @@
 # Roadmap
 See MASTER-ROADMAP.md, PHASE-EXECUTION-PLAN.md and PHASE-1-CLOSURE.md.
 - [x] Phase 1 Windows-first research and planning baseline
-- [ ] Phase 2 core architecture and foundation
+- [x] Phase 2 core architecture and foundation
 - [ ] Phase 3 technology catalog and release discovery
 - [ ] Phase 4 system compatibility checker
 - [ ] Phase 5 dependency detection and planning

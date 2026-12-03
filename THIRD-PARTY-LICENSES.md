@@ -8,3 +8,6 @@ DevUnison MIT retained. 31 public upstream GitHub license metadata records in re
 - DBeaver Apache-2.0, Beekeeper GPL/commercial split, phpMyAdmin GPL-2.0 metadata, pgAdmin/Adminer NOASSERTION, TablePlus proprietary https://tableplus.com/legal . Independently implement database UI; do not reverse engineer proprietary products.
 - SQLx/Tiberius/MongoDB driver metadata permissive, redis-rs NOASSERTION. Exact engine/driver/distribution terms before bundling, especially Redis, MongoDB, MySQL, SQL Server. Neon/Supabase API terms and account scope. No paid resources by default.
 Release gate: pin asset/version, exact license and notice, transitive SBOM, redistribution permission, trademark and security review. Unknown terms block bundling. No third-party source copied.
+
+## Phase 2 pinned direct metadata
+Reviewed Rust and npm manifests for exact installed direct versions, see research/phase-2/dependency-review.md. Permissive metadata; full transitive/SQLite notices and SBOM before redistribution. No bundled third-party runtime installers.
