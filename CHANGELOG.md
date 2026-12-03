@@ -7,3 +7,5 @@
 - Phase 2: local Windows foundation (Rust/Tauri, SQLite, UI, IPC, native facts, tests and CI); hosted runner acceptance pending.
 
 - Phase 2 Windows foundation acceptance completed: CI LF normalization, light-theme contrast fix, 23 local automated checks, successful clean hosted Windows CI. Phase 3 ready. No stable release.
+
+- Phase 3: technology catalog and nine live release adapters, local shared website export, conditional HTTP cache, validated batch replacement and rate-limit recovery; patched cryptographic dependency. Windows baseline tested. Production signing/deployment and broader provider coverage remain future work.

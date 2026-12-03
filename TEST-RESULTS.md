@@ -39,3 +39,6 @@ From repo root: node research/probes/feasibility.mjs (public network endpoints a
 
 ## Phase 2 final acceptance
 Hosted clean Windows CI passed exact code 8b0df34: https://github.com/rijonrrb/devunison/actions/runs/47081082202 (verify job 3m49s). Initial CI failed on Windows line endings, fixed via repository policy cde82f5; visual contrast fix 8b0df34 validated in local rebuilt smoke. Local 13 Rust + 5 frontend + 5 WebView checks, final smoke passed; actual native light/dark windows visually reviewed. No macOS, installer, real provider or full accessibility/security tests. CI action runtime deprecation warning nonblocking and tracked.
+
+## Phase 3 final hardening recheck
+8eb222b: 41 Rust tests, 5 frontend tests, 9 native smoke checks passed. Conditional feed cache and exhausted quota handling tested with local HTTP fixtures. Live recheck 8 fresh + Composer stale with 100 last-good records; website export and offline reload passed. Final hosted CI https://github.com/rijonrrb/devunison/actions/runs/47096040997. Earlier successful all-nine live run and CI https://github.com/rijonrrb/devunison/actions/runs/47090632685 are recorded in research/phase-3/VERIFIED-CHECKPOINT.md.
