@@ -1,0 +1,28 @@
+# Provider API research — 2026-12-03, checkpoint 2
+Status: research only. The probe checked public metadata schemas from Windows x64, not binary authenticity, installation, API SLAs, or macOS execution.
+
+| Provider | Source | Metadata | Candidate strategy and guardrails |
+|---|---|---|---|
+| Node.js | https://nodejs.org/dist/index.json ; https://nodejs.org/download/release/latest/ | version/date/LTS/files/npm | portable ZIP/TAR; filter exact stable version and architecture, separate latest and LTS, verify version-specific SHA256/signature; EOL from release policy, not LTS flag alone |
+| Go | https://go.dev/dl/?mode=json&include=all ; https://pkg.go.dev/golang.org/x/website/internal/dl | stable flag, files, OS/arch, size, SHA256 | archive into owned directory; validate digest, avoid global PATH, preserve GOTOOLCHAIN policy |
+| Temurin JDK | https://api.adoptium.net/q/swagger-ui/ ; https://api.adoptium.net/v3/assets/latest/21/hotspot?architecture=x64&image_type=jdk&os=windows | vendor, architecture, package URL/checksum | exact feature/version, vendor/license, JAVA_HOME per process, verify checksum and signature; only Windows x64 JDK21 metadata tested |
+| .NET | https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json ; https://github.com/dotnet/core/tree/main/release-notes | channel/support phase, release JSON links | follow validated channel URL; SDK not runtime-only; global.json and workloads; individual assets and signature verification pending |
+| Flutter | https://docs.flutter.dev/install/archive ; https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json ; https://storage.googleapis.com/flutter_infra_release/releases/releases_macos.json | archive/channel/date/hash/Dart version | correct endpoints proven after initial 404; filter channel/arch, verify provenance/checksum; SDK bootstrap may access network; separate Android SDK and Xcode |
+| Composer | https://getcomposer.org/versions ; https://getcomposer.org/doc/03-cli.md | release channels/version/path | verified PHAR distribution; PHP compatibility and installer signature workflow pending; isolated COMPOSER_HOME, explicit script/plugin permission |
+| Python | https://docs.astral.sh/uv/concepts/python-versions/ ; https://docs.python.org/3/using/windows.html | uv's bundled build catalog / Python Install Manager | managed Python from Astral is not python.org binary; expose provenance; uv provider update may be needed before new release appears; use isolated venv; test Windows aliases, native wheels and macOS architecture |
+| Rust | https://doc.rust-lang.org/cargo/getting-started/installation.html | rustup channels/toolchains | delegate to rustup; preserve toolchain pins; choose CARGO_HOME/RUSTUP_HOME only with consent and avoid changing existing installations |
+| PHP | https://www.php.net/manual/en/install.windows.manual.php ; https://www.php.net/releases/ | Windows build info/release data | validate OS/TS/NTS/CRT/extension ABI and package metadata; separate macOS provider; live PHP asset adapter still unverified |
+| Neon | https://neon.com/docs/reference/api | projects/branches/roles/compute | cloud API separate from SQL; scope/rate/plan checks; no paid resource create by default |
+| Supabase | https://supabase.com/docs/reference/api/introduction ; https://supabase.com/docs/guides/database/connecting-to-postgres | management API and SQL protocols | separate tokens, RLS and DB roles; direct/pooler and session-mode limitations; no secret in web catalog |
+
+## Cross-provider API contract
+Metadata cache has fetched_at, schema_version, source, ETag/last-modified (where available), expiry, stale status, OS/arch, artifact digest/signature status and reviewed provenance. Treat endpoint path or schema changes as recoverable errors; keep last valid snapshot visibly stale. Validate HTTPS scheme, host allowlist, every redirect target, artifact path, size and metadata types; reject unsupported schema instead of guessing. A successful GET is not a trusted download. Separate executable installation recipe from remotely supplied metadata. No paid services, API keys or auth required for the seven live public metadata probes. Cloud tests require authorized disposable resources.
+
+## Framework prerequisite evidence
+- Next.js: https://nextjs.org/docs/app/getting-started/installation (documented minimum Node 20.9 in retrieved page; older Next releases differ). Read package engines and project lockfile; no hardcoded universal minimum.
+- Laravel: https://laravel.com/docs/installation — PHP, Composer, frontend Node/npm or Bun when needed. Determine exact PHP and ext-* constraints from composer.json/lock.
+- Spring Boot: https://docs.spring.io/spring-boot/system-requirements.html and https://docs.spring.io/spring-boot/installing.html — Java/build tool compatibility varies by release; use existing wrapper after trust review.
+- React Native: https://reactnative.dev/docs/set-up-your-environment — framework-managed workflows may defer native build tooling; direct native Android/iOS builds require appropriate SDKs.
+- npm: https://docs.npmjs.com/cli/commands/npm-ci/ — frozen install requires matching lockfile, removes existing node_modules; explicit run scripts still execute even with ignore-scripts. Show side effects and require trust.
+- Composer: https://getcomposer.org/doc/faqs/how-to-install-untrusted-packages-safely.md — plugins/scripts can execute code; no-plugins/no-scripts reduces risk, not a general sandbox.
+Remaining: release-specific 50+ framework matrix, package manager versions and terms, PHP/Python asset adapter live probes, API and DB integration tests. No production integration implemented.

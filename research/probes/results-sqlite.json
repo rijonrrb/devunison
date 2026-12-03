@@ -1,0 +1,1 @@
+{"engine": "SQLite", "version": "3.53.4", "checks": ["transaction rollback", "parameterized read", "read-only connection rejected write"], "status": "PASS"}

@@ -1,0 +1,85 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v26.13.0",
+  "tests": [
+    {
+      "name": "HTTP resume with validator",
+      "status": "PASS",
+      "detail": "206 + range + matching SHA256"
+    },
+    {
+      "name": "changed validator forces restart",
+      "status": "PASS",
+      "detail": "200 full body, not append"
+    },
+    {
+      "name": "corrupted data rejection",
+      "status": "PASS",
+      "detail": "SHA256 mismatch detected"
+    },
+    {
+      "name": "isolated child environment",
+      "status": "PASS",
+      "detail": "child env does not change parent"
+    },
+    {
+      "name": "owned process lifecycle",
+      "status": "PASS",
+      "detail": "owned child stopped; process trees still untested"
+    },
+    {
+      "name": "feed Temurin",
+      "status": "PASS",
+      "detail": {
+        "records": 1
+      }
+    },
+    {
+      "name": "feed Node",
+      "status": "PASS",
+      "detail": {
+        "records": 886,
+        "first": "v27.0.0-alpha.0.2.0",
+        "stable": "v26.14.0",
+        "lts": "v26.14.0"
+      }
+    },
+    {
+      "name": "feed .NET",
+      "status": "PASS",
+      "detail": {
+        "channels": 14
+      }
+    },
+    {
+      "name": "feed Flutter Windows",
+      "status": "PASS",
+      "detail": {
+        "records": 752
+      }
+    },
+    {
+      "name": "feed Flutter macOS",
+      "status": "PASS",
+      "detail": {
+        "records": 1029
+      }
+    },
+    {
+      "name": "feed Composer",
+      "status": "PASS",
+      "detail": {
+        "stable": "2.11.3"
+      }
+    },
+    {
+      "name": "feed Go",
+      "status": "PASS",
+      "detail": {
+        "records": 371,
+        "first": "go1.27.4"
+      }
+    }
+  ]
+}

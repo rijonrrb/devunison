@@ -1,0 +1,12 @@
+# Known limitations — Phase 1
+- Evidence coverage is not product support. Seven release feeds and small isolated probes are validated on Windows x64 only. macOS catalog retrieval is not a macOS execution test.
+- Remote metadata schema/URLs change. Flutter 404 reproduced; Node prerelease sorting observed. Fail closed, retain last validated cache, expose stale/unknown.
+- No promise of universal silent installation, custom drive support or rollback; require user approval and provider capability. Never change global PATH automatically.
+- Native iOS build requires macOS/Xcode. Flutter documents Intel Mac support being phased out: https://docs.flutter.dev/reference/supported-platforms ; track per-release OS/arch limitations.
+- Official PHP Windows binaries/extension ABI and Windows Nginx limitations constrain native service support.
+- Read-only UI is not a database permission boundary: enforce engine read-only role or connection mode; arbitrary SQL and cloud operations need authorization.
+- No cloud credentials requested, no paid resources created, no real DB integration tested.
+- Tauri/WebView2/Xcode build, Rust dependencies, installer signing, Apple notarization, ARM64 and Intel Mac tests remain open. GitHub runners are candidates; check applicable quota/pricing before nonstandard or paid runners.
+- Brand/trademark clearance not complete; no stable publication until checked.
+- Broad catalog candidates are not managed support. Release-specific tool licenses, binary redistribution rights and hardware requirements remain to be verified.
+- The complete project specification is larger than the 42 grouped feasibility rows; no global completion/feasibility percentage claimed.
