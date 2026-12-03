@@ -1,0 +1,32 @@
+# DevUnison master roadmap — research checkpoint 2026-12-03
+Status: Phase 1 open; no production implementation yet. This supersedes the initial seven-phase outline; retain its history. The 33-section user specification remains authoritative. This document is an implementation-oriented summary, not a replacement for the specification.
+
+## Product
+MIT, public, local-first universal developer control center and companion website for Windows and macOS (x64/ARM64, Intel/Apple Silicon). Web/frontend/backend/full-stack, mobile, desktop, AI/data, game, DevOps/cloud and embedded. Catalog-only, detected, managed and verified are distinct support levels. Prefer popular languages but never equate survey use with market share.
+
+## Phase gates
+| Phase | Deliverables | Acceptance gate |
+|---|---|---|
+| 1 Research | Feature inventory, competitor/license review, sources, feasibility and compatibility matrices, MVP definition, threat model, provider prototypes plan | Every requirement traced, release-specific evidence checked, unresolved cases explicitly deferred; no product code before gate |
+| 2 Foundation | Rust workspace, Tauri 2, React/TS/Tailwind, SQLite migrations, typed IPC, platform abstractions, basic UI, CI | fmt/clippy/tests; clean Windows and macOS builds; deny-by-default IPC; no global changes |
+| 3 Catalog | Typed/versioned metadata, release adapters, stable/LTS/EOL/prerelease, cache, shared website catalog | Fixture/live schema tests, architecture filters, offline/error handling, no remote executable recipes |
+| 4 Compatibility | CPU/architecture/RAM/GPU/VRAM/storage/OS/virtualization/WSL checks, requirements and disk estimate | Unknown is explicit, official vs measured requirements separate; tests for low disk/unknown GPU |
+| 5 Detection | Runtime discovery, manifest/lockfile parsing, dependency/conflict plan, guided setup | Read-only scan, project trust, multiple managers, no global PATH changes or arbitrary scripts |
+| 6 Download/install | Queue/progress/speed/ETA, cancel/retry/resume, integrity and approval, portable & OS installers, verification/recovery | Local mock HTTP tests incl. range/ETag/partial corruption; signed/trusted assets; explicit installation consent; failed install recovery |
+| 7 Runtime management | Side-by-side versions, project/session/global defaults, update/pinning/removal, manager integration | Two versions coexist and project A cannot alter B; removal only owned artifacts; global mutation requires consent |
+| 8 Projects | Create/import/clone, recent/favorites/workspaces/monorepos, config/env, run/build/test, logs, ports, restart/browser | Trusted sample projects serve on loopback, process tree cleanup, secret redaction, no silent migrations |
+| 9 Services | Native Apache/Nginx/PHP/DB/cache, configuration, health, local domains/TLS/reverse proxy, integration with existing stacks | Isolated data dirs/ports, stop only owned processes, external config preservation, backups restored in disposable fixtures |
+| 10 Databases | SQLite/MySQL/MariaDB/Postgres; then SQL Server/MongoDB/Redis; schema/data editor, query, transactions, cancel, import/export/backup; Neon/Supabase | Read-only DB roles tested; pagination/parameterization/identifier escaping; TLS; secrets never logged; cloud API scopes and destructive confirmation |
+| 11 Expansion | Mobile/desktop/AI/game/DevOps/embedded, Docker/Podman, wider catalog, website downloads/docs/catalog/FAQ/security | Platform-specific smoke tests; explicitly mark unverified entries; website metadata signed, no credentials, offline desktop |
+| 12 Release | Security audit, benchmarks, packaging/updater, signing/notarization, beta/stable docs | CI on supported OS/arch, independent real device checks, SBOM/third-party notices, signed release, reproducible acceptance evidence |
+
+Security, documentation, testing and accessibility apply at every phase. No phase is complete on code alone. For each phase create detailed objective/scope/dependencies/tasks/tests/performance/security/deliverables/remaining issues in phase tickets before implementation. Keep main stable; small commits and topic branches, no force push.
+
+## MVP decision (proposed, not user scope reduction)
+First private development milestone: Windows x64 and macOS Apple Silicon verified first, other architectures tracked. JS/TS (Node/npm, React/Vite, Next.js, Express/Nest), Python (uv/venv, Django/FastAPI), PHP (Composer, Laravel) vertical slices; Java/Spring, Go, Rust, .NET and mobile follow in the same roadmap. Start with existing runtime detection then controlled side-by-side portable installs where verified. Run a trusted sample project end-to-end. SQLite/Postgres/MySQL read-only browsing after runner milestone. Do not advertise all 20 languages or 50 frameworks as managed at MVP. No mandatory cloud account. No paid service without consent.
+
+## UI
+Dashboard, projects, catalog, setup, dependencies, runtimes, downloads, installs, services, databases, cloud, compatibility, logs, settings, updates. Global search, progress, empty/error states, toasts, confirmations, shortcuts, dark/light, accessible keyboard navigation, configurable paths, tray if useful. Website: intro, catalog, downloads, requirements, guides, release notes, GitHub, contribution, FAQ, security/privacy and issue reporting.
+
+## Operating rules
+E:\DevUnison on owner PC; no unrelated projects, registry, global PATH, system config, antivirus changes, paid services, sensitive credentials, destructive changes or production deployment without approval. Other users choose their own locations. No claims of unattended activity or unverified support. Record checkpoints and blockers.
