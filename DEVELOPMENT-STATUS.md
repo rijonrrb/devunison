@@ -20,3 +20,6 @@ Original code b9edc02 CI passed (47127088819) and PR #1 merged at 71a028d. Local
 
 ## Phase 5 checkpoint
 Phase 4 original and final review CI passed; 05284d1 fast-forwarded to main. Phase 5 branch phase-5/dependencies: read-only dependency analysis and setup planning baseline verified, initial CI e6acbb8 succeeded (47136559763), expanded local tests 82 Rust (19 dependency), 5 frontend, 20 smoke. Real picker/project/requirements/wizard UI passed. Final hosted CI pending. Native resolver execution and verified active runtime/extension checks remain open; Phase 5 not fully closed. Do not begin Phase 6 yet.
+
+## Phase 5 verification follow-up
+Windows-first baseline now includes approved runtime and PHP extension version checks, installed package evidence and native npm snapshot validation (including bounded workspace/peer cases and exact manager pin). Code 060f46d pushed; previous 055eadc hosted CI passed. Exact local 91 Rust, 5 frontend, 23 smoke checks passed; 6 native Node/npm QA cases, 8 disposable manager QA outcomes, actual native Cargo metadata and desktop consent/cancellation checks. Full multi-ecosystem native adapters/OS containment still open; main intentionally unchanged. See PHASE-5-ACCEPTANCE.md and research/phase-5/VERIFICATION.md.

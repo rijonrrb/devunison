@@ -15,3 +15,5 @@ See MASTER-ROADMAP.md, PHASE-EXECUTION-PLAN.md and PHASE-1-CLOSURE.md.
 macOS native work deferred; core portable. Provider-specific validation remains mandatory before feature support.
 
 Phase 5 read-only baseline locally verified; native resolution and active runtime validation still open. Do not move to Phase 6 until the open acceptance gates are reviewed.
+
+Phase 5 verification follow-up: approved diagnostics, installed evidence and scoped native npm resolution locally verified. Expanded cross-ecosystem native resolver and production trust gates open; do not start Phase 6.

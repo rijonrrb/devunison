@@ -1,0 +1,50 @@
+[
+    {
+        "case":  "npm_workspace_lock_generation",
+        "status":  "pass",
+        "exit":  0,
+        "detail":  "Owned workspace only; local linked packages and peer constraint."
+    },
+    {
+        "case":  "npm_workspace_locked_dry_run",
+        "status":  "pass",
+        "exit":  0,
+        "detail":  "Lock unchanged: True"
+    },
+    {
+        "case":  "npm_workspace_peer_conflict",
+        "status":  "expected_rejection",
+        "exit":  1,
+        "detail":  "Impossible peer constraint with offline cache miss; peer warning observed."
+    },
+    {
+        "case":  "composer_lock_generation",
+        "status":  "pass",
+        "exit":  0,
+        "detail":  "No registry dependencies, no network, no plugins/scripts, no install."
+    },
+    {
+        "case":  "composer_platform_valid",
+        "status":  "pass",
+        "exit":  0,
+        "detail":  "Lock unchanged: True"
+    },
+    {
+        "case":  "composer_platform_conflict",
+        "status":  "expected_rejection",
+        "exit":  1,
+        "detail":  "Impossible PHP minimum in disposable manifest/lock fixture."
+    },
+    {
+        "case":  "pip_offline_resolver",
+        "status":  "pass",
+        "exit":  0,
+        "detail":  "Selected dependency: 1.2.0"
+    },
+    {
+        "case":  "pip_offline_conflict",
+        "status":  "expected_rejection",
+        "exit":  1,
+        "detail":  "No matching local wheel for impossible constraint."
+    }
+]

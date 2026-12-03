@@ -17,3 +17,5 @@ npm ci --ignore-scripts; npm run format:check; npm test; npm run build; cargo fm
 
 ## Phase 5 development preview
 Read-only dependency inventory, native local folder selection, static manifest/lock graph evidence, and setup planning are implemented in the development branch. Native resolution and installation are not yet available. See [Phase 5 acceptance](PHASE-5-ACCEPTANCE.md).
+
+Phase 5 verification update: explicitly approved runtime/extension diagnostics, installed package metadata, and bounded native npm offline lock/workspace validation are now implemented on the development branch. Other native resolver adapters remain open. See [verification report](research/phase-5/VERIFICATION.md).

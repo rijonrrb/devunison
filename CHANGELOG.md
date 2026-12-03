@@ -14,3 +14,5 @@
 
 - Phase 4 final review: WSL CLI/kernel, D3D12 feature query and conservative platform/asset rules; verified and merged 05284d1.
 - Phase 5 read-only baseline: bounded inventory and manifest/lock parsing, native folder selection, graph evidence, conflict reviews, preview plans, setup wizard and service registration discovery. Full native resolution and active runtime verification remain open.
+
+- Phase 5 verification: approved runtime and PHP extension version diagnostics, installed package evidence, native npm offline locked snapshot validation, simple workspace/peer support, fingerprint and manager pin checks, reproducible native QA and IPC/desktop consent tests. Full multi-manager native adapters and production containment remain open.
