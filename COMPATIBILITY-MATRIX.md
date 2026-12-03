@@ -21,3 +21,6 @@ No minimum OS version, RAM, disk or benchmark target claimed until official per-
 
 ## Owner amendment
 Windows-first: observed Windows 10 22H2 x64 probes, Windows 11 recommended production target pending clean CI/VM; Microsoft lifecycle separate from technical compatibility. Windows ARM64 unverified. macOS native adapters/build/test/signing deferred, shared contracts retained. See WINDOWS-PROVIDER-MATRIX. No provider full support claim.
+
+## Phase 4 verified Windows baseline
+Hardware inventory and four-state assessment implemented. See PHASE-4-ACCEPTANCE.md, catalog/requirements-v1.json and research/phase-4/RESEARCH.md. 19 reviewed scoped profiles plus 156 catalog-only fallback entries. Native OS/architecture and individual cached release download size gates. Exact workload/OS servicing/GPU API, runtime presence and installer support remain separate. macOS native validation deferred.

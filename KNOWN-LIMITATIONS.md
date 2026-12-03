@@ -16,3 +16,6 @@ Portable Node, PHP/Python fixture and Tauri typecheck pass. Full desktop launch,
 
 ## Phase 2
 Windows x64 foundation verified on local host and standard hosted Windows CI, not consumer Windows11/ARM64 or macOS compatibility. Debug build only. Future modules visibly planned. Three advisory-bearing lockfile packages absent from Windows x64 tree; revisit other target graphs. GitHub CI actions v4 runtime deprecation warning is nonblocking; maintenance update later. No production credentials, updater, installer, full hardware or provider functionality.
+
+## Phase 4
+Only Windows x64 actual machine verified. Native macOS, ARM64, multi-host benchmarks, DevUnison minimum resource envelope, complete vendor version-by-version requirements, Vulkan/OpenGL/D3D12 capability, WSL runtime/kernel readiness and licensing/OS lifecycle remain unverified. CUDA driver max is not toolkit/model compatibility; individual asset match is not full installation readiness. Generic catalog profiles explicitly unverified. No installation or changes to Windows settings.

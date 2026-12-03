@@ -9,3 +9,5 @@
 - Phase 2 Windows foundation acceptance completed: CI LF normalization, light-theme contrast fix, 23 local automated checks, successful clean hosted Windows CI. Phase 3 ready. No stable release.
 
 - Phase 3: technology catalog and nine live release adapters, local shared website export, conditional HTTP cache, validated batch replacement and rate-limit recovery; patched cryptographic dependency. Windows baseline tested. Production signing/deployment and broader provider coverage remain future work.
+
+- Phase 4: read-only Windows hardware inventory, native GPU/RAM/volume probes, 19 reviewed requirement profiles and 156 unverified catalog fallback entries, compatibility assessment, cached release platform/download checks and native UI. 60 Rust, 5 frontend, 15 smoke, 20 real hardware comparisons passed locally. Hosted CI pending.

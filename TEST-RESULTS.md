@@ -42,3 +42,6 @@ Hosted clean Windows CI passed exact code 8b0df34: https://github.com/rijonrrb/d
 
 ## Phase 3 final hardening recheck
 8eb222b: 41 Rust tests, 5 frontend tests, 9 native smoke checks passed. Conditional feed cache and exhausted quota handling tested with local HTTP fixtures. Live recheck 8 fresh + Composer stale with 100 last-good records; website export and offline reload passed. Final hosted CI https://github.com/rijonrrb/devunison/actions/runs/47096040997. Earlier successful all-nine live run and CI https://github.com/rijonrrb/devunison/actions/runs/47090632685 are recorded in research/phase-3/VERIFIED-CHECKPOINT.md.
+
+## Phase 4 local verification — 2026-12-03
+Code b9edc02 (UI correction after e0a13a0): 60 Rust tests, 5 frontend tests, 15 native smoke checks passed; final UI-only correction rebuilt and smoke retested. 20 independent hardware checks passed; 3 scans; actual native Xcode selection and cached Go release / E-volume interactions verified. Clippy -D warnings, format and TypeScript/build passed. Initial profile serialization nesting and UI locator issues resolved. D3D11 label corrected and retested. Evidence: research/phase-4/local-results.json. Hosted CI pending https://github.com/rijonrrb/devunison/actions/runs/47127088819.
