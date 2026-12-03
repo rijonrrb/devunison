@@ -7,6 +7,9 @@ fn main() {
             "report_smoke",
             "catalog_list",
             "catalog_versions",
+            "hardware_scan",
+            "compatibility_assess",
+            "release_asset_check",
         ]),
     ))
     .expect("Tauri build configuration");

@@ -24,3 +24,6 @@ Sources: https://v2.tauri.app/security/capabilities/ ; https://v2.tauri.app/secu
 
 ## Phase 2 final dependency review
 Full npm audit 0 known vulnerabilities. OSV 442 registry lock entries, four advisory records on three packages (glib alias pair, chrono/proc-macro-error maintenance); all three exact versions absent from current Windows x64 cargo tree. Do not claim all target lockfiles advisory-free. Recheck before other platforms/release. Direct pinned licenses checked; full SBOM and notices later. See research/phase-2/dependency-review.md. Phase 2 security gate limited to foundation; actual full audit open.
+
+## Phase 4 targeted review
+Read-only hardware scan, fixed system executable paths and no profile, process-local module path, bounded stdout/time, no arbitrary command/path from IPC. Typed provider/channel, bounded version/space, volume must be enumerated. No secrets or hardware inventory uploaded or persisted publicly. 494 registry packages rechecked via OSV; package versions/checksums unchanged; four records on three packages absent from Windows x64 dependency graph. npm audit zero known vulnerabilities. Full release audit and other platform graphs remain open. See research/phase-4/RESEARCH.md and local-results.json.

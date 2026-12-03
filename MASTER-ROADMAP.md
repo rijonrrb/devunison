@@ -36,3 +36,6 @@ Phase 1 Windows-first research/planning baseline COMPLETE, see PHASE-1-CLOSURE.m
 
 ## Phase 2 closure — 2026-12-03
 Windows-first foundation completed and verified locally plus hosted CI at code commit 8b0df34. See PHASE-2-ACCEPTANCE.md. Phase 3 next; macOS native work deferred. All subsequent feature gates remain mandatory.
+
+## Phase 4 local acceptance — 2026-12-03
+Windows-first hardware compatibility engine implemented and locally verified. Final CI/integration gate remains; see PHASE-4-ACCEPTANCE.md. Phase 5 dependency planning next after integration. Full requirement/provider support expands with later version-specific gates; macOS native work deferred.

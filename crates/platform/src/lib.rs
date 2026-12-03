@@ -1,3 +1,4 @@
+pub mod hardware;
 use devunison_core::{PlatformAdapter, PlatformFacts};
 
 pub struct Host;

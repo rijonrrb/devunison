@@ -11,3 +11,6 @@ Release gate: pin asset/version, exact license and notice, transitive SBOM, redi
 
 ## Phase 2 pinned direct metadata
 Reviewed Rust and npm manifests for exact installed direct versions, see research/phase-2/dependency-review.md. Permissive metadata; full transitive/SQLite notices and SBOM before redistribution. No bundled third-party runtime installers.
+
+## Phase 4
+Windows bindings 0.62.2 and windows-sys 0.61.2 use existing registry packages; package set/checksums unchanged versus Phase 3. Both Microsoft windows-rs packages declare MIT OR Apache-2.0. System APIs and installed NVIDIA SMI queried; no vendor binaries redistributed. Full SBOM remains release gate.

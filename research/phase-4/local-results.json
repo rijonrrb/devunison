@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-03",
+  "code": "b9edc024307997f5ab98cb55d84383507f7a95ac",
+  "platform": "windows-x64",
+  "profiles": {
+    "reviewed": 19,
+    "catalog_only": 156
+  },
+  "tests": {
+    "rust": {
+      "catalog": 28,
+      "core": 20,
+      "platform": 4,
+      "storage": 8
+    },
+    "frontend": 5,
+    "native_smoke": 15,
+    "hardware_comparison": 20,
+    "failed": 0
+  },
+  "scan_ms": [
+    3241,
+    2942,
+    2978
+  ],
+  "gpu_count": 2,
+  "d3d11_count": 2,
+  "volume_count": 5,
+  "warnings": 0,
+  "visual_qa": {
+    "native_window_ms": 367,
+    "ui_checkpoint_ms": 7703,
+    "process_count": 8,
+    "aggregate_working_set_bytes": 413278208,
+    "aggregate_private_bytes": 299884544,
+    "profile_selection": "Xcode incompatible",
+    "cached_release": "Go and E volume selection, individual asset match/mismatch and download-space results visible",
+    "limitations": "One machine, automation overhead, aggregate working set includes shared pages. Not minimum hardware."
+  },
+  "security": {
+    "registry_entries": 494,
+    "registry_set_unchanged": true,
+    "advisory_records": 4,
+    "advisory_packages_in_windows_tree": 0,
+    "npm_known_vulnerabilities": 0
+  },
+  "hosted_ci": "https://github.com/rijonrrb/devunison/actions/runs/47127088819"
+}

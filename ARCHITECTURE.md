@@ -13,3 +13,6 @@ Windows 11 recommended release target, Windows 10 22H2 legacy compatibility obse
 
 ## Phase 2 implemented baseline
 Actual Rust workspace: crates/core (portable domain/Theme/errors/facts), crates/platform (Host adapter, Windows GlobalMemoryStatusEx, portable unsupported memory fallback), crates/storage (rusqlite bundled, transactional migrations/settings/events), src-tauri (explicit AppManifest and main-local capabilities, typed commands, CSP). Root React/TS/Vite/Tailwind frontend and lockfiles. SQLite v2, 200 retained events/50 recent, fixed non-sensitive messages. No credentials, shell or arbitrary file commands. Future catalog/downloader/installer/service/database crates remain planned. See acceptance and tests.
+
+## Phase 4 implementation
+Portable typed hardware/requirement/asset assessment in crates/core/src/compatibility.rs. Windows probe in crates/platform/src/hardware.rs, embedded fixed CIM script, native RAM/DXGI/D3D11/disk APIs, bounded NVIDIA query. Hardware facts held in process memory with short cache; hardware_scan, compatibility_assess, release_asset_check are explicitly allowed IPC. No executable recipes, settings changes or inventory upload. React compatibility screen, cached release assessment, reviewed embedded requirements-v1.json. Non-Windows adapter reports unknown until native work resumes.

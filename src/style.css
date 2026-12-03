@@ -786,3 +786,120 @@ h1 {
     max-height: 350px;
   }
 }
+.compat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.compat-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.compat-facts > div {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 5px;
+  min-width: 0;
+}
+.compat-facts strong,
+.compat-facts small,
+.compat-device small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.compat-facts strong {
+  font-size: 15px;
+  margin: 6px 0;
+}
+.compat-facts small,
+.compat-device small,
+.compat-check small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.compat-heading {
+  margin: 20px 0 8px !important;
+}
+.compat-device,
+.compat-check {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+.compat-device > div {
+  margin: 7px 0;
+  font-size: 12px;
+}
+.compat-device progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.compat-controls {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.compat-controls label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.compat-controls input,
+.compat-controls select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.compat-source {
+  border: 1px solid var(--line);
+  padding: 10px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.compat-source p {
+  margin: 5px 0;
+}
+.compat-status {
+  font-size: 11px;
+  font-weight: 650;
+}
+.compat-status.compatible {
+  color: #17875e;
+}
+.compat-status.limited {
+  color: #b98220;
+}
+.compat-status.incompatible {
+  color: #d06a65;
+}
+.compat-status.unknown {
+  color: var(--muted);
+}
+.compat-check p {
+  font-size: 12px;
+  margin: 5px 0;
+}
+.compat-check .section-title {
+  margin-bottom: 4px;
+}
+.compat-layout > div:last-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 1080px) {
+  .compat-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compat-release {
+  grid-column: 1/-1;
+}
