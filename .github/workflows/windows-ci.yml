@@ -1,7 +1,7 @@
 name: Windows foundation CI
 on:
   push:
-    branches: [main, 'phase-2/**']
+    branches: [main, 'phase-2/**', 'phase-3/**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -50,3 +50,6 @@ jobs:
         run: |
           if (!(Test-Path target/debug/devunison-desktop.exe)) { throw 'Missing desktop executable' }
           Get-Item target/debug/devunison-desktop.exe | Select-Object Name,Length
+          cargo run --locked -p devunison-catalog --bin catalog-export -- .dev-cache/ci-catalog
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/website-contract.mjs .dev-cache/ci-catalog

@@ -1,14 +1,16 @@
 {
-  "$schema": "../gen/schemas/desktop-schema.json",
-  "identifier": "main-local",
-  "description": "Local main window can read dashboard, update appearance, and report opt-in smoke tests only.",
-  "windows": [
-    "main"
-  ],
-  "local": true,
-  "permissions": [
-    "allow-dashboard",
-    "allow-set-theme",
-    "allow-report-smoke"
-  ]
+    "$schema":  "../gen/schemas/desktop-schema.json",
+    "identifier":  "main-local",
+    "description":  "Local main window: dashboard, appearance, read-only allowlisted catalog metadata and opt-in smoke report.",
+    "windows":  [
+                    "main"
+                ],
+    "local":  true,
+    "permissions":  [
+                        "allow-dashboard",
+                        "allow-set-theme",
+                        "allow-report-smoke",
+                        "allow-catalog-list",
+                        "allow-catalog-versions"
+                    ]
 }

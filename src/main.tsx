@@ -1,3 +1,4 @@
+import TechnologyCatalog from "./catalog";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { invoke } from "@tauri-apps/api/core";
@@ -166,6 +167,40 @@ function App() {
       }
       const rendered =
         document.querySelector('[data-smoke="dashboard"]') !== null;
+      let catalog_loaded = false,
+        catalog_offline = false,
+        invalid_provider_denied = false;
+      try {
+        const c = await invoke<{ entries: unknown[]; schema_version: number }>(
+          "catalog_list",
+        );
+        catalog_loaded = c.schema_version === 1 && c.entries.length >= 150;
+        const v = await invoke<{ status: string; snapshot: unknown }>(
+          "catalog_versions",
+          { provider: "node", refresh: false, offline: true },
+        );
+        catalog_offline = v.status === "empty" && v.snapshot === null;
+      } catch {}
+      try {
+        await invoke("catalog_versions", {
+          provider: "https://evil.invalid",
+          refresh: true,
+          offline: false,
+        });
+      } catch {
+        invalid_provider_denied = true;
+      }
+      setPage("Technology catalog");
+      let catalog_rendered = false;
+      for (let attempt = 0; attempt < 30; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        if (
+          document.querySelectorAll(".catalog-list .catalog-item").length >= 150
+        ) {
+          catalog_rendered = true;
+          break;
+        }
+      }
       await invoke("report_smoke", {
         result: {
           rendered,
@@ -173,6 +208,10 @@ function App() {
           invalid_theme_rejected,
           restricted_denied,
           unknown_denied,
+          catalog_loaded,
+          catalog_rendered,
+          catalog_offline,
+          invalid_provider_denied,
         },
       }).catch((e) => setError(readableError(e)));
     })();
@@ -227,7 +266,7 @@ function App() {
                 >
                   <Icon name={item.icon} />
                   <span>{item.name}</span>
-                  {item.phase > 2 && <span className="nav-indicator" />}
+                  {item.phase > 3 && <span className="nav-indicator" />}
                 </button>
               ))}
             </div>
@@ -432,13 +471,15 @@ function App() {
                       <div>
                         <span className="eyebrow">
                           DEVUNISON /{" "}
-                          {selected.phase === 2 ? "FOUNDATION" : "ROADMAP"}
+                          {selected.phase <= 3 ? "WORKSPACE" : "ROADMAP"}
                         </span>
                         <h1>{page}</h1>
                         <p>{selected.description}</p>
                       </div>
                     </div>
-                    {page === "Settings" ? (
+                    {page === "Technology catalog" ? (
+                      <TechnologyCatalog />
+                    ) : page === "Settings" ? (
                       <section className="panel">
                         <h2>Appearance</h2>
                         <p className="muted">

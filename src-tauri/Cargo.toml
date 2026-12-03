@@ -12,6 +12,7 @@ serde_json.workspace = true
 devunison-core.workspace = true
 devunison-platform.workspace = true
 devunison-storage.workspace = true
+devunison-catalog = { path = "../crates/catalog" }
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]

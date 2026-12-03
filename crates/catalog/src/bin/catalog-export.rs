@@ -1,0 +1,50 @@
+use devunison_catalog::*;
+use std::path::PathBuf;
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let Some(root) = args.first() else {
+        return Err(Error::Invalid);
+    };
+    let root = PathBuf::from(root);
+    std::fs::create_dir_all(&root).map_err(|_| Error::Cache)?;
+    let catalog = catalog()?;
+    std::fs::write(
+        root.join("catalog-v1.json"),
+        serde_json::to_vec_pretty(&catalog).map_err(|_| Error::Invalid)?,
+    )
+    .map_err(|_| Error::Cache)?;
+    let live = args.iter().any(|x| x == "--live");
+    let mut results = Vec::new();
+    // Each provider uses an independent local SQLite connection; no shared network lock.
+    let views = std::thread::scope(|scope| {
+        let jobs: Vec<_> = Provider::ALL
+            .into_iter()
+            .map(|p| {
+                let path = root.join("catalog-cache.sqlite3");
+                scope.spawn(move || -> Result<View> {
+                    let mut cache = Cache::open(&path)?;
+                    if live {
+                        cache.refresh(p, now(), true, &Http::new()?)
+                    } else {
+                        cache.read(p, now())
+                    }
+                })
+            })
+            .collect();
+        jobs.into_iter()
+            .map(|t| t.join().map_err(|_| Error::Network).and_then(|v| v))
+            .collect::<Result<Vec<_>>>()
+    })?;
+    for v in views {
+        let summary = serde_json::json!({"provider":v.provider,"status":v.status,"error":v.error,"count":v.snapshot.as_ref().map(|s|s.releases.len()).unwrap_or(0),"latest_stable":v.snapshot.as_ref().and_then(|s|latest(s,false)).map(|r|&r.version),"latest_lts":v.snapshot.as_ref().and_then(|s|latest(s,true)).map(|r|&r.version)});
+        println!("{}", summary);
+        results.push(v);
+    }
+    let data = serde_json::json!({"schema_version":1,"catalog_revision":catalog.revision,"providers":results});
+    std::fs::write(
+        root.join("releases-v1.json"),
+        serde_json::to_vec_pretty(&data).map_err(|_| Error::Invalid)?,
+    )
+    .map_err(|_| Error::Cache)?;
+    Ok(())
+}

@@ -5,6 +5,8 @@ fn main() {
             "set_theme",
             "restricted_probe",
             "report_smoke",
+            "catalog_list",
+            "catalog_versions",
         ]),
     ))
     .expect("Tauri build configuration");

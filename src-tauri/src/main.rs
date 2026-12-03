@@ -11,6 +11,7 @@ struct AppState {
     platform: Box<dyn PlatformAdapter>,
     data_dir: PathBuf,
     smoke: bool,
+    catalog_locks: std::sync::Arc<[Mutex<()>; 9]>,
 }
 #[derive(Debug, Serialize)]
 struct ApiError {
@@ -81,6 +82,10 @@ struct SmokeResult {
     invalid_theme_rejected: bool,
     restricted_denied: bool,
     unknown_denied: bool,
+    catalog_loaded: bool,
+    catalog_rendered: bool,
+    catalog_offline: bool,
+    invalid_provider_denied: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -98,7 +103,11 @@ fn report_smoke(
         && result.theme_persisted
         && result.invalid_theme_rejected
         && result.restricted_denied
-        && result.unknown_denied;
+        && result.unknown_denied
+        && result.catalog_loaded
+        && result.catalog_rendered
+        && result.catalog_offline
+        && result.invalid_provider_denied;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -108,6 +117,44 @@ fn report_smoke(
     })?;
     app.exit(if pass { 0 } else { 1 });
     Ok(())
+}
+fn catalog_error(_: devunison_catalog::Error) -> ApiError {
+    ApiError {
+        code: "catalog_error",
+        message: "Catalog data could not be loaded. Retry or check local storage.",
+    }
+}
+#[tauri::command]
+fn catalog_list() -> Result<devunison_catalog::Catalog, ApiError> {
+    devunison_catalog::catalog().map_err(catalog_error)
+}
+#[tauri::command]
+async fn catalog_versions(
+    provider: devunison_catalog::Provider,
+    refresh: bool,
+    offline: bool,
+    state: State<'_, AppState>,
+) -> Result<devunison_catalog::View, ApiError> {
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    let locks = state.catalog_locks.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let i = devunison_catalog::Provider::ALL
+            .iter()
+            .position(|p| *p == provider)
+            .ok_or_else(lock_error)?;
+        let _lock = locks[i].lock().map_err(|_| lock_error())?;
+        let mut cache = devunison_catalog::Cache::open(&path).map_err(catalog_error)?;
+        let t = devunison_catalog::now();
+        if offline {
+            return cache.read(provider, t).map_err(catalog_error);
+        }
+        let http = devunison_catalog::Http::new().map_err(catalog_error)?;
+        cache
+            .refresh(provider, t, refresh, &http)
+            .map_err(catalog_error)
+    })
+    .await
+    .map_err(|_| lock_error())?
 }
 fn main() {
     let smoke = cfg!(debug_assertions) && std::env::args_os().any(|a| a == "--smoke-test");
@@ -136,6 +183,7 @@ fn main() {
                 platform: Box::new(Host),
                 data_dir,
                 smoke,
+                catalog_locks: std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(()))),
             });
             Ok(())
         })
@@ -143,7 +191,9 @@ fn main() {
             dashboard,
             set_theme,
             restricted_probe,
-            report_smoke
+            report_smoke,
+            catalog_list,
+            catalog_versions
         ])
         .run(tauri::generate_context!())
         .expect("DevUnison desktop initialization failed");
