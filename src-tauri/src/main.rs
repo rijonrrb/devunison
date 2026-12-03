@@ -12,6 +12,9 @@ struct AppState {
     data_dir: PathBuf,
     smoke: bool,
     catalog_locks: std::sync::Arc<[Mutex<()>; 9]>,
+    hardware_cache: std::sync::Arc<
+        Mutex<Option<(std::time::Instant, devunison_core::compatibility::Hardware)>>,
+    >,
 }
 #[derive(Debug, Serialize)]
 struct ApiError {
@@ -86,6 +89,12 @@ struct SmokeResult {
     catalog_rendered: bool,
     catalog_offline: bool,
     invalid_provider_denied: bool,
+    hardware_loaded: bool,
+    compatibility_rendered: bool,
+    invalid_profile_denied: bool,
+    invalid_volume_denied: bool,
+    oversized_estimate_denied: bool,
+    release_empty_cache: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -107,7 +116,13 @@ fn report_smoke(
         && result.catalog_loaded
         && result.catalog_rendered
         && result.catalog_offline
-        && result.invalid_provider_denied;
+        && result.invalid_provider_denied
+        && result.hardware_loaded
+        && result.compatibility_rendered
+        && result.invalid_profile_denied
+        && result.invalid_volume_denied
+        && result.oversized_estimate_denied
+        && result.release_empty_cache;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -156,6 +171,177 @@ async fn catalog_versions(
     .await
     .map_err(|_| lock_error())?
 }
+#[derive(Serialize)]
+struct HardwareView {
+    hardware: devunison_core::compatibility::Hardware,
+    profiles: Vec<devunison_core::compatibility::Profile>,
+}
+fn requirement_profiles() -> Result<Vec<devunison_core::compatibility::Profile>, ApiError> {
+    use devunison_core::compatibility::Profile;
+    let mut profiles = devunison_core::compatibility::profiles().map_err(|_| compat_error())?;
+    let catalog = devunison_catalog::catalog().map_err(|_| compat_error())?;
+    for e in catalog.entries {
+        profiles.push(Profile {
+            id: format!("catalog:{}", e.id),
+            name: format!("{} — unverified requirements", e.name),
+            source: e.docs.unwrap_or_default(),
+            reviewed: "Not reviewed for this exact tool".into(),
+            scope: "Catalog entry only; version-specific requirement profile not yet verified."
+                .into(),
+            windows_only: false,
+            macos_only: false,
+            x64_only: false,
+            min_build: None,
+            ram_gib: None,
+            recommended_ram_gib: None,
+            disk_gib: None,
+            recommended_disk_gib: None,
+            disk_basis: "Not verified".into(),
+            virtualization: false,
+            slat: false,
+            wsl2: false,
+            gpu_gib: None,
+            nvidia: false,
+            manual: vec!["Exact version, supported platforms and hardware requirements".into()],
+            alternative:
+                "Consult official requirements and select a reviewed profile if available.".into(),
+        });
+    }
+    Ok(profiles)
+}
+fn compat_error() -> ApiError {
+    ApiError {
+        code: "compatibility_unavailable",
+        message: "System compatibility information unavailable. Rescan the system.",
+    }
+}
+#[tauri::command]
+async fn hardware_scan(
+    refresh: bool,
+    state: State<'_, AppState>,
+) -> Result<HardwareView, ApiError> {
+    let cache = state.hardware_cache.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let mut guard = cache.lock().map_err(|_| lock_error())?;
+        let use_cache = guard.as_ref().is_some_and(|(t, _)| {
+            t.elapsed() < std::time::Duration::from_secs(if refresh { 5 } else { 30 })
+        });
+        if !use_cache {
+            *guard = Some((
+                std::time::Instant::now(),
+                devunison_platform::hardware::scan(),
+            ));
+        }
+        let hardware = guard.as_ref().ok_or_else(compat_error)?.1.clone();
+        Ok(HardwareView {
+            hardware,
+            profiles: requirement_profiles()?,
+        })
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+#[tauri::command]
+async fn compatibility_assess(
+    profile_id: String,
+    volume: Option<String>,
+    extra_mib: u64,
+    state: State<'_, AppState>,
+) -> Result<devunison_core::compatibility::Assessment, ApiError> {
+    let cache = state.hardware_cache.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        if profile_id.len() > 100 || extra_mib > 1048576 {
+            return Err(compat_error());
+        }
+        let p = requirement_profiles()?
+            .into_iter()
+            .find(|p| p.id == profile_id)
+            .ok_or_else(compat_error)?;
+        let guard = cache.lock().map_err(|_| lock_error())?;
+        let h = &guard.as_ref().ok_or_else(compat_error)?.1;
+        if volume
+            .as_ref()
+            .is_some_and(|v| !h.volumes.iter().any(|d| &d.id == v))
+        {
+            return Err(compat_error());
+        }
+        Ok(devunison_core::compatibility::assess(
+            h,
+            &p,
+            volume.as_deref(),
+            extra_mib,
+        ))
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+
+#[derive(Serialize)]
+struct ReleaseAssetView {
+    cache_status: String,
+    fetched_at: Option<u64>,
+    release_found: bool,
+    assets: Vec<devunison_core::compatibility::AssetAssessment>,
+}
+#[tauri::command]
+async fn release_asset_check(
+    provider: devunison_catalog::Provider,
+    version: String,
+    channel: devunison_catalog::Channel,
+    volume: Option<String>,
+    state: State<'_, AppState>,
+) -> Result<ReleaseAssetView, ApiError> {
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    let hardware = state.hardware_cache.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        if version.len() > 100 || version.is_empty() {
+            return Err(compat_error());
+        }
+        let guard = hardware.lock().map_err(|_| lock_error())?;
+        let h = &guard.as_ref().ok_or_else(compat_error)?.1;
+        if volume
+            .as_ref()
+            .is_some_and(|v| !h.volumes.iter().any(|d| &d.id == v))
+        {
+            return Err(compat_error());
+        }
+        let c = devunison_catalog::Cache::open(&path).map_err(catalog_error)?;
+        let v = c
+            .read(provider, devunison_catalog::now())
+            .map_err(catalog_error)?;
+        let fetched_at = v.snapshot.as_ref().map(|s| s.fetched_at);
+        let release = v.snapshot.as_ref().and_then(|s| {
+            s.releases
+                .iter()
+                .find(|r| r.version == version && r.channel == channel)
+        });
+        let assets = release
+            .map(|r| {
+                r.assets
+                    .iter()
+                    .map(|a| {
+                        devunison_core::compatibility::assess_asset(
+                            h,
+                            &a.os,
+                            &a.arch,
+                            a.size,
+                            volume.as_deref(),
+                        )
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        Ok(ReleaseAssetView {
+            cache_status: v.status,
+            fetched_at,
+            release_found: release.is_some(),
+            assets,
+        })
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+
 fn main() {
     let smoke = cfg!(debug_assertions) && std::env::args_os().any(|a| a == "--smoke-test");
     tauri::Builder::default()
@@ -184,6 +370,7 @@ fn main() {
                 data_dir,
                 smoke,
                 catalog_locks: std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(()))),
+                hardware_cache: std::sync::Arc::new(Mutex::new(None)),
             });
             Ok(())
         })
@@ -193,7 +380,10 @@ fn main() {
             restricted_probe,
             report_smoke,
             catalog_list,
-            catalog_versions
+            catalog_versions,
+            hardware_scan,
+            compatibility_assess,
+            release_asset_check
         ])
         .run(tauri::generate_context!())
         .expect("DevUnison desktop initialization failed");

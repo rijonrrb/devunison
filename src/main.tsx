@@ -1,3 +1,4 @@
+import Compatibility from "./compatibility";
 import TechnologyCatalog from "./catalog";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -201,6 +202,78 @@ function App() {
           break;
         }
       }
+      let hardware_loaded = false,
+        compatibility_rendered = false,
+        invalid_profile_denied = false;
+      try {
+        const h = await invoke<{
+          hardware: { os: string; total_memory: number | null };
+          profiles: unknown[];
+        }>("hardware_scan", { refresh: false });
+        hardware_loaded =
+          h.hardware.os === "windows" &&
+          h.hardware.total_memory !== null &&
+          h.profiles.length > 150;
+        const r = await invoke<{ status: string }>("compatibility_assess", {
+          profileId: "xcode",
+          volume: null,
+          extraMib: 0,
+        });
+        hardware_loaded = hardware_loaded && r.status === "incompatible";
+      } catch {}
+      try {
+        await invoke("compatibility_assess", {
+          profileId: "../bad",
+          volume: null,
+          extraMib: 0,
+        });
+      } catch {
+        invalid_profile_denied = true;
+      }
+      let invalid_volume_denied = false,
+        oversized_estimate_denied = false,
+        release_empty_cache = false;
+      try {
+        await invoke("compatibility_assess", {
+          profileId: "wsl-os",
+          volume: "../bad",
+          extraMib: 0,
+        });
+      } catch {
+        invalid_volume_denied = true;
+      }
+      try {
+        await invoke("compatibility_assess", {
+          profileId: "wsl-os",
+          volume: null,
+          extraMib: 1048577,
+        });
+      } catch {
+        oversized_estimate_denied = true;
+      }
+      try {
+        const r = await invoke<{
+          release_found: boolean;
+          cache_status: string;
+        }>("release_asset_check", {
+          provider: "node",
+          version: "v1.0.0",
+          channel: "stable",
+          volume: null,
+        });
+        release_empty_cache = !r.release_found && r.cache_status === "empty";
+      } catch {}
+      setPage("Compatibility");
+      for (let attempt = 0; attempt < 50; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        if (
+          document.querySelector('[data-compat="facts"]') &&
+          document.querySelector('[data-compat="assessment"]')
+        ) {
+          compatibility_rendered = true;
+          break;
+        }
+      }
       await invoke("report_smoke", {
         result: {
           rendered,
@@ -212,6 +285,12 @@ function App() {
           catalog_rendered,
           catalog_offline,
           invalid_provider_denied,
+          hardware_loaded,
+          compatibility_rendered,
+          invalid_profile_denied,
+          invalid_volume_denied,
+          oversized_estimate_denied,
+          release_empty_cache,
         },
       }).catch((e) => setError(readableError(e)));
     })();
@@ -266,7 +345,7 @@ function App() {
                 >
                   <Icon name={item.icon} />
                   <span>{item.name}</span>
-                  {item.phase > 3 && <span className="nav-indicator" />}
+                  {item.phase > 4 && <span className="nav-indicator" />}
                 </button>
               ))}
             </div>
@@ -413,14 +492,14 @@ function App() {
                       <section className="panel">
                         <div className="section-title">
                           <h2>Available now</h2>
-                          <span className="tag subtle">Phase 02</span>
+                          <span className="tag subtle">Phase 04</span>
                         </div>
                         <div className="feature-list">
                           {[
                             {
                               name: "Compatibility" as Page,
                               icon: "monitor",
-                              desc: "Read-only Windows host facts",
+                              desc: "Hardware inventory and requirement checks",
                             },
                             {
                               name: "Activity" as Page,
@@ -471,7 +550,7 @@ function App() {
                       <div>
                         <span className="eyebrow">
                           DEVUNISON /{" "}
-                          {selected.phase <= 3 ? "WORKSPACE" : "ROADMAP"}
+                          {selected.phase <= 4 ? "WORKSPACE" : "ROADMAP"}
                         </span>
                         <h1>{page}</h1>
                         <p>{selected.description}</p>
@@ -524,33 +603,7 @@ function App() {
                         <Activity data={data} />
                       </section>
                     ) : page === "Compatibility" ? (
-                      <section className="panel">
-                        <h2>Detected host facts</h2>
-                        <p className="muted">
-                          Basic Phase 2 facts only. Tool-specific compatibility
-                          and GPU checks are planned for Phase 4.
-                        </p>
-                        <dl className="facts">
-                          <dt>OS</dt>
-                          <dd>{data.platform.os}</dd>
-                          <dt>Process architecture</dt>
-                          <dd>{data.platform.architecture}</dd>
-                          <dt>Logical processors available</dt>
-                          <dd>
-                            {data.platform.logical_processors ?? "Unknown"}
-                          </dd>
-                          <dt>Total physical memory</dt>
-                          <dd>
-                            {formatMemory(data.platform.total_memory_bytes)}
-                          </dd>
-                          <dt>Native adapter</dt>
-                          <dd>
-                            {data.platform.native_adapter
-                              ? "Windows"
-                              : "Not implemented"}
-                          </dd>
-                        </dl>
-                      </section>
+                      <Compatibility />
                     ) : (
                       <section className="panel planned">
                         <div className="feature-icon">

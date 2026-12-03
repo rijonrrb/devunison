@@ -1,7 +1,7 @@
 {
     "$schema":  "../gen/schemas/desktop-schema.json",
     "identifier":  "main-local",
-    "description":  "Local main window: dashboard, appearance, read-only allowlisted catalog metadata and opt-in smoke report.",
+    "description":  "Local main window: dashboard, appearance, catalog, read-only hardware and compatibility, opt-in smoke.",
     "windows":  [
                     "main"
                 ],
@@ -11,6 +11,9 @@
                         "allow-set-theme",
                         "allow-report-smoke",
                         "allow-catalog-list",
-                        "allow-catalog-versions"
+                        "allow-catalog-versions",
+                        "allow-hardware-scan",
+                        "allow-compatibility-assess",
+                        "allow-release-asset-check"
                     ]
 }

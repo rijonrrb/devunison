@@ -690,6 +690,7 @@ name = "devunison-core"
 version = "0.2.0"
 dependencies = [
  "serde",
+ "serde_json",
  "thiserror 2.0.21",
 ]
 
@@ -712,6 +713,9 @@ name = "devunison-platform"
 version = "0.2.0"
 dependencies = [
  "devunison-core",
+ "serde",
+ "serde_json",
+ "windows",
  "windows-sys 0.61.2",
 ]
 
