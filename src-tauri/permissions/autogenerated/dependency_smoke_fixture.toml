@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-smoke-fixture"
+description = "Enables the dependency_smoke_fixture command without any pre-configured scope."
+commands.allow = ["dependency_smoke_fixture"]
+
+[[permission]]
+identifier = "deny-dependency-smoke-fixture"
+description = "Denies the dependency_smoke_fixture command without any pre-configured scope."
+commands.deny = ["dependency_smoke_fixture"]

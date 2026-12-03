@@ -1,0 +1,47 @@
+[
+    {
+        "case":  "node_runtime_probe",
+        "status":  "pass",
+        "version":  "26.13.0"
+    },
+    {
+        "case":  "valid",
+        "status":  "native_dry_run_passed",
+        "manager_version":  "11.20.0",
+        "workspace_count":  0,
+        "elapsed_ms":  1762,
+        "source_unchanged":  true
+    },
+    {
+        "case":  "stale",
+        "status":  "native_review",
+        "manager_version":  "11.20.0",
+        "workspace_count":  0,
+        "elapsed_ms":  1944,
+        "source_unchanged":  true
+    },
+    {
+        "case":  "manager-pin",
+        "status":  "manager_pin_mismatch",
+        "manager_version":  "11.20.0",
+        "workspace_count":  0,
+        "elapsed_ms":  334,
+        "source_unchanged":  true
+    },
+    {
+        "case":  "workspace",
+        "status":  "native_dry_run_passed",
+        "manager_version":  "11.20.0",
+        "workspace_count":  2,
+        "elapsed_ms":  1933,
+        "source_unchanged":  true
+    },
+    {
+        "case":  "workspace-stale",
+        "status":  "native_review",
+        "manager_version":  "11.20.0",
+        "workspace_count":  2,
+        "elapsed_ms":  3141,
+        "source_unchanged":  true
+    }
+]

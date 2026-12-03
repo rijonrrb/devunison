@@ -1,3 +1,4 @@
+import Dependencies from "./dependencies";
 import Compatibility from "./compatibility";
 import TechnologyCatalog from "./catalog";
 import React, { useEffect, useState } from "react";
@@ -274,6 +275,110 @@ function App() {
           break;
         }
       }
+      let dependency_fixture_loaded = false,
+        dependency_rendered = false,
+        setup_rendered = false,
+        invalid_dependency_page_denied = false,
+        invalid_target_denied = false,
+        invalid_probe_denied = false,
+        invalid_resolver_denied = false,
+        installed_evidence_loaded = false;
+      try {
+        const d = await invoke<{
+          generation: number;
+          files: number;
+          locked: number;
+          edges: number;
+          executable: boolean;
+        }>("dependency_smoke_fixture");
+        dependency_fixture_loaded =
+          d.files === 4 && d.locked === 2 && d.edges === 1 && !d.executable;
+        const page = await invoke<{ total: number; rows: unknown[] }>(
+          "dependency_page",
+          {
+            table: "locked",
+            generation: d.generation,
+            offset: 0,
+            limit: 1,
+            search: "",
+          },
+        );
+        dependency_fixture_loaded =
+          dependency_fixture_loaded &&
+          page.total === 2 &&
+          page.rows.length === 1;
+        try {
+          await invoke("dependency_page", {
+            table: "locked",
+            generation: d.generation,
+            offset: 0,
+            limit: 101,
+            search: "",
+          });
+        } catch {
+          invalid_dependency_page_denied = true;
+        }
+        try {
+          await invoke("dependency_preset", {
+            target: "../invalid",
+            frameworkVersion: null,
+            version: null,
+          });
+        } catch {
+          invalid_target_denied = true;
+        }
+        const installed = await invoke<{ total: number; rows: unknown[] }>(
+          "dependency_page",
+          {
+            table: "installed",
+            generation: d.generation,
+            offset: 0,
+            limit: 20,
+            search: "",
+          },
+        );
+        installed_evidence_loaded =
+          installed.total > 0 && installed.rows.length > 0;
+        try {
+          await invoke("dependency_probe_candidate", {
+            generation: d.generation,
+            path: "invalid.exe",
+            tool: "node",
+            mode: "clean",
+          });
+        } catch {
+          invalid_probe_denied = true;
+        }
+        try {
+          await invoke("dependency_resolve_npm", {
+            generation: d.generation,
+            path: "invalid.exe",
+          });
+        } catch {
+          invalid_resolver_denied = true;
+        }
+        setPage("Dependencies");
+        for (let i = 0; i < 60; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+          if (document.querySelector('[data-deps="overview"]')) {
+            dependency_rendered = true;
+            break;
+          }
+        }
+        setPage("Environment setup");
+        for (let i = 0; i < 60; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+          if (document.querySelector('[data-deps="wizard"]')) {
+            setup_rendered = true;
+            break;
+          }
+        }
+        const p = await invoke<{ checks: unknown[]; executable: boolean }>(
+          "dependency_preset",
+          { target: "node", frameworkVersion: null, version: null },
+        );
+        setup_rendered = setup_rendered && p.checks.length > 0 && !p.executable;
+      } catch {}
       await invoke("report_smoke", {
         result: {
           rendered,
@@ -291,6 +396,14 @@ function App() {
           invalid_volume_denied,
           oversized_estimate_denied,
           release_empty_cache,
+          dependency_fixture_loaded,
+          dependency_rendered,
+          setup_rendered,
+          invalid_dependency_page_denied,
+          invalid_target_denied,
+          invalid_probe_denied,
+          invalid_resolver_denied,
+          installed_evidence_loaded,
         },
       }).catch((e) => setError(readableError(e)));
     })();
@@ -308,7 +421,7 @@ function App() {
     }
   }
   const selected = pages.find((x) => x.name === page)!;
-  const matches = searchPages(query);
+  const matches = searchPages(query).filter((i) => i.phase <= 5);
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -330,26 +443,29 @@ function App() {
           </div>
         </div>
         <nav aria-label="Main navigation">
-          {navigation.map((g) => (
-            <div className="nav-group" key={g.group}>
-              <h2>{g.group}</h2>
-              {g.items.map((item) => (
-                <button
-                  key={item.name}
-                  className={page === item.name ? "nav active" : "nav"}
-                  aria-current={page === item.name ? "page" : undefined}
-                  onClick={() => {
-                    setPage(item.name);
-                    setQuery("");
-                  }}
-                >
-                  <Icon name={item.icon} />
-                  <span>{item.name}</span>
-                  {item.phase > 4 && <span className="nav-indicator" />}
-                </button>
-              ))}
-            </div>
-          ))}
+          {navigation
+            .filter((g) => g.items.some((i) => i.phase <= 5))
+            .map((g) => (
+              <div className="nav-group" key={g.group}>
+                <h2>{g.group}</h2>
+                {g.items
+                  .filter((i) => i.phase <= 5)
+                  .map((item) => (
+                    <button
+                      key={item.name}
+                      className={page === item.name ? "nav active" : "nav"}
+                      aria-current={page === item.name ? "page" : undefined}
+                      onClick={() => {
+                        setPage(item.name);
+                        setQuery("");
+                      }}
+                    >
+                      <Icon name={item.icon} />
+                      <span>{item.name}</span>
+                    </button>
+                  ))}
+              </div>
+            ))}
         </nav>
         <div className="sidebar-footer">
           <span className="status-dot" />
@@ -492,7 +608,7 @@ function App() {
                       <section className="panel">
                         <div className="section-title">
                           <h2>Available now</h2>
-                          <span className="tag subtle">Phase 04</span>
+                          <span className="tag subtle">Phase 05</span>
                         </div>
                         <div className="feature-list">
                           {[
@@ -550,7 +666,7 @@ function App() {
                       <div>
                         <span className="eyebrow">
                           DEVUNISON /{" "}
-                          {selected.phase <= 4 ? "WORKSPACE" : "ROADMAP"}
+                          {selected.phase <= 5 ? "WORKSPACE" : "ROADMAP"}
                         </span>
                         <h1>{page}</h1>
                         <p>{selected.description}</p>
@@ -602,6 +718,10 @@ function App() {
                         </div>
                         <Activity data={data} />
                       </section>
+                    ) : page === "Dependencies" ? (
+                      <Dependencies mode="dependencies" />
+                    ) : page === "Environment setup" ? (
+                      <Dependencies mode="setup" />
                     ) : page === "Compatibility" ? (
                       <Compatibility />
                     ) : (

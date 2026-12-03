@@ -9,8 +9,9 @@ const versions=JSON.parse(readFileSync(join(root,"releases-v1.json"),"utf8"));
 assert.deepEqual(exported,seed);
 assert.equal(versions.schema_version,1);
 assert.equal(versions.catalog_revision,seed.revision);
-assert.equal(versions.providers.length,9);
-assert.equal(new Set(versions.providers.map(v=>v.provider)).size,9);
+const configured=new Set(seed.entries.map(e=>e.provider).filter(Boolean));
+assert.equal(versions.providers.length,configured.size);
+assert.deepEqual(new Set(versions.providers.map(v=>v.provider)),configured);
 for(const p of versions.providers){
  if(p.snapshot){
   assert.equal(p.snapshot.provider,p.provider);assert.equal(p.snapshot.schema_version,1);

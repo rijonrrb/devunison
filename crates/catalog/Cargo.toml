@@ -12,3 +12,7 @@ rusqlite = { version = "=0.43.0", features = ["bundled"] }
 semver = "1"
 toml = "0.8"
 ed25519-dalek = "=3.0.0"
+
+pep440_rs = "=0.7.3"
+
+quick-xml = "=0.42.0"

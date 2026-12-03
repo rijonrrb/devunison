@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-rescan-project"
+description = "Enables the dependency_rescan_project command without any pre-configured scope."
+commands.allow = ["dependency_rescan_project"]
+
+[[permission]]
+identifier = "deny-dependency-rescan-project"
+description = "Denies the dependency_rescan_project command without any pre-configured scope."
+commands.deny = ["dependency_rescan_project"]

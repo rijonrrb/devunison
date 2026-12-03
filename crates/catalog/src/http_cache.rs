@@ -83,7 +83,7 @@ fn valid_header(v: &str) -> bool {
     !v.is_empty() && v.len() <= 1024 && reqwest::header::HeaderValue::from_str(v).is_ok()
 }
 fn request(client: &Client, url: &str, cached: Option<&Feed>) -> Result<Feed> {
-    let mut req = client.get(url);
+    let mut req = metadata_request(client, url);
     let mut conditional = false;
     if let Some(f) = cached {
         if let Some(v) = f.etag.as_ref().filter(|v| valid_header(v)) {

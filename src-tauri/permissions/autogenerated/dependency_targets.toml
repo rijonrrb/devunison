@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-targets"
+description = "Enables the dependency_targets command without any pre-configured scope."
+commands.allow = ["dependency_targets"]
+
+[[permission]]
+identifier = "deny-dependency-targets"
+description = "Denies the dependency_targets command without any pre-configured scope."
+commands.deny = ["dependency_targets"]

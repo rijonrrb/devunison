@@ -1,7 +1,7 @@
 name: Windows foundation CI
 on:
   push:
-    branches: [main, 'phase-2/**', 'phase-3/**', 'phase-4/**']
+    branches: [main, 'phase-2/**', 'phase-3/**', 'phase-4/**', 'phase-5/**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -45,6 +45,12 @@ jobs:
           cargo test --locked --workspace
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --locked -p devunison-desktop
+      - name: Native dependency verifier QA
+        shell: pwsh
+        run: |
+          cargo build --locked -p devunison-dependencies --bin dependency-probe --bin dependency-resolve
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\scripts\phase5-npm-qa.ps1 -Node (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
       - name: Verify embedded desktop executable exists
         shell: pwsh
         run: |

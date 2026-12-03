@@ -14,3 +14,6 @@ Reviewed Rust and npm manifests for exact installed direct versions, see researc
 
 ## Phase 4
 Windows bindings 0.62.2 and windows-sys 0.61.2 use existing registry packages; package set/checksums unchanged versus Phase 3. Both Microsoft windows-rs packages declare MIT OR Apache-2.0. System APIs and installed NVIDIA SMI queried; no vendor binaries redistributed. Full SBOM remains release gate.
+
+## Phase 5
+New direct dependencies node-semver 2.2.0, pep440_rs 0.7.3, serde-saphyr 2.2.0, Tauri dialog 2.8.4; existing quick-xml, TOML, semver and sha2 reused. New package licensing checked against downloaded Cargo manifests where available; see research/phase-5/dependency-review.json. No proprietary project or installer binaries distributed. Complete license notices and SBOM required before production distribution.

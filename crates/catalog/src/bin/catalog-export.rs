@@ -16,25 +16,30 @@ fn main() -> Result<()> {
     let live = args.iter().any(|x| x == "--live");
     let mut results = Vec::new();
     // Each provider uses an independent local SQLite connection; no shared network lock.
-    let views = std::thread::scope(|scope| {
-        let jobs: Vec<_> = Provider::ALL
-            .into_iter()
-            .map(|p| {
-                let path = root.join("catalog-cache.sqlite3");
-                scope.spawn(move || -> Result<View> {
-                    let mut cache = Cache::open(&path)?;
-                    if live {
-                        cache.refresh(p, now(), true, &Http::with_cache(&path)?)
-                    } else {
-                        cache.read(p, now())
-                    }
+    let mut views = Vec::new();
+    for batch in Provider::ALL.chunks(4) {
+        let results = std::thread::scope(|scope| {
+            let jobs: Vec<_> = batch
+                .iter()
+                .copied()
+                .map(|p| {
+                    let path = root.join("catalog-cache.sqlite3");
+                    scope.spawn(move || -> Result<View> {
+                        let mut cache = Cache::open(&path)?;
+                        if live {
+                            cache.refresh(p, now(), true, &Http::with_cache(&path)?)
+                        } else {
+                            cache.read(p, now())
+                        }
+                    })
                 })
-            })
-            .collect();
-        jobs.into_iter()
-            .map(|t| t.join().map_err(|_| Error::Network).and_then(|v| v))
-            .collect::<Result<Vec<_>>>()
-    })?;
+                .collect();
+            jobs.into_iter()
+                .map(|t| t.join().map_err(|_| Error::Network).and_then(|v| v))
+                .collect::<Result<Vec<_>>>()
+        })?;
+        views.extend(results);
+    }
     for v in views {
         let summary = serde_json::json!({"provider":v.provider,"status":v.status,"error":v.error,"count":v.snapshot.as_ref().map(|s|s.releases.len()).unwrap_or(0),"latest_stable":v.snapshot.as_ref().and_then(|s|latest(s,false)).map(|r|&r.version),"latest_lts":v.snapshot.as_ref().and_then(|s|latest(s,true)).map(|r|&r.version)});
         println!("{}", summary);

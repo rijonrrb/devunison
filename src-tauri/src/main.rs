@@ -1,4 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod dependency_ipc;
 use devunison_core::{Dashboard, PlatformAdapter, Theme};
 use devunison_platform::Host;
 use devunison_storage::{StorageError, Store};
@@ -11,7 +12,8 @@ struct AppState {
     platform: Box<dyn PlatformAdapter>,
     data_dir: PathBuf,
     smoke: bool,
-    catalog_locks: std::sync::Arc<[Mutex<()>; 9]>,
+    dependencies: std::sync::Arc<Mutex<dependency_ipc::DependencyState>>,
+    catalog_locks: std::sync::Arc<[Mutex<()>; devunison_catalog::Provider::ALL.len()]>,
     hardware_cache: std::sync::Arc<
         Mutex<Option<(std::time::Instant, devunison_core::compatibility::Hardware)>>,
     >,
@@ -95,6 +97,14 @@ struct SmokeResult {
     invalid_volume_denied: bool,
     oversized_estimate_denied: bool,
     release_empty_cache: bool,
+    dependency_fixture_loaded: bool,
+    dependency_rendered: bool,
+    setup_rendered: bool,
+    invalid_dependency_page_denied: bool,
+    invalid_target_denied: bool,
+    invalid_probe_denied: bool,
+    invalid_resolver_denied: bool,
+    installed_evidence_loaded: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -122,7 +132,15 @@ fn report_smoke(
         && result.invalid_profile_denied
         && result.invalid_volume_denied
         && result.oversized_estimate_denied
-        && result.release_empty_cache;
+        && result.release_empty_cache
+        && result.dependency_fixture_loaded
+        && result.dependency_rendered
+        && result.setup_rendered
+        && result.invalid_dependency_page_denied
+        && result.invalid_target_denied
+        && result.invalid_probe_denied
+        && result.invalid_resolver_denied
+        && result.installed_evidence_loaded;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -171,6 +189,45 @@ async fn catalog_versions(
     .await
     .map_err(|_| lock_error())?
 }
+
+#[tauri::command]
+async fn catalog_asset_size(
+    provider: devunison_catalog::Provider,
+    url: String,
+    state: State<'_, AppState>,
+) -> Result<Option<u64>, ApiError> {
+    if url.len() > 2048 {
+        return Err(catalog_error(devunison_catalog::Error::Invalid));
+    }
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    let locks = state.catalog_locks.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let i = devunison_catalog::Provider::ALL
+            .iter()
+            .position(|p| *p == provider)
+            .ok_or_else(lock_error)?;
+        let _lock = locks[i].lock().map_err(|_| lock_error())?;
+        let cache = devunison_catalog::Cache::open(&path).map_err(catalog_error)?;
+        let view = cache
+            .read(provider, devunison_catalog::now())
+            .map_err(catalog_error)?;
+        let asset = view
+            .snapshot
+            .and_then(|s| {
+                s.releases
+                    .into_iter()
+                    .flat_map(|r| r.assets)
+                    .find(|a| a.url == url)
+            })
+            .ok_or_else(|| catalog_error(devunison_catalog::Error::Invalid))?;
+        devunison_catalog::Http::new()
+            .and_then(|h| h.asset_size(provider, &asset))
+            .map_err(catalog_error)
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+
 #[derive(Serialize)]
 struct HardwareView {
     hardware: devunison_core::compatibility::Hardware,
@@ -345,6 +402,7 @@ async fn release_asset_check(
 fn main() {
     let smoke = cfg!(debug_assertions) && std::env::args_os().any(|a| a == "--smoke-test");
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
             // Dev/test environment override is local process configuration, never exposed via IPC.
             let data_dir = if cfg!(debug_assertions) {
@@ -369,6 +427,9 @@ fn main() {
                 platform: Box::new(Host),
                 data_dir,
                 smoke,
+                dependencies: std::sync::Arc::new(Mutex::new(
+                    dependency_ipc::DependencyState::default(),
+                )),
                 catalog_locks: std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(()))),
                 hardware_cache: std::sync::Arc::new(Mutex::new(None)),
             });
@@ -381,9 +442,21 @@ fn main() {
             report_smoke,
             catalog_list,
             catalog_versions,
+            catalog_asset_size,
             hardware_scan,
             compatibility_assess,
-            release_asset_check
+            release_asset_check,
+            dependency_ipc::dependency_state,
+            dependency_ipc::dependency_scan_host,
+            dependency_ipc::dependency_open_project,
+            dependency_ipc::dependency_rescan_project,
+            dependency_ipc::dependency_clear_project,
+            dependency_ipc::dependency_page,
+            dependency_ipc::dependency_targets,
+            dependency_ipc::dependency_preset,
+            dependency_ipc::dependency_probe_candidate,
+            dependency_ipc::dependency_resolve_npm,
+            dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())
         .expect("DevUnison desktop initialization failed");

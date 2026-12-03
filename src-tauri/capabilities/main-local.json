@@ -1,7 +1,7 @@
 {
     "$schema":  "../gen/schemas/desktop-schema.json",
     "identifier":  "main-local",
-    "description":  "Local main window: dashboard, appearance, catalog, read-only hardware and compatibility, opt-in smoke.",
+    "description":  "Local window: read-only inventory, native project folder selection, static dependency planning, existing catalog and compatibility; no filesystem plugin permission.",
     "windows":  [
                     "main"
                 ],
@@ -12,8 +12,20 @@
                         "allow-report-smoke",
                         "allow-catalog-list",
                         "allow-catalog-versions",
+                        "allow-catalog-asset-size",
                         "allow-hardware-scan",
                         "allow-compatibility-assess",
-                        "allow-release-asset-check"
+                        "allow-release-asset-check",
+                        "allow-dependency-state",
+                        "allow-dependency-scan-host",
+                        "allow-dependency-open-project",
+                        "allow-dependency-rescan-project",
+                        "allow-dependency-clear-project",
+                        "allow-dependency-page",
+                        "allow-dependency-targets",
+                        "allow-dependency-preset",
+                        "allow-dependency-smoke-fixture",
+                        "allow-dependency-probe-candidate",
+                        "allow-dependency-resolve-npm"
                     ]
 }

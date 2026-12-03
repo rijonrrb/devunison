@@ -13,6 +13,8 @@ devunison-core.workspace = true
 devunison-platform.workspace = true
 devunison-storage.workspace = true
 devunison-catalog = { path = "../crates/catalog" }
+devunison-dependencies = { path = "../crates/dependencies" }
+tauri-plugin-dialog = "=2.8.4"
 [features]
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]

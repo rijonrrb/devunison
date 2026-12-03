@@ -16,3 +16,9 @@ Actual Rust workspace: crates/core (portable domain/Theme/errors/facts), crates/
 
 ## Phase 4 implementation
 Portable typed hardware/requirement/asset assessment in crates/core/src/compatibility.rs. Windows probe in crates/platform/src/hardware.rs, embedded fixed CIM script, native RAM/DXGI/D3D11/disk APIs, bounded NVIDIA query. Hardware facts held in process memory with short cache; hardware_scan, compatibility_assess, release_asset_check are explicitly allowed IPC. No executable recipes, settings changes or inventory upload. React compatibility screen, cached release assessment, reviewed embedded requirements-v1.json. Non-Windows adapter reports unknown until native work resumes.
+
+## Phase 5
+crates/dependencies portable model, bounded Windows-aware filesystem scanner, static format adapters, passive inventory, native-manager preview and scoped version evaluators. Tauri dependency IPC stores session-local inventory/project/plan with generation checks and bounded paginated views; native folder picker through pinned Tauri dialog. React Dependencies and Environment setup screens, 31 presets, cached official runtime selections and reference hardware profiles. No install commands are executable. Native resolution and complete platform adapters remain later acceptance work.
+
+## Phase 5 verification follow-up
+Session-scoped approved diagnostics and sanitized npm snapshot resolver in crates/dependencies; fixed argv, SHA-256 evidence, cleaned environment, Job Object/time/output bounds and explicit native approval. Installed evidence remains passive. npm CLI resolves bounded registry and workspace snapshots in app data scratch, original sources unchanged; manager version/pin verified. No installer or arbitrary project execution. Not an OS sandbox.

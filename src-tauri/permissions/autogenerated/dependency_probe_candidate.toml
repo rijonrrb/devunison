@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-probe-candidate"
+description = "Enables the dependency_probe_candidate command without any pre-configured scope."
+commands.allow = ["dependency_probe_candidate"]
+
+[[permission]]
+identifier = "deny-dependency-probe-candidate"
+description = "Denies the dependency_probe_candidate command without any pre-configured scope."
+commands.deny = ["dependency_probe_candidate"]

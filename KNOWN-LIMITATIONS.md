@@ -19,3 +19,12 @@ Windows x64 foundation verified on local host and standard hosted Windows CI, no
 
 ## Phase 4
 Only Windows x64 actual machine verified. Native macOS, ARM64, multi-host benchmarks, DevUnison minimum resource envelope, complete vendor version-by-version requirements, Vulkan/OpenGL/D3D12 capability, WSL runtime/kernel readiness and licensing/OS lifecycle remain unverified. CUDA driver max is not toolkit/model compatibility; individual asset match is not full installation readiness. Generic catalog profiles explicitly unverified. No installation or changes to Windows settings.
+
+## Phase 5 remaining acceptance work
+Passive file/SDK metadata is not a verified active runtime; wrappers and aliases can be unresolved. PHP DLL presence does not establish loaded extensions or ABI. Native package-manager dry-run/resolution, complete workspace/peer/marker/target semantics, installed package verification, full dynamic Gradle/Maven/MSBuild/Ruby/CMake models, binary Bun lock, every framework version's recipe, approved probe isolation and broader real-world project coverage remain unverified. Scan bounds and lock graph ambiguity are explicit. macOS/ARM64 native execution deferred. Phase 5 remains open.
+
+## Phase 5 updated limitations
+Approved fixed executable probes and scoped native npm v3 dry-runs now implemented and tested. Installed metadata inspection covers Node, Composer and conventional Windows .venv direct declarations; it is not complete installed/transitive runtime selection. Composer/pip/Cargo native manager QA passed only as owner-operated integration fixtures, not app-native adapters. npm native support bounded to registry packages and explicit/simple workspace globs; custom registry/overrides/local/git, complex workspace patterns and unsupported formats require review. No actual installation, full OS sandbox, authenticated publisher trust or universal graph fidelity. .NET host observed with no SDK. Keep expanded Phase 5 acceptance open.
+
+## Walkthrough follow-up
+91/110 configured providers responded fresh in initial live QA; 19 rate-limited and 46 entries reference-only. Registry/package/tag metadata is not a binary, install, compatibility or lifecycle guarantee. Next.js latest-only; history bound. Missing LTS/EOL, download sizes and platform requirements remain explicit. Full native manager adapters and complete installed graph remain open. New project wizard generates a plan only; automatic project creation requires Phase 6–8 verified installation and runner infrastructure.

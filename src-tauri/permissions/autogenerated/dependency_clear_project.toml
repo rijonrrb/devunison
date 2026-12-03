@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-clear-project"
+description = "Enables the dependency_clear_project command without any pre-configured scope."
+commands.allow = ["dependency_clear_project"]
+
+[[permission]]
+identifier = "deny-dependency-clear-project"
+description = "Denies the dependency_clear_project command without any pre-configured scope."
+commands.deny = ["dependency_clear_project"]

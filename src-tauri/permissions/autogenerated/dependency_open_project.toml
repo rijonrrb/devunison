@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-open-project"
+description = "Enables the dependency_open_project command without any pre-configured scope."
+commands.allow = ["dependency_open_project"]
+
+[[permission]]
+identifier = "deny-dependency-open-project"
+description = "Denies the dependency_open_project command without any pre-configured scope."
+commands.deny = ["dependency_open_project"]
