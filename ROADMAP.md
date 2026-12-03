@@ -1,11 +1,15 @@
-﻿# Roadmap
-
-- [ ] Phase 1: Rust/Tauri/React foundation and tests
-- [ ] Phase 2: Read-only PHP Composer Node Git and manifest discovery
-- [ ] Phase 3: Version resolution and dry-run plans
-- [ ] Phase 4: Approved provider installs and verification
-- [ ] Phase 5: XAMPP Laragon runtime and MySQL management
-- [ ] Phase 6: Neon Supabase integrations and secure credentials
-- [ ] Phase 7: UX security packaging and release
-
-Test and review each phase before advancing.
+# Roadmap
+See MASTER-ROADMAP.md, PHASE-EXECUTION-PLAN.md and PHASE-1-CLOSURE.md.
+- [x] Phase 1 Windows-first research and planning baseline
+- [ ] Phase 2 core architecture and foundation
+- [ ] Phase 3 technology catalog and release discovery
+- [ ] Phase 4 system compatibility checker
+- [ ] Phase 5 dependency detection and planning
+- [ ] Phase 6 download and installation
+- [ ] Phase 7 runtime management
+- [ ] Phase 8 projects and runner
+- [ ] Phase 9 local services and integrations
+- [ ] Phase 10 databases and cloud
+- [ ] Phase 11 advanced ecosystems and website
+- [ ] Phase 12 security, performance, packaging and Windows release
+macOS native work deferred; core portable. Provider-specific validation remains mandatory before feature support.

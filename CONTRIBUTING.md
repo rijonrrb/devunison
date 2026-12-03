@@ -1,0 +1,2 @@
+# Contributing
+Report OS/architecture/version, expected/actual behavior and sanitized logs. Never paste secrets or personal files. Small topic branches and reviewable commits with tests, docs, provenance and licensing evidence. No arbitrary remote command recipes. Windows first, portable core, macOS native validation later. Run relevant tests and lint; no support claims before acceptance. Report security issues privately via repository advisories where available.

@@ -14,3 +14,6 @@ Current repository contains docs and non-product probes only. No production sour
 | Release pipeline | compromised action/dependency | pinned reviewed actions, minimal permissions, lockfiles, SBOM/license/secret scan, signed artifacts |
 
 Observed evidence: basic local checksum, resume validator, child env, owned child stop and SQLite read-only probes pass. These controls are not yet implemented in Rust/Tauri. No penetration testing completed.
+
+## Additional evidence
+Portable Node hash matched and localhost process stopped; PHP/Python fixtures/venv and Tauri builder check pass. No detached publisher signature, hostile input, privilege boundary or process-tree audit completed. Phase 1 design baseline closed, actual security audit open.

@@ -1,5 +1,5 @@
 # DevUnison master roadmap — research checkpoint 2026-12-03
-Status: Phase 1 open; no production implementation yet. This supersedes the initial seven-phase outline; retain its history. The 33-section user specification remains authoritative. This document is an implementation-oriented summary, not a replacement for the specification.
+Status: Phase 1 Windows-first research/planning complete; Phase 2 ready; no production implementation yet. This supersedes the initial seven-phase outline; retain its history. The 33-section user specification remains authoritative. This document is an implementation-oriented summary, not a replacement for the specification.
 
 ## Product
 MIT, public, local-first universal developer control center and companion website for Windows and macOS (x64/ARM64, Intel/Apple Silicon). Web/frontend/backend/full-stack, mobile, desktop, AI/data, game, DevOps/cloud and embedded. Catalog-only, detected, managed and verified are distinct support levels. Prefer popular languages but never equate survey use with market share.
@@ -30,3 +30,6 @@ Dashboard, projects, catalog, setup, dependencies, runtimes, downloads, installs
 
 ## Operating rules
 E:\DevUnison on owner PC; no unrelated projects, registry, global PATH, system config, antivirus changes, paid services, sensitive credentials, destructive changes or production deployment without approval. Other users choose their own locations. No claims of unattended activity or unverified support. Record checkpoints and blockers.
+
+## 2026-12-03 Windows-first amendment (supersedes conflicting earlier gates)
+Phase 1 Windows-first research/planning baseline COMPLETE, see PHASE-1-CLOSURE.md. Windows x64 primary, Windows 11 recommended release target, Windows 10 legacy compatibility observed, ARM64 separately gated. macOS native implementation/build/test/signing deferred at owner direction; portable shared core and adapter contract mandatory. Earlier macOS milestone and both-platform Phase 2 test requirement deferred. P12 Windows release only unless macOS work is resumed. Per-provider exact release/asset/license research and integration tests are mandatory at feature delivery gates; no feature removed from long-term scope. PHASE-EXECUTION-PLAN.md gives updated gates.

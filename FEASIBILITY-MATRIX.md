@@ -47,3 +47,6 @@ One row = one capability group, not each individual UI action. F=documented feas
 | F42 | All 50+ frameworks fully managed at initial MVP | D | varies | stage catalog, detect, manage, verify | 3–11 |
 
 Counts: 42 grouped capabilities. No percentage of the complete specification is claimed; this matrix is not a complete atomic requirement inventory. No row is implementation-verified. Classification and detailed hardware/license/API mapping must be expanded in Phase 1.
+
+## Windows-first scope
+F01 Tauri Wry builder typecheck passed; full application launch P2. F04/F12–F14/F19/F22/F28 limited research evidence only (TEST-RESULTS.md). F34 Windows vault API documented; actual vault test P2/P10. F36 Windows native iOS restricted; macOS validation deferred. Provider matrix, architecture and closure supplement 42 grouped capabilities. No universal feasibility percentage.

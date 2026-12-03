@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "source": "https://nodejs.org/dist/v26.14.0/win-x64/node.exe",
+  "bytes": 99791176,
+  "sha256": "14c768f33959dd5678c37be4d8c31784f6821dedd3b7fe49831858d6d1345623",
+  "installedVersion": "v26.13.0",
+  "portableVersion": "v26.14.0",
+  "checks": [
+    "upstream SHA256 match",
+    "local file hash match",
+    "side-by-side runtime via absolute path",
+    "loopback HTTP serve",
+    "owned child terminated"
+  ],
+  "limitations": "TLS plus upstream hash; detached publisher signature not verified; not a full installer or framework run"
+}

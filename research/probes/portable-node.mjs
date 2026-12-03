@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {writeFile,readFile,mkdir} from 'node:fs/promises';
+import {spawn,execFileSync} from 'node:child_process';
+import {once} from 'node:events';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('./local-build/portable-node/',import.meta.url));
+await mkdir(root,{recursive:true});
+const version='v26.14.0';
+const base='https://nodejs.org/dist/'+version+'/';
+const asset='win-x64/node.exe';
+const fetchOk=async u=>{const r=await fetch(u,{redirect:'error',signal:AbortSignal.timeout(90000)});assert.equal(r.status,200);return r;};
+const sums=await (await fetchOk(base+'SHASUMS256.txt')).text();
+const match=sums.split(/\r?\n/).map(l=>l.trim().split(/\s+/)).find(a=>a[1]===asset);
+assert.ok(match&&/^[a-f0-9]{64}$/i.test(match[0]));
+const bytes=Buffer.from(await (await fetchOk(base+asset)).arrayBuffer());
+const sha=createHash('sha256').update(bytes).digest('hex');
+assert.equal(sha,match[0]);
+const exe=path.join(root,'node.exe');
+await writeFile(exe,bytes,{flag:'w'});
+const verified=await readFile(exe);assert.equal(createHash('sha256').update(verified).digest('hex'),sha);
+const installed=process.version;
+const portable=execFileSync(exe,['--version'],{encoding:'utf8',timeout:15000}).trim();
+assert.equal(portable,version);
+assert.notEqual(portable,installed);
+const portChild=spawn(exe,['-e',"const s=require('node:http').createServer((q,r)=>r.end('devunison-probe'));s.listen(0,'127.0.0.1',()=>console.log(s.address().port));"],{stdio:['ignore','pipe','pipe'],shell:false,env:{...process.env,DEVUNISON_PROBE:'1'}});
+try {
+ const port=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('server start timeout')),10000);portChild.stdout.once('data',b=>{clearTimeout(timer);resolve(Number(String(b).trim()));});portChild.once('error',reject);portChild.once('exit',()=>{clearTimeout(timer);reject(Error('early exit'));});});
+ assert.ok(port>0);
+ const response=await fetch('http://127.0.0.1:'+port,{signal:AbortSignal.timeout(5000)});
+ assert.equal(await response.text(),'devunison-probe');
+ const closed=once(portChild,'close');portChild.kill();await closed;
+ console.log(JSON.stringify({status:'PASS',source:base+asset,bytes:bytes.length,sha256:sha,installedVersion:installed,portableVersion:portable,checks:['upstream SHA256 match','local file hash match','side-by-side runtime via absolute path','loopback HTTP serve','owned child terminated'],limitations:'TLS plus upstream hash; detached publisher signature not verified; not a full installer or framework run'},null,2));
+}finally{if(portChild.exitCode===null&&!portChild.killed)portChild.kill();}

@@ -1,0 +1,281 @@
+[
+    {
+        "nameWithOwner":  "tauri-apps/tauri",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/tauri-apps/tauri"
+    },
+    {
+        "nameWithOwner":  "rust-lang/rustup",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/rust-lang/rustup"
+    },
+    {
+        "nameWithOwner":  "jdx/mise",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/jdx/mise"
+    },
+    {
+        "nameWithOwner":  "asdf-vm/asdf",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/asdf-vm/asdf"
+    },
+    {
+        "nameWithOwner":  "nvm-sh/nvm",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/nvm-sh/nvm"
+    },
+    {
+        "nameWithOwner":  "nvm-windows/nvm",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/nvm-windows/nvm"
+    },
+    {
+        "nameWithOwner":  "Schniz/fnm",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "GPL-3.0",
+                            "name":  "GNU General Public License v3.0"
+                        },
+        "url":  "https://github.com/Schniz/fnm"
+    },
+    {
+        "nameWithOwner":  "volta-cli/volta",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/volta-cli/volta"
+    },
+    {
+        "nameWithOwner":  "pyenv/pyenv",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/pyenv/pyenv"
+    },
+    {
+        "nameWithOwner":  "pyenv-win/pyenv-win",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/pyenv-win/pyenv-win"
+    },
+    {
+        "nameWithOwner":  "astral-sh/uv",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/astral-sh/uv"
+    },
+    {
+        "nameWithOwner":  "sdkman/sdkman-cli",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/sdkman/sdkman-cli"
+    },
+    {
+        "nameWithOwner":  "microsoft/winget-cli",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/microsoft/winget-cli"
+    },
+    {
+        "nameWithOwner":  "Homebrew/brew",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "BSD-2-Clause",
+                            "name":  "BSD 2-Clause \"Simplified\" License"
+                        },
+        "url":  "https://github.com/Homebrew/brew"
+    },
+    {
+        "nameWithOwner":  "ScoopInstaller/Scoop",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/ScoopInstaller/Scoop"
+    },
+    {
+        "nameWithOwner":  "chocolatey/choco",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/chocolatey/choco"
+    },
+    {
+        "nameWithOwner":  "docker/cli",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/docker/cli"
+    },
+    {
+        "nameWithOwner":  "podman-container-tools/podman",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/podman-container-tools/podman"
+    },
+    {
+        "nameWithOwner":  "dbeaver/dbeaver",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/dbeaver/dbeaver"
+    },
+    {
+        "nameWithOwner":  "beekeeper-studio/beekeeper-studio",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/beekeeper-studio/beekeeper-studio"
+    },
+    {
+        "nameWithOwner":  "pgadmin-org/pgadmin4",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/pgadmin-org/pgadmin4"
+    },
+    {
+        "nameWithOwner":  "phpmyadmin/phpmyadmin",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "GPL-2.0",
+                            "name":  "GNU General Public License v2.0"
+                        },
+        "url":  "https://github.com/phpmyadmin/phpmyadmin"
+    },
+    {
+        "nameWithOwner":  "vrana/adminer",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/vrana/adminer"
+    },
+    {
+        "nameWithOwner":  "transact-rs/sqlx",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/transact-rs/sqlx"
+    },
+    {
+        "nameWithOwner":  "tokio-rs/tokio",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/tokio-rs/tokio"
+    },
+    {
+        "nameWithOwner":  "seanmonstar/reqwest",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/seanmonstar/reqwest"
+    },
+    {
+        "nameWithOwner":  "rusqlite/rusqlite",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "MIT",
+                            "name":  "MIT License"
+                        },
+        "url":  "https://github.com/rusqlite/rusqlite"
+    },
+    {
+        "nameWithOwner":  "open-source-cooperative/keyring-rs",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/open-source-cooperative/keyring-rs"
+    },
+    {
+        "nameWithOwner":  "mongodb/mongo-rust-driver",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/mongodb/mongo-rust-driver"
+    },
+    {
+        "nameWithOwner":  "redis-rs/redis-rs",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "NOASSERTION",
+                            "name":  "Other"
+                        },
+        "url":  "https://github.com/redis-rs/redis-rs"
+    },
+    {
+        "nameWithOwner":  "tiberius-rs/tiberius",
+        "isArchived":  false,
+        "licenseInfo":  {
+                            "spdxId":  "Apache-2.0",
+                            "name":  "Apache License 2.0"
+                        },
+        "url":  "https://github.com/tiberius-rs/tiberius"
+    }
+]

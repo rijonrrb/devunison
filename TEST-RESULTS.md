@@ -27,3 +27,9 @@ Initial run: 10/12 Node tests; both Flutter endpoints returned 404. Corrected ob
 
 ## Reproduce
 From repo root: node research/probes/feasibility.mjs (public network endpoints and local loopback); create research/probes/local-build then rustc --test research/probes/platform.rs -o research/probes/local-build/platform-test.exe and run it; python research/probes/sqlite_probe.py (requires local-build directory). No third-party packages. Build outputs ignored. JSON evidence committed for final Node and SQLite runs. Rust observed console summary: 2 passed, 0 failed, 0 ignored, finished in 0.05s. No macOS, Windows ARM64, installer, Tauri, real database or security audit run yet.
+
+## Checkpoint 3 — additional Windows probes
+- Node v26.14.0 win-x64/node.exe official download: 99,791,176 bytes, SHA256 14c768f33959dd5678c37be4d8c31784f6821dedd3b7fe49831858d6d1345623 matched upstream and local reread. Existing v26.13.0 unchanged, absolute path execution, loopback response, owned stop. Five checks PASS. Detached signature not verified; not a full installer test.
+- PHP -S and Python http.server disposable fixtures: served response + owned stop (four checks); Python venv without pip prefix isolation (one check). PASS. Not framework dependency installation or process-tree proof.
+- Tauri 2.12.7 native Wry Builder offline cargo check exit 0, 123.92s. Existing Cargo cache on C reused; target/temp on E. Not full linked desktop launch. Repro source in research/probes/tauri-check, Cargo.lock copied from check. Set CARGO_TARGET_DIR to research/probes/local-build before running cargo check --locked --offline with cached dependencies.
+- Cumulative 17 prior + 5 portable Node + 5 runner/venv + 1 Tauri check = 28 mixed research checks, not application tests. No system setting/global install changes. Windows 11 clean CI/VM, GUI launch, real installers, signed chain, process trees and DB integration are mandatory delivery gates. macOS deferred.

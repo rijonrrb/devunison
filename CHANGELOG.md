@@ -1,0 +1,5 @@
+# Changelog
+## Unreleased — 2026-12-03
+- Initial MIT public repository and roadmap (390743f).
+- Official metadata and 17 feasibility checks (db0cd33).
+- Windows-first Phase 1 planning closure: portable official Node download/hash/serve, PHP/Python runner and venv, Tauri native builder check, 31 license metadata records, provider matrix and architecture/phase gates. No app release yet.

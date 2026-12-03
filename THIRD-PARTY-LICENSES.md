@@ -1,0 +1,10 @@
+# Licensing baseline — 2026-12-03
+DevUnison MIT retained. 31 public upstream GitHub license metadata records in research/probes/results-license-metadata.json; screening, not exact-version legal clearance. NOASSERTION and dual licenses require actual license texts before reuse.
+- Core: Tauri and uv MIT/Apache-2.0; Tokio MIT; reqwest, rusqlite, keyring, SQLx permissive metadata. Check pinned versions/transitive dependencies.
+- Runtime: mise/asdf/nvm/nvm-windows/pyenv/pyenv-win MIT, SDKMAN and rustup Apache metadata. fnm GPL-3.0: do not incorporate code into MIT core without separate license review. Volta NOASSERTION. Unix-oriented tools not presumed native Windows. Optional external providers, not mandatory.
+- Installers: WinGet MIT, Homebrew BSD-2-Clause, Scoop/Chocolatey NOASSERTION; payloads have separate license.
+- XAMPP component-specific terms https://www.apachefriends.org/ ; Laragon noncommercial unlicensed and commercial terms https://laragon.org/eula ; WampServer https://www.wampserver.com/en/ ; MAMP free/Pro terms https://www.mamp.info/en/terms-of-service/ ; Herd free/Pro https://herd.laravel.com/docs/windows/getting-started/installation . Existing authorized installation integration only. No proprietary copying or redistribution.
+- docker/cli and Podman Apache-2.0; Docker Desktop separate terms https://docs.docker.com/subscription-billing/desktop-license/ ; no auto acceptance or payment.
+- DBeaver Apache-2.0, Beekeeper GPL/commercial split, phpMyAdmin GPL-2.0 metadata, pgAdmin/Adminer NOASSERTION, TablePlus proprietary https://tableplus.com/legal . Independently implement database UI; do not reverse engineer proprietary products.
+- SQLx/Tiberius/MongoDB driver metadata permissive, redis-rs NOASSERTION. Exact engine/driver/distribution terms before bundling, especially Redis, MongoDB, MySQL, SQL Server. Neon/Supabase API terms and account scope. No paid resources by default.
+Release gate: pin asset/version, exact license and notice, transitive SBOM, redistribution permission, trademark and security review. Unknown terms block bundling. No third-party source copied.

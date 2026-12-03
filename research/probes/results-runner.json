@@ -1,0 +1,29 @@
+{
+  "platform": "win32",
+  "results": [
+    {
+      "name": "php",
+      "status": "PASS",
+      "checks": [
+        "loopback served fixture",
+        "owned child stopped"
+      ]
+    },
+    {
+      "name": "python",
+      "status": "PASS",
+      "checks": [
+        "loopback served fixture",
+        "owned child stopped"
+      ]
+    },
+    {
+      "name": "python venv",
+      "status": "PASS",
+      "checks": [
+        "isolated prefix; no pip or global install"
+      ]
+    }
+  ],
+  "limitations": "trusted fixtures only; framework-specific dependency installation and process trees are not tested"
+}

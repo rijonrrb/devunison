@@ -1,3 +1,2 @@
-﻿# Rules
-
-Use E drive. Keep main stable. No Windows settings changes without consent. No unapproved installs, project scripts, PATH, registry or service changes. Run tests and update status before commits.
+# Rules
+Read README, ROADMAP, MASTER-ROADMAP, PHASE-1-CLOSURE, ARCHITECTURE, PHASE-EXECUTION-PLAN, DEVELOPMENT-STATUS before work. Phase 2 next. Shared Rust core and Windows adapter first; macOS native build/test/signing deferred. Preserve master specification. E:\DevUnison for owner, configurable user paths. Avoid C drive where configurable; no unapproved global PATH/registry/system settings, paid services, sensitive credentials, destructive changes, license changes or deployment. No untrusted script execution. Keep main stable; no force-push; tests/format/lint/secret review and status before commit. No false support or background claims.

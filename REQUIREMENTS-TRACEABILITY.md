@@ -39,3 +39,8 @@ Source: user's 33-section DevUnison master instruction in conversation. This map
 
 ## Phase 1 exit conditions
 1. Complete atomic requirements mapping, not just section map. 2. Official runtime/package/framework asset and license evidence for MVP plus explicit deferred providers. 3. Architecture decision records, platform adapters, threat model and test plan. 4. Windows/macOS support evidence and CI plan, clearly distinguish untested architectures. 5. Verify risk-critical prototypes: Rust Tauri compile, metadata validation, real download integrity, isolated runtime lifecycle and safe project-run fixture. 6. Preserve unresolved restrictions and explicitly defer feature support rather than block unrelated work. Do not declare gate passed before review. No production implementation yet.
+
+## Windows-first gate update
+Prior broad Phase 1 gate superseded by PHASE-1-CLOSURE.md after owner changed platform priority. Full long-term scope remains mapped in the 33-section map. Exact atomic acceptance checks generated at feature delivery from master spec, phase plan and provider matrix; section map is not independent atomic verification. No macOS build/test prerequisite now.
+
+Feature inventory added: 346 distinct scoped subfeature IDs and four explicit limitations in FEATURE-INVENTORY.md. This supplements the section map; grouped entries will be refined into implementation acceptance tests, not counted as already verified.

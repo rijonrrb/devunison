@@ -18,3 +18,6 @@ All entries are design candidates, none tested. Architecture-specific assets mus
 | Windows ARM64 and macOS Intel | no universal promise | per-provider | per-provider | CI architecture coverage and real hardware pending |
 
 No minimum OS version, RAM, disk or benchmark target claimed until official per-version evidence and measured tests. Native vs emulated runtime must be displayed.
+
+## Owner amendment
+Windows-first: observed Windows 10 22H2 x64 probes, Windows 11 recommended production target pending clean CI/VM; Microsoft lifecycle separate from technical compatibility. Windows ARM64 unverified. macOS native adapters/build/test/signing deferred, shared contracts retained. See WINDOWS-PROVIDER-MATRIX. No provider full support claim.

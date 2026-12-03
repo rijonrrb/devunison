@@ -10,3 +10,6 @@
 - Brand/trademark clearance not complete; no stable publication until checked.
 - Broad catalog candidates are not managed support. Release-specific tool licenses, binary redistribution rights and hardware requirements remain to be verified.
 - The complete project specification is larger than the 42 grouped feasibility rows; no global completion/feasibility percentage claimed.
+
+## Checkpoint 3
+Portable Node, PHP/Python fixture and Tauri typecheck pass. Full desktop launch, real installers and framework-specific installation not tested. Windows 10 general support ended 2025-10-14; recommend Windows 11 clean tests. macOS native implementation/build/test/signing deferred; ARM64 unverified. License metadata not legal clearance. Windows-first Phase 1 planning baseline closed; exact provider checks and security/release audits remain delivery gates.
