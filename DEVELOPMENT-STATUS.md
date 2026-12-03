@@ -14,3 +14,6 @@ Commit 8eb222b adds persistent HTTP validators, validated feed-batch replacement
 
 ## Phase 4 checkpoint
 Windows-first implementation locally verified; code b9edc02 on phase-4/compatibility. 19 scoped reviewed profiles and 156 catalog-only fallbacks, hardware and version-specific asset checks. 60 Rust, 5 frontend, 15 native smoke and 20 independent hardware checks passed. Actual native profile/release UI QA successful. CI https://github.com/rijonrrb/devunison/actions/runs/47127088819 pending final verification. See PHASE-4-ACCEPTANCE.md and research/phase-4/local-results.json. No production release; Phase 5 not started.
+
+## Phase 4 final review
+Original code b9edc02 CI passed (47127088819) and PR #1 merged at 71a028d. Local hardening regression 63 Rust, 5 frontend, 15 native checks; real WSL CLI/kernel and D3D12 queries passed. Hardening hosted CI pending; Phase 5 research and bounded analysis foundation in progress. No claim of universal tool support.

@@ -217,6 +217,15 @@ fn windows_scan(h: &mut Hardware) {
                 .warnings
                 .push("Windows CIM probe unavailable or timed out; some facts are unknown.".into()),
         }
+        // Only probe an already detected WSL installation; never invoke install/update or launch a distro.
+        if h.wsl_version.is_some() {
+            let exe = system.join("wsl.exe");
+            if exe.is_file() {
+                if let Ok(raw) = run_bounded(&exe, &["--version"], 5) {
+                    (h.wsl_cli_version, h.wsl_kernel_version) = parse_wsl_versions(&raw);
+                }
+            }
+        }
         let smi = system.join("nvidia-smi.exe");
         if h.gpus.iter().any(|g| g.vendor == Some(0x10de)) && smi.is_file() {
             if let Ok(raw) = run_bounded(
@@ -359,7 +368,61 @@ fn run_bounded(exe: &std::path::Path, args: &[&str], seconds: u64) -> Result<Str
     if b.len() > 1024 * 1024 {
         return Err(());
     }
-    String::from_utf8(b).map_err(|_| ())
+    decode_output(&b)
+}
+#[cfg(any(windows, test))]
+fn decode_output(b: &[u8]) -> Result<String, ()> {
+    let utf16 = b.starts_with(&[255, 254])
+        || (b.len() >= 4
+            && b.len().is_multiple_of(2)
+            && b.iter()
+                .skip(1)
+                .step_by(2)
+                .take(64)
+                .filter(|x| **x == 0)
+                .count()
+                > b.len().min(128) / 8);
+    if utf16 {
+        let data = if b.starts_with(&[255, 254]) {
+            &b[2..]
+        } else {
+            b
+        };
+        if !data.len().is_multiple_of(2) {
+            return Err(());
+        }
+        String::from_utf16(
+            &data
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|p| u16::from_le_bytes([p[0], p[1]]))
+                .collect::<Vec<_>>(),
+        )
+        .map_err(|_| ())
+    } else {
+        String::from_utf8(b.to_vec()).map_err(|_| ())
+    }
+}
+#[cfg(any(windows, test))]
+fn parse_wsl_versions(raw: &str) -> (Option<String>, Option<String>) {
+    let version = |key: &str| {
+        raw.lines().find_map(|line| {
+            let v = line.trim().strip_prefix(key)?.trim();
+            if v.len() <= 64
+                && !v.is_empty()
+                && v.as_bytes()[0].is_ascii_digit()
+                && v.bytes()
+                    .all(|b| b.is_ascii_digit() || b == b'.' || b == b'-')
+                && v.contains('.')
+            {
+                Some(v.to_owned())
+            } else {
+                None
+            }
+        })
+    };
+    (version("WSL version:"), version("Kernel version:"))
 }
 #[cfg(windows)]
 fn dxgi() -> Result<Vec<Gpu>, ()> {
@@ -433,12 +496,31 @@ fn dxgi() -> Result<Vec<Gpu>, ()> {
         } else {
             None
         };
+        use windows::Win32::Graphics::{
+            Direct3D::{D3D_FEATURE_LEVEL_12_0, D3D_FEATURE_LEVEL_12_1, D3D_FEATURE_LEVEL_12_2},
+            Direct3D12::{D3D12CreateDevice, ID3D12Device},
+        };
+        // SAFETY: documented NULL output query; no D3D12 device allocated. Failure remains unknown.
+        let d3d12_feature_level = [
+            (D3D_FEATURE_LEVEL_12_2, "12_2"),
+            (D3D_FEATURE_LEVEL_12_1, "12_1"),
+            (D3D_FEATURE_LEVEL_12_0, "12_0"),
+            (D3D_FEATURE_LEVEL_11_1, "11_1"),
+            (D3D_FEATURE_LEVEL_11_0, "11_0"),
+        ]
+        .into_iter()
+        .find_map(|(level, label)| {
+            unsafe { D3D12CreateDevice::<_, ID3D12Device>(&adapter, level, std::ptr::null_mut()) }
+                .ok()
+                .map(|_| label.to_owned())
+        });
         out.push(Gpu {
             name,
             dedicated_bytes: Some(d.DedicatedVideoMemory as u64),
             shared_bytes: Some(d.SharedSystemMemory as u64),
             vendor: Some(d.VendorId),
             d3d11_feature_level,
+            d3d12_feature_level,
             source: "DXGI (64-bit capacity)".into(),
             ..Default::default()
         });
@@ -474,5 +556,16 @@ mod tests {
         );
         assert_eq!(h.gpus[0].dedicated_bytes, Some(12 * 1024 * 1024 * 1024));
         assert_eq!(h.gpus[0].driver.as_deref(), Some("123"))
+    }
+    #[test]
+    fn wsl_utf16_and_localized_unknown() {
+        let text = "WSL version: 3.0.5.0\r\nKernel version: 6.18.58.1-1\r\n";
+        let bytes: Vec<_> = text.encode_utf16().flat_map(u16::to_le_bytes).collect();
+        assert_eq!(decode_output(&bytes).unwrap(), text);
+        assert_eq!(
+            parse_wsl_versions(text),
+            (Some("3.0.5.0".into()), Some("6.18.58.1-1".into()))
+        );
+        assert_eq!(parse_wsl_versions("WSL-Version: 3.0.5"), (None, None));
     }
 }

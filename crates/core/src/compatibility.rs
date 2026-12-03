@@ -24,6 +24,7 @@ pub struct Gpu {
     pub cuda_driver_max: Option<String>,
     pub compute_capability: Option<String>,
     pub d3d11_feature_level: Option<String>,
+    pub d3d12_feature_level: Option<String>,
     pub source: String,
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -53,6 +54,8 @@ pub struct Hardware {
     pub wsl_feature: Option<bool>,
     pub vm_platform: Option<bool>,
     pub wsl_version: Option<String>,
+    pub wsl_cli_version: Option<String>,
+    pub wsl_kernel_version: Option<String>,
     pub warnings: Vec<String>,
     pub scan_ms: u64,
     pub scanned_at_unix: u64,
@@ -166,7 +169,7 @@ fn version_at_least(raw: &str, expected: [u32; 3]) -> Option<bool> {
 pub fn assess(h: &Hardware, p: &Profile, volume: Option<&str>, extra_mib: u64) -> Assessment {
     let mut c = Vec::new();
     let os_known = matches!(h.os.as_str(), "windows" | "macos" | "linux");
-    let platform = if !os_known {
+    let platform = if !os_known || (!p.windows_only && !p.macos_only) {
         Status::Unknown
     } else if (p.windows_only && h.os != "windows") || (p.macos_only && h.os != "macos") {
         Status::Incompatible
@@ -342,11 +345,11 @@ pub fn assess(h: &Hardware, p: &Profile, volume: Option<&str>, extra_mib: u64) -
     }
     if p.wsl2 {
         c.push(flag("Virtual Machine Platform", h.vm_platform, "Enabled"));
-        c.push(flag("WSL optional feature", h.wsl_feature, "Enabled"));
+        // The legacy WSL optional feature is not required by every modern WSL2 installation.
         c.push(check(
-            "WSL Store package version",
+            "WSL CLI version",
             match h
-                .wsl_version
+                .wsl_cli_version
                 .as_deref()
                 .and_then(|v| version_at_least(v, [2, 1, 5]))
             {
@@ -354,9 +357,20 @@ pub fn assess(h: &Hardware, p: &Profile, volume: Option<&str>, extra_mib: u64) -
                 Some(false) => Status::Limited,
                 None => Status::Unknown,
             },
-            h.wsl_version.clone().unwrap_or("Unknown".into()),
-            "2.1.5 or newer (Docker WSL backend; package proxy, runtime not verified)".into(),
+            h.wsl_cli_version.clone().unwrap_or("Unknown".into()),
+            "2.1.5 or newer (Docker WSL backend; distro readiness separate)".into(),
             "Official minimum",
+        ));
+        c.push(check(
+            "WSL kernel report",
+            if h.wsl_kernel_version.is_some() {
+                Status::Compatible
+            } else {
+                Status::Unknown
+            },
+            h.wsl_kernel_version.clone().unwrap_or("Unknown".into()),
+            "Kernel version reported by WSL CLI; running distro not tested".into(),
+            "Read-only CLI evidence",
         ));
         c.push(check(
             "Windows edition / servicing",
@@ -478,7 +492,7 @@ pub fn assess_asset(
     size: Option<u64>,
     volume: Option<&str>,
 ) -> AssetAssessment {
-    let known_os = matches!(os, "windows" | "macos" | "any");
+    let known_os = matches!(os, "windows" | "macos" | "linux" | "any");
     let known_arch = matches!(arch, "x64" | "arm64" | "x86" | "any");
     let os_match = os == "any" || os == h.os;
     let arch_match = arch == "any" || h.cpu.architecture.as_deref() == Some(arch);
@@ -777,6 +791,47 @@ mod tests {
         assert_eq!(
             assess_asset(&h, "windows", "x64", Some(GIB), Some("E:")).download_space,
             Status::Unknown
+        );
+    }
+    #[test]
+    fn wsl_cli_not_store_proxy_and_legacy_feature_not_required() {
+        let mut h = host();
+        h.wsl_version = Some("3.0.0".into());
+        h.wsl_feature = Some(false);
+        let r = assess(&h, &p("docker-wsl"), None, 0);
+        assert_eq!(
+            r.checks
+                .iter()
+                .find(|c| c.label == "WSL CLI version")
+                .unwrap()
+                .status,
+            Status::Unknown
+        );
+        h.wsl_cli_version = Some("2.1.5".into());
+        let r = assess(&h, &p("docker-wsl"), None, 0);
+        assert_eq!(
+            r.checks
+                .iter()
+                .find(|c| c.label == "WSL CLI version")
+                .unwrap()
+                .status,
+            Status::Compatible
+        );
+        assert!(!r.checks.iter().any(|c| c.label == "WSL optional feature"));
+    }
+    #[test]
+    fn unscoped_platform_and_foreign_linux_asset() {
+        let h = host();
+        let mut profile = p("wsl-os");
+        profile.windows_only = false;
+        profile.macos_only = false;
+        assert_eq!(
+            assess(&h, &profile, None, 0).checks[0].status,
+            Status::Unknown
+        );
+        assert_eq!(
+            assess_asset(&h, "linux", "x64", None, None).platform,
+            Status::Incompatible
         );
     }
 }

@@ -21,6 +21,7 @@ type Gpu = {
   cuda_driver_max: string | null;
   compute_capability: string | null;
   d3d11_feature_level: string | null;
+  d3d12_feature_level: string | null;
   source: string;
 };
 type Volume = {
@@ -46,6 +47,8 @@ type Hardware = {
   wsl_feature: boolean | null;
   vm_platform: boolean | null;
   wsl_version: string | null;
+  wsl_cli_version: string | null;
+  wsl_kernel_version: string | null;
   warnings: string[];
   scan_ms: number;
   scanned_at_unix: number;
@@ -239,7 +242,8 @@ export default function Compatibility() {
                   Driver: {v(g.driver)} · CUDA driver max:{" "}
                   {v(g.cuda_driver_max)} · Compute capability:{" "}
                   {v(g.compute_capability)} · D3D11 feature level:{" "}
-                  {v(g.d3d11_feature_level)}
+                  {v(g.d3d11_feature_level)} · D3D12 feature level:{" "}
+                  {v(g.d3d12_feature_level)}
                 </small>
               </div>
             ))}
@@ -274,6 +278,10 @@ export default function Compatibility() {
               <dd>{yes(h.vm_platform)}</dd>
               <dt>WSL Store package version</dt>
               <dd>{v(h.wsl_version)}</dd>
+              <dt>WSL CLI version</dt>
+              <dd>{v(h.wsl_cli_version)}</dd>
+              <dt>WSL kernel version (reported)</dt>
+              <dd>{v(h.wsl_kernel_version)}</dd>
               <dt>Last checked</dt>
               <dd>{new Date(h.scanned_at_unix * 1000).toLocaleString()}</dd>
               <dt>Scan duration</dt>

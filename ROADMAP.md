@@ -3,7 +3,7 @@ See MASTER-ROADMAP.md, PHASE-EXECUTION-PLAN.md and PHASE-1-CLOSURE.md.
 - [x] Phase 1 Windows-first research and planning baseline
 - [x] Phase 2 core architecture and foundation
 - [x] Phase 3 Windows-first technology catalog and release discovery baseline
-- [ ] Phase 4 system compatibility checker
+- [x] Phase 4 Windows-first system compatibility baseline (original verified and merged; final-review hardening CI pending)
 - [ ] Phase 5 dependency detection and planning
 - [ ] Phase 6 download and installation
 - [ ] Phase 7 runtime management
