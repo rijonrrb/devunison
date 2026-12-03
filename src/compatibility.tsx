@@ -193,7 +193,11 @@ export default function Compatibility() {
                 </small>
               </div>
               <div>
-                <small>Physical memory</small>
+                <small>
+                  {h.installed_memory === null
+                    ? "OS-visible memory (installed capacity unknown)"
+                    : "Physically installed memory"}
+                </small>
                 <strong>{gib(h.installed_memory ?? h.total_memory)}</strong>
                 <small>
                   {gib(h.total_memory)} OS-visible · {gib(h.available_memory)}{" "}
@@ -234,7 +238,8 @@ export default function Compatibility() {
                 <small>
                   Driver: {v(g.driver)} · CUDA driver max:{" "}
                   {v(g.cuda_driver_max)} · Compute capability:{" "}
-                  {v(g.compute_capability)}
+                  {v(g.compute_capability)} · D3D11 feature level:{" "}
+                  {v(g.d3d11_feature_level)}
                 </small>
               </div>
             ))}
@@ -343,7 +348,9 @@ export default function Compatibility() {
                 <strong>Scope</strong>
                 <p>{p.scope}</p>
                 <small>Reviewed: {p.reviewed}</small>
-                <p className="catalog-url">{p.source}</p>
+                <p className="catalog-url">
+                  {p.source || "Official source not verified"}
+                </p>
               </div>
             )}
             {checking && (
