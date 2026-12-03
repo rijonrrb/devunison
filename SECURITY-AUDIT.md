@@ -17,3 +17,7 @@ Observed evidence: basic local checksum, resume validator, child env, owned chil
 
 ## Additional evidence
 Portable Node hash matched and localhost process stopped; PHP/Python fixtures/venv and Tauri builder check pass. No detached publisher signature, hostile input, privilege boundary or process-tree audit completed. Phase 1 design baseline closed, actual security audit open.
+
+## Phase 2 implemented controls
+AppManifest lists custom commands explicitly; main-local capability grants only dashboard, set_theme, smoke report. Registered restricted probe and unknown invoke rejected in native WebView smoke. CSP local assets, no privileged remote origins or shell/network/filesystem plugins. Strict theme enum, parameterized SQLite settings and bounded fixed-message events. Smoke mode debug-only and fixed file under local data dir; no arbitrary path in IPC. npm production audit 0 known vulnerabilities at test time. Rust transitive audit, signed release, privilege, process tree, credential and provider tests later. Not a full audit.
+Sources: https://v2.tauri.app/security/capabilities/ ; https://v2.tauri.app/security/permissions/ .

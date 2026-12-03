@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/core", "crates/platform", "crates/storage", "src-tauri"]
+resolver = "2"
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+thiserror = "=2.0.21"
+devunison-core = { path = "crates/core" }
+devunison-platform = { path = "crates/platform" }
+devunison-storage = { path = "crates/storage" }

@@ -1,0 +1,9 @@
+[package]
+name = "devunison-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+devunison-core.workspace = true
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+thiserror.workspace = true

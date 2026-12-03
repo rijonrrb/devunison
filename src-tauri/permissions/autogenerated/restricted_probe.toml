@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-restricted-probe"
+description = "Enables the restricted_probe command without any pre-configured scope."
+commands.allow = ["restricted_probe"]
+
+[[permission]]
+identifier = "deny-restricted-probe"
+description = "Denies the restricted_probe command without any pre-configured scope."
+commands.deny = ["restricted_probe"]

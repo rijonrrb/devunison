@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "platform": "windows-x64",
+  "rust": "1.100.0",
+  "node": "26.13.0",
+  "tauri": "2.12.7",
+  "sqliteDriver": "rusqlite 0.43.0 bundled",
+  "rustTests": {
+    "core": 3,
+    "platform": 2,
+    "storage": 8,
+    "failed": 0
+  },
+  "frontendTests": {
+    "passed": 5,
+    "failed": 0
+  },
+  "smoke": {
+    "checks": {
+      "invalid_theme_rejected": true,
+      "rendered": true,
+      "restricted_denied": true,
+      "theme_persisted": true,
+      "unknown_denied": true
+    },
+    "passed": true,
+    "platform": "windows",
+    "schema_version": 2,
+    "theme": "system",
+    "runs": 2
+  },
+  "format": "passed",
+  "clippy": "passed",
+  "typescript": "passed",
+  "vite": "passed",
+  "nativeDebugBuild": "passed",
+  "npmProductionAudit": {
+    "knownVulnerabilities": 0,
+    "scope": "production dependencies before formatter addition"
+  },
+  "hostedCI": "pending",
+  "limitations": "No full installer, macOS or credential/provider integration tests. Mixed local test evidence, not a security audit."
+}

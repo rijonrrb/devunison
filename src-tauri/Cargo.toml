@@ -1,0 +1,17 @@
+[package]
+name = "devunison-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+[dependencies]
+tauri = { version = "=2.12.7", features = [] }
+serde.workspace = true
+serde_json.workspace = true
+devunison-core.workspace = true
+devunison-platform.workspace = true
+devunison-storage.workspace = true
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

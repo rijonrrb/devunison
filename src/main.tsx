@@ -1,0 +1,551 @@
+import React, { useEffect, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { invoke } from "@tauri-apps/api/core";
+import type { Dashboard, Page, Theme } from "./types";
+import "./style.css";
+import {
+  navigation,
+  pages,
+  searchPages,
+  formatMemory,
+  readableError,
+} from "./ui-model";
+const paths: Record<string, React.ReactNode> = {
+  grid: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </>
+  ),
+  folder: <path d="M3 7V5h7l2 2h9v13H3z" />,
+  layers: (
+    <>
+      <path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5" />
+    </>
+  ),
+  sliders: (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+      <circle cx="8" cy="6" r="2" />
+      <circle cx="16" cy="12" r="2" />
+      <circle cx="10" cy="18" r="2" />
+    </>
+  ),
+  box: <path d="m12 3 9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9" />,
+  code: <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />,
+  download: <path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4" />,
+  check: <path d="M4 12l5 5L20 6" />,
+  server: (
+    <>
+      <rect x="3" y="3" width="18" height="7" rx="2" />
+      <rect x="3" y="14" width="18" height="7" rx="2" />
+      <path d="M6 6.5h2M6 17.5h2" />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="5" rx="9" ry="3" />
+      <path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0" />
+    </>
+  ),
+  cloud: <path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13-1 5 5 0 0 1 0 11z" />,
+  monitor: (
+    <>
+      <rect x="3" y="3" width="18" height="14" rx="2" />
+      <path d="M12 17v4m-5 0h10" />
+    </>
+  ),
+  activity: <path d="M2 12h5l3-8 4 16 3-8h5" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+    </>
+  ),
+  refresh: <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6" />,
+};
+function Icon({ name }: { name: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {paths[name] ?? paths.box}
+    </svg>
+  );
+}
+function Activity({ data }: { data: Dashboard }) {
+  return (
+    <div className="activity-list">
+      {data.events.length === 0 ? (
+        <p className="muted">No activity yet.</p>
+      ) : (
+        data.events.map((e) => (
+          <div className="event" key={e.id}>
+            <span className="event-dot" />
+            <div>
+              <strong>{e.message}</strong>
+              <small>
+                {e.kind} · {e.created_at} UTC
+              </small>
+            </div>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}
+function App() {
+  const [data, setData] = useState<Dashboard | null>(null),
+    [page, setPage] = useState<Page>("Overview"),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false),
+    [query, setQuery] = useState("");
+  const [toast, setToast] = useState("");
+  async function refresh() {
+    setBusy(true);
+    setError("");
+    try {
+      setData(await invoke<Dashboard>("dashboard"));
+    } catch (e) {
+      setError(readableError(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  useEffect(() => {
+    void refresh();
+  }, []);
+  useEffect(() => {
+    if (!data) return;
+    document.documentElement.dataset.theme = data.theme;
+  }, [data?.theme]);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(""), 2800);
+    return () => clearTimeout(timer);
+  }, [toast]);
+  useEffect(() => {
+    if (!data?.smoke_test) return;
+    void (async () => {
+      const original = data.theme;
+      const next: Theme = original === "dark" ? "light" : "dark";
+      let theme_persisted = false,
+        invalid_theme_rejected = false,
+        restricted_denied = false,
+        unknown_denied = false;
+      try {
+        await invoke("set_theme", { theme: next });
+        const fresh = await invoke<Dashboard>("dashboard");
+        theme_persisted = fresh.theme === next;
+        await invoke("set_theme", { theme: original });
+      } catch {}
+      try {
+        await invoke("set_theme", { theme: "invalid" });
+      } catch {
+        invalid_theme_rejected = true;
+      }
+      try {
+        await invoke("restricted_probe");
+      } catch {
+        restricted_denied = true;
+      }
+      try {
+        await invoke("not_a_command");
+      } catch {
+        unknown_denied = true;
+      }
+      const rendered =
+        document.querySelector('[data-smoke="dashboard"]') !== null;
+      await invoke("report_smoke", {
+        result: {
+          rendered,
+          theme_persisted,
+          invalid_theme_rejected,
+          restricted_denied,
+          unknown_denied,
+        },
+      }).catch((e) => setError(readableError(e)));
+    })();
+  }, [data?.smoke_test]);
+  async function changeTheme(theme: Theme) {
+    setBusy(true);
+    setError("");
+    try {
+      setData(await invoke<Dashboard>("set_theme", { theme }));
+      setToast("Appearance preference saved");
+    } catch (e) {
+      setError(readableError(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const selected = pages.find((x) => x.name === page)!;
+  const matches = searchPages(query);
+  return (
+    <div className="shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-mark">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div>
+            <strong>DevUnison</strong>
+            <small>DEVELOPER CONTROL CENTER</small>
+          </div>
+        </div>
+        <div className="workspace">
+          <span className="status-dot" />
+          <div>
+            Local workspace<small>Windows-first foundation</small>
+          </div>
+        </div>
+        <nav aria-label="Main navigation">
+          {navigation.map((g) => (
+            <div className="nav-group" key={g.group}>
+              <h2>{g.group}</h2>
+              {g.items.map((item) => (
+                <button
+                  key={item.name}
+                  className={page === item.name ? "nav active" : "nav"}
+                  aria-current={page === item.name ? "page" : undefined}
+                  onClick={() => {
+                    setPage(item.name);
+                    setQuery("");
+                  }}
+                >
+                  <Icon name={item.icon} />
+                  <span>{item.name}</span>
+                  {item.phase > 2 && <span className="nav-indicator" />}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="sidebar-footer">
+          <span className="status-dot" />
+          Local-first · MIT
+          <span className="version">v{data?.version ?? "0.2.0"}</span>
+        </div>
+      </aside>
+      <main className="main">
+        <header className="topbar">
+          <div className="crumb">
+            Workspace <span>/</span> {page}
+          </div>
+          <div className="top-actions">
+            <div className="search">
+              <label className="sr-only" htmlFor="search">
+                Find a section
+              </label>
+              <input
+                id="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Find a section..."
+                autoComplete="off"
+              />
+              {query.trim() && (
+                <div className="search-results">
+                  {matches.length ? (
+                    matches.map((m) => (
+                      <button
+                        key={m.name}
+                        onClick={() => {
+                          setPage(m.name);
+                          setQuery("");
+                        }}
+                      >
+                        {m.name}
+                      </button>
+                    ))
+                  ) : (
+                    <p>No matching sections</p>
+                  )}
+                </div>
+              )}
+            </div>
+            <button
+              className="icon-button"
+              aria-label="Refresh local state"
+              disabled={busy}
+              onClick={() => void refresh()}
+            >
+              <Icon name="refresh" />
+            </button>
+          </div>
+        </header>
+        <div className="content">
+          {error && (
+            <div role="alert" className="error">
+              {error} <button onClick={() => void refresh()}>Retry</button>
+            </div>
+          )}
+          {!data && !error ? (
+            <div role="status" className="panel">
+              Loading local workspace…
+            </div>
+          ) : (
+            data && (
+              <>
+                {page === "Overview" ? (
+                  <>
+                    <div className="page-head">
+                      <div>
+                        <span className="eyebrow">
+                          YOUR DEVELOPMENT WORKSPACE
+                        </span>
+                        <h1>Overview</h1>
+                        <p>One place for your development environment.</p>
+                      </div>
+                      <span className="tag">Foundation · v{data.version}</span>
+                    </div>
+                    <section className="hero" data-smoke="dashboard">
+                      <div>
+                        <span className="eyebrow">LOCAL CONTROL CENTER</span>
+                        <h2>Build with confidence.</h2>
+                        <p>
+                          DevUnison is establishing its secure, local-first
+                          foundation. Runtime setup, dependency management and
+                          project execution will arrive in verified phases.
+                        </p>
+                        <button
+                          className="primary"
+                          onClick={() => setPage("Compatibility")}
+                        >
+                          Inspect this system <span>→</span>
+                        </button>
+                      </div>
+                      <div className="hero-graphic" aria-hidden="true">
+                        <div className="orbit orbit-a" />
+                        <div className="orbit orbit-b" />
+                        <div className="orbit-core">
+                          <Icon name="code" />
+                        </div>
+                      </div>
+                    </section>
+                    <div className="stats">
+                      <div className="panel stat">
+                        <span>Host platform</span>
+                        <strong>
+                          {data.platform.os === "windows"
+                            ? "Windows"
+                            : data.platform.os}
+                        </strong>
+                        <small>
+                          {data.platform.architecture} ·{" "}
+                          {data.platform.native_adapter
+                            ? "Native adapter"
+                            : "Generic facts only"}
+                        </small>
+                      </div>
+                      <div className="panel stat">
+                        <span>Logical processors</span>
+                        <strong>
+                          {data.platform.logical_processors ?? "Unknown"}
+                        </strong>
+                        <small>Read-only host query</small>
+                      </div>
+                      <div className="panel stat">
+                        <span>Installed memory</span>
+                        <strong>
+                          {formatMemory(data.platform.total_memory_bytes)}
+                        </strong>
+                        <small>Native memory query</small>
+                      </div>
+                      <div className="panel stat">
+                        <span>Local database</span>
+                        <strong>Schema {data.schema_version}</strong>
+                        <small>SQLite · local storage</small>
+                      </div>
+                    </div>
+                    <div className="two-cols">
+                      <section className="panel">
+                        <div className="section-title">
+                          <h2>Available now</h2>
+                          <span className="tag subtle">Phase 02</span>
+                        </div>
+                        <div className="feature-list">
+                          {[
+                            {
+                              name: "Compatibility" as Page,
+                              icon: "monitor",
+                              desc: "Read-only Windows host facts",
+                            },
+                            {
+                              name: "Activity" as Page,
+                              icon: "activity",
+                              desc: "Local application events",
+                            },
+                            {
+                              name: "Settings" as Page,
+                              icon: "settings",
+                              desc: "Persistent appearance preference",
+                            },
+                          ].map((x) => (
+                            <button
+                              key={x.name}
+                              onClick={() => setPage(x.name)}
+                            >
+                              <div className="feature-icon">
+                                <Icon name={x.icon} />
+                              </div>
+                              <div>
+                                <strong>{x.name}</strong>
+                                <small>{x.desc}</small>
+                              </div>
+                              <span>→</span>
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+                      <section className="panel">
+                        <div className="section-title">
+                          <h2>Recent activity</h2>
+                          <button
+                            className="link"
+                            onClick={() => setPage("Activity")}
+                          >
+                            View all
+                          </button>
+                        </div>
+                        <Activity
+                          data={{ ...data, events: data.events.slice(0, 4) }}
+                        />
+                      </section>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="page-head">
+                      <div>
+                        <span className="eyebrow">
+                          DEVUNISON /{" "}
+                          {selected.phase === 2 ? "FOUNDATION" : "ROADMAP"}
+                        </span>
+                        <h1>{page}</h1>
+                        <p>{selected.description}</p>
+                      </div>
+                    </div>
+                    {page === "Settings" ? (
+                      <section className="panel">
+                        <h2>Appearance</h2>
+                        <p className="muted">
+                          Choose a theme. Changes are saved locally in SQLite.
+                        </p>
+                        <div
+                          role="group"
+                          aria-label="Appearance theme"
+                          className="theme-buttons"
+                        >
+                          {(["system", "light", "dark"] as Theme[]).map((t) => (
+                            <button
+                              key={t}
+                              disabled={busy}
+                              aria-pressed={data.theme === t}
+                              className={
+                                data.theme === t ? "theme chosen" : "theme"
+                              }
+                              onClick={() => void changeTheme(t)}
+                            >
+                              {t}
+                            </button>
+                          ))}
+                        </div>
+                        <p className="muted">
+                          No account, telemetry or credential storage is used by
+                          this foundation.
+                        </p>
+                      </section>
+                    ) : page === "Activity" ? (
+                      <section className="panel">
+                        <div className="section-title">
+                          <h2>Local event log</h2>
+                          <button
+                            className="link"
+                            disabled={busy}
+                            onClick={() => void refresh()}
+                          >
+                            Refresh
+                          </button>
+                        </div>
+                        <Activity data={data} />
+                      </section>
+                    ) : page === "Compatibility" ? (
+                      <section className="panel">
+                        <h2>Detected host facts</h2>
+                        <p className="muted">
+                          Basic Phase 2 facts only. Tool-specific compatibility
+                          and GPU checks are planned for Phase 4.
+                        </p>
+                        <dl className="facts">
+                          <dt>OS</dt>
+                          <dd>{data.platform.os}</dd>
+                          <dt>Process architecture</dt>
+                          <dd>{data.platform.architecture}</dd>
+                          <dt>Logical processors available</dt>
+                          <dd>
+                            {data.platform.logical_processors ?? "Unknown"}
+                          </dd>
+                          <dt>Total physical memory</dt>
+                          <dd>
+                            {formatMemory(data.platform.total_memory_bytes)}
+                          </dd>
+                          <dt>Native adapter</dt>
+                          <dd>
+                            {data.platform.native_adapter
+                              ? "Windows"
+                              : "Not implemented"}
+                          </dd>
+                        </dl>
+                      </section>
+                    ) : (
+                      <section className="panel planned">
+                        <div className="feature-icon">
+                          <Icon name={selected.icon} />
+                        </div>
+                        <h2>
+                          Planned for Phase{" "}
+                          {String(selected.phase).padStart(2, "0")}
+                        </h2>
+                        <p>{selected.description}</p>
+                        <p className="muted">
+                          This module is not implemented yet. No installation,
+                          service changes or database operations are available
+                          from this screen.
+                        </p>
+                        <button
+                          className="secondary"
+                          onClick={() => setPage("Overview")}
+                        >
+                          Back to overview
+                        </button>
+                      </section>
+                    )}
+                  </>
+                )}
+              </>
+            )
+          )}
+        </div>
+        {toast && (
+          <div className="toast" role="status">
+            {toast}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

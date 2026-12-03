@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-local",
+  "description": "Local main window can read dashboard, update appearance, and report opt-in smoke tests only.",
+  "windows": [
+    "main"
+  ],
+  "local": true,
+  "permissions": [
+    "allow-dashboard",
+    "allow-set-theme",
+    "allow-report-smoke"
+  ]
+}
