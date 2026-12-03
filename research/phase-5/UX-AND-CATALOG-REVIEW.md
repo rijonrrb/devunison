@@ -22,3 +22,5 @@ Crates: https://github.com/rust-lang/crates.io/blob/main/crates/crates_io_api_ty
 Other sources use fixed project/registry URLs in the Provider enum. Test adapters against live feeds before claiming support.
 ## CI
 Previous code 060f46d workflow 47161142583 failed in the native QA launcher: Get-Command node returned multiple executable paths, not a single System.String. Workflow now explicitly selects first node.exe Application. New run required; prior failure is not a pass.
+
+Final checkpoint: implementation 258a869 pushed; native Windows desktop build and WebView smoke passed, website export contract passed. Hosted run 47179979723 in progress at checkpoint. Old preview did not gracefully terminate; it was not force-killed. Updated executable built successfully nonetheless. Phase 5 remains open.

@@ -57,3 +57,5 @@ Code b9edc02 (UI correction after e0a13a0): 60 Rust tests, 5 frontend tests, 15 
 
 ## Phase 5 walkthrough feedback regression
 Catalog tests 36, dependency tests 31, core 22, platform 5, storage 8 = 102 Rust tests passed; 7 frontend tests, strict Clippy, formatting and TypeScript passed. Native Node/npm QA 6 expected outcomes and unchanged fixture hashes; fixed script final exit status after expected negative case. Website export contract passed (156 entries, 110 providers). Initial live source QA 91 fresh and 19 rate-limited; Flutter Windows x64 official header-only QA returned Content-Length 1869410092 bytes, no payload downloaded. Previous hosted CI failure fixed in workflow; latest native desktop/smoke and hosted verification recorded separately.
+
+Final checkpoint: implementation 258a869 pushed; native Windows desktop build and WebView smoke passed, website export contract passed. Hosted run 47179979723 in progress at checkpoint. Old preview did not gracefully terminate; it was not force-killed. Updated executable built successfully nonetheless. Phase 5 remains open.
