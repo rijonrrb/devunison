@@ -1,3 +1,4 @@
+import Dependencies from "./dependencies";
 import Compatibility from "./compatibility";
 import TechnologyCatalog from "./catalog";
 import React, { useEffect, useState } from "react";
@@ -274,6 +275,76 @@ function App() {
           break;
         }
       }
+      let dependency_fixture_loaded = false,
+        dependency_rendered = false,
+        setup_rendered = false,
+        invalid_dependency_page_denied = false,
+        invalid_target_denied = false;
+      try {
+        const d = await invoke<{
+          generation: number;
+          files: number;
+          locked: number;
+          edges: number;
+          executable: boolean;
+        }>("dependency_smoke_fixture");
+        dependency_fixture_loaded =
+          d.files === 4 && d.locked === 2 && d.edges === 1 && !d.executable;
+        const page = await invoke<{ total: number; rows: unknown[] }>(
+          "dependency_page",
+          {
+            table: "locked",
+            generation: d.generation,
+            offset: 0,
+            limit: 1,
+            search: "",
+          },
+        );
+        dependency_fixture_loaded =
+          dependency_fixture_loaded &&
+          page.total === 2 &&
+          page.rows.length === 1;
+        try {
+          await invoke("dependency_page", {
+            table: "locked",
+            generation: d.generation,
+            offset: 0,
+            limit: 101,
+            search: "",
+          });
+        } catch {
+          invalid_dependency_page_denied = true;
+        }
+        try {
+          await invoke("dependency_preset", {
+            target: "../invalid",
+            version: null,
+          });
+        } catch {
+          invalid_target_denied = true;
+        }
+        setPage("Dependencies");
+        for (let i = 0; i < 60; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+          if (document.querySelector('[data-deps="report"]')) {
+            dependency_rendered = true;
+            break;
+          }
+        }
+        setPage("Environment setup");
+        for (let i = 0; i < 60; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+          if (document.querySelector('[data-deps="wizard"]')) {
+            setup_rendered = true;
+            break;
+          }
+        }
+        const p = await invoke<{ checks: unknown[]; executable: boolean }>(
+          "dependency_preset",
+          { target: "node", version: null },
+        );
+        setup_rendered = setup_rendered && p.checks.length > 0 && !p.executable;
+      } catch {}
       await invoke("report_smoke", {
         result: {
           rendered,
@@ -291,6 +362,11 @@ function App() {
           invalid_volume_denied,
           oversized_estimate_denied,
           release_empty_cache,
+          dependency_fixture_loaded,
+          dependency_rendered,
+          setup_rendered,
+          invalid_dependency_page_denied,
+          invalid_target_denied,
         },
       }).catch((e) => setError(readableError(e)));
     })();
@@ -345,7 +421,7 @@ function App() {
                 >
                   <Icon name={item.icon} />
                   <span>{item.name}</span>
-                  {item.phase > 4 && <span className="nav-indicator" />}
+                  {item.phase > 5 && <span className="nav-indicator" />}
                 </button>
               ))}
             </div>
@@ -492,7 +568,7 @@ function App() {
                       <section className="panel">
                         <div className="section-title">
                           <h2>Available now</h2>
-                          <span className="tag subtle">Phase 04</span>
+                          <span className="tag subtle">Phase 05</span>
                         </div>
                         <div className="feature-list">
                           {[
@@ -550,7 +626,7 @@ function App() {
                       <div>
                         <span className="eyebrow">
                           DEVUNISON /{" "}
-                          {selected.phase <= 4 ? "WORKSPACE" : "ROADMAP"}
+                          {selected.phase <= 5 ? "WORKSPACE" : "ROADMAP"}
                         </span>
                         <h1>{page}</h1>
                         <p>{selected.description}</p>
@@ -602,6 +678,10 @@ function App() {
                         </div>
                         <Activity data={data} />
                       </section>
+                    ) : page === "Dependencies" ? (
+                      <Dependencies mode="dependencies" />
+                    ) : page === "Environment setup" ? (
+                      <Dependencies mode="setup" />
                     ) : page === "Compatibility" ? (
                       <Compatibility />
                     ) : (

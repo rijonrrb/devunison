@@ -903,3 +903,125 @@ h1 {
 .compat-release {
   grid-column: 1/-1;
 }
+
+.deps-layout {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.deps-panel {
+  min-width: 0;
+}
+.deps-actions,
+.deps-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.deps-tabs button {
+  font-size: 11px;
+}
+.deps-active {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.deps-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.deps-metrics > div {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px;
+  min-width: 0;
+}
+.deps-metrics small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.deps-metrics strong {
+  display: block;
+  font-size: 22px;
+  margin-top: 6px;
+}
+.deps-table-wrap {
+  overflow: auto;
+  max-width: 100%;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.deps-table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: 12px;
+  table-layout: auto;
+}
+.deps-table th,
+.deps-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  max-width: 320px;
+  min-width: 90px;
+}
+.deps-table th {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 650;
+}
+.deps-table td:last-child {
+  min-width: 160px;
+}
+.deps-table tr:last-child td {
+  border-bottom: 0;
+}
+.deps-empty {
+  padding: 12px;
+}
+.deps-search {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.deps-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 5px;
+}
+.deps-pagination > div {
+  display: flex;
+  gap: 8px;
+}
+.deps-wizard-controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.deps-reference {
+  margin-top: 15px;
+}
+.deps-panel h3 {
+  margin: 15px 0 8px;
+}
+@media (max-width: 1100px) {
+  .deps-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .deps-wizard-controls {
+    grid-template-columns: 1fr;
+  }
+  .deps-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

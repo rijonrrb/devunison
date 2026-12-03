@@ -10,6 +10,15 @@ fn main() {
             "hardware_scan",
             "compatibility_assess",
             "release_asset_check",
+            "dependency_state",
+            "dependency_scan_host",
+            "dependency_open_project",
+            "dependency_rescan_project",
+            "dependency_clear_project",
+            "dependency_page",
+            "dependency_targets",
+            "dependency_preset",
+            "dependency_smoke_fixture",
         ]),
     ))
     .expect("Tauri build configuration");

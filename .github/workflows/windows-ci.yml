@@ -1,7 +1,7 @@
 name: Windows foundation CI
 on:
   push:
-    branches: [main, 'phase-2/**', 'phase-3/**', 'phase-4/**']
+    branches: [main, 'phase-2/**', 'phase-3/**', 'phase-4/**', 'phase-5/**']
   pull_request:
   workflow_dispatch:
 permissions:

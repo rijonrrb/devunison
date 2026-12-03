@@ -1,4 +1,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod dependency_ipc;
 use devunison_core::{Dashboard, PlatformAdapter, Theme};
 use devunison_platform::Host;
 use devunison_storage::{StorageError, Store};
@@ -11,6 +12,7 @@ struct AppState {
     platform: Box<dyn PlatformAdapter>,
     data_dir: PathBuf,
     smoke: bool,
+    dependencies: std::sync::Arc<Mutex<dependency_ipc::DependencyState>>,
     catalog_locks: std::sync::Arc<[Mutex<()>; 9]>,
     hardware_cache: std::sync::Arc<
         Mutex<Option<(std::time::Instant, devunison_core::compatibility::Hardware)>>,
@@ -95,6 +97,11 @@ struct SmokeResult {
     invalid_volume_denied: bool,
     oversized_estimate_denied: bool,
     release_empty_cache: bool,
+    dependency_fixture_loaded: bool,
+    dependency_rendered: bool,
+    setup_rendered: bool,
+    invalid_dependency_page_denied: bool,
+    invalid_target_denied: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -122,7 +129,12 @@ fn report_smoke(
         && result.invalid_profile_denied
         && result.invalid_volume_denied
         && result.oversized_estimate_denied
-        && result.release_empty_cache;
+        && result.release_empty_cache
+        && result.dependency_fixture_loaded
+        && result.dependency_rendered
+        && result.setup_rendered
+        && result.invalid_dependency_page_denied
+        && result.invalid_target_denied;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -345,6 +357,7 @@ async fn release_asset_check(
 fn main() {
     let smoke = cfg!(debug_assertions) && std::env::args_os().any(|a| a == "--smoke-test");
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .setup(move |app| {
             // Dev/test environment override is local process configuration, never exposed via IPC.
             let data_dir = if cfg!(debug_assertions) {
@@ -369,6 +382,9 @@ fn main() {
                 platform: Box::new(Host),
                 data_dir,
                 smoke,
+                dependencies: std::sync::Arc::new(Mutex::new(
+                    dependency_ipc::DependencyState::default(),
+                )),
                 catalog_locks: std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(()))),
                 hardware_cache: std::sync::Arc::new(Mutex::new(None)),
             });
@@ -383,7 +399,16 @@ fn main() {
             catalog_versions,
             hardware_scan,
             compatibility_assess,
-            release_asset_check
+            release_asset_check,
+            dependency_ipc::dependency_state,
+            dependency_ipc::dependency_scan_host,
+            dependency_ipc::dependency_open_project,
+            dependency_ipc::dependency_rescan_project,
+            dependency_ipc::dependency_clear_project,
+            dependency_ipc::dependency_page,
+            dependency_ipc::dependency_targets,
+            dependency_ipc::dependency_preset,
+            dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())
         .expect("DevUnison desktop initialization failed");
