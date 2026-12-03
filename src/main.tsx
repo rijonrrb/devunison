@@ -321,6 +321,7 @@ function App() {
         try {
           await invoke("dependency_preset", {
             target: "../invalid",
+            frameworkVersion: null,
             version: null,
           });
         } catch {
@@ -359,7 +360,7 @@ function App() {
         setPage("Dependencies");
         for (let i = 0; i < 60; i++) {
           await new Promise((r) => setTimeout(r, 100));
-          if (document.querySelector('[data-deps="report"]')) {
+          if (document.querySelector('[data-deps="overview"]')) {
             dependency_rendered = true;
             break;
           }
@@ -374,7 +375,7 @@ function App() {
         }
         const p = await invoke<{ checks: unknown[]; executable: boolean }>(
           "dependency_preset",
-          { target: "node", version: null },
+          { target: "node", frameworkVersion: null, version: null },
         );
         setup_rendered = setup_rendered && p.checks.length > 0 && !p.executable;
       } catch {}
@@ -420,7 +421,7 @@ function App() {
     }
   }
   const selected = pages.find((x) => x.name === page)!;
-  const matches = searchPages(query);
+  const matches = searchPages(query).filter((i) => i.phase <= 5);
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -442,26 +443,29 @@ function App() {
           </div>
         </div>
         <nav aria-label="Main navigation">
-          {navigation.map((g) => (
-            <div className="nav-group" key={g.group}>
-              <h2>{g.group}</h2>
-              {g.items.map((item) => (
-                <button
-                  key={item.name}
-                  className={page === item.name ? "nav active" : "nav"}
-                  aria-current={page === item.name ? "page" : undefined}
-                  onClick={() => {
-                    setPage(item.name);
-                    setQuery("");
-                  }}
-                >
-                  <Icon name={item.icon} />
-                  <span>{item.name}</span>
-                  {item.phase > 5 && <span className="nav-indicator" />}
-                </button>
-              ))}
-            </div>
-          ))}
+          {navigation
+            .filter((g) => g.items.some((i) => i.phase <= 5))
+            .map((g) => (
+              <div className="nav-group" key={g.group}>
+                <h2>{g.group}</h2>
+                {g.items
+                  .filter((i) => i.phase <= 5)
+                  .map((item) => (
+                    <button
+                      key={item.name}
+                      className={page === item.name ? "nav active" : "nav"}
+                      aria-current={page === item.name ? "page" : undefined}
+                      onClick={() => {
+                        setPage(item.name);
+                        setQuery("");
+                      }}
+                    >
+                      <Icon name={item.icon} />
+                      <span>{item.name}</span>
+                    </button>
+                  ))}
+              </div>
+            ))}
         </nav>
         <div className="sidebar-footer">
           <span className="status-dot" />

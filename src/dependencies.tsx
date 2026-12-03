@@ -1,3 +1,4 @@
+import ProjectOverview from "./dependency-overview";
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { readableError } from "./ui-model";
@@ -43,6 +44,12 @@ type Summary = {
   issues: number;
   checks: number;
   steps: number;
+  instructions: {
+    module: string;
+    action: string;
+    command: string;
+    caution: string;
+  }[];
   truncated: boolean;
   executable: boolean;
 };
@@ -65,13 +72,20 @@ type Target = {
   name: string;
   tools: string[];
   provider: string | null;
+  framework_provider: string | null;
   profile: string | null;
   notes: string;
 };
 type Plan = { checks: Row[]; steps: Row[]; issues: Row[]; executable: boolean };
 type ReleaseCache = {
   status: string;
-  snapshot: { releases: { version: string; channel: string }[] } | null;
+  snapshot: {
+    releases: {
+      version: string;
+      channel: string;
+      requirements?: Record<string, string>;
+    }[];
+  } | null;
 };
 type Hardware = {
   hardware: {
@@ -286,7 +300,7 @@ function Paged({
         ]
       : ["checks", "steps", "issues"];
   const [table, setTable] = useState<Table>(
-      mode === "dependencies" ? "candidates" : "checks",
+      mode === "dependencies" ? "requirements" : "checks",
     ),
     [query, setQuery] = useState(""),
     [search, setSearch] = useState(""),
@@ -502,6 +516,8 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
     [targetId, setTargetId] = useState(""),
     [cache, setCache] = useState<ReleaseCache | null>(null),
     [version, setVersion] = useState(""),
+    [frameworkVersion, setFrameworkVersion] = useState(""),
+    [frameworkCache, setFrameworkCache] = useState<ReleaseCache | null>(null),
     [plan, setPlan] = useState<Plan | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -542,6 +558,8 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
   useEffect(() => {
     let active = true;
     setCache(null);
+    setFrameworkCache(null);
+    setFrameworkVersion("");
     setVersion("");
     setPlan(null);
     setHa(null);
@@ -550,19 +568,46 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
       invoke<ReleaseCache>("catalog_versions", {
         provider: target.provider,
         refresh: false,
-        offline: true,
+        offline: false,
       })
         .then((v) => {
-          if (active) setCache(v);
+          if (active) {
+            setCache(v);
+            setVersion(
+              v.snapshot?.releases.find(
+                (r) => r.channel === "stable" || r.channel === "lts",
+              )?.version ?? "",
+            );
+          }
         })
         .catch(() => {
-          if (active) setError("Cached runtime versions unavailable.");
+          if (active) setError("Runtime version metadata unavailable.");
+        });
+    }
+    if (target?.framework_provider) {
+      invoke<ReleaseCache>("catalog_versions", {
+        provider: target.framework_provider,
+        refresh: false,
+        offline: false,
+      })
+        .then((v) => {
+          if (active) {
+            setFrameworkCache(v);
+            setFrameworkVersion(
+              v.snapshot?.releases.find(
+                (r) => r.channel === "stable" || r.channel === "lts",
+              )?.version ?? "",
+            );
+          }
+        })
+        .catch(() => {
+          if (active) setError("Framework version metadata unavailable.");
         });
     }
     return () => {
       active = false;
     };
-  }, [target?.id, target?.provider]);
+  }, [target?.id, target?.provider, target?.framework_provider]);
   function chooseCategory(c: string) {
     setCategory(c);
     const t = targets.find((t) => t.category === c);
@@ -586,6 +631,7 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
         await invoke<Plan>("dependency_preset", {
           target: target.id,
           version: version || null,
+          frameworkVersion: frameworkVersion || null,
         }),
       );
       refreshSummary();
@@ -617,17 +663,18 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
   }
   return (
     <section className="panel deps-panel" data-deps="wizard">
-      <h2>Guided environment planning</h2>
+      <h2>Plan a new development project</h2>
       <p className="muted">
         Choose a development target, inspect local runtime candidates and
         optionally compare a reviewed hardware profile. No project or
-        installation is created.
+        installation is created yet.
       </p>
       <div className="compat-controls deps-wizard-controls">
         <label>
-          Development category
+          What are you building?
           <select
             value={category}
+            disabled={busy || hwBusy}
             onChange={(e) => chooseCategory(e.target.value)}
           >
             {categories.map((c) => (
@@ -636,9 +683,10 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
           </select>
         </label>
         <label>
-          Language / ecosystem
+          Programming language
           <select
             value={language}
+            disabled={busy || hwBusy}
             onChange={(e) => chooseLanguage(e.target.value)}
           >
             {languages.map((l) => (
@@ -647,9 +695,10 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
           </select>
         </label>
         <label>
-          Framework / target
+          Framework or tool
           <select
             value={targetId}
+            disabled={busy || hwBusy}
             onChange={(e) => setTargetId(e.target.value)}
           >
             {choices.map((t) => (
@@ -659,11 +708,36 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
             ))}
           </select>
         </label>
+        {target?.framework_provider && (
+          <label>
+            Framework release
+            <select
+              disabled={busy || hwBusy}
+              value={frameworkVersion}
+              onChange={(e) => {
+                setFrameworkVersion(e.target.value);
+                setPlan(null);
+              }}
+            >
+              <option value="">No version selected</option>
+              {[
+                ...new Set(
+                  frameworkCache?.snapshot?.releases
+                    .filter((r) => ["stable", "lts"].includes(r.channel))
+                    .map((r) => r.version) ?? [],
+                ),
+              ].map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </label>
+        )}
         {target?.provider && (
           <label>
-            Cached runtime release (optional)
+            Runtime version (optional)
             <select
               value={version}
+              disabled={busy || hwBusy}
               onChange={(e) => {
                 setVersion(e.target.value);
                 setPlan(null);
@@ -691,10 +765,10 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
       )}
       {target?.provider && (
         <p className="muted">
-          Version choices come from the offline Technology catalog (
+          Runtime versions from official catalog sources (
           {cache?.status ?? "not loaded"}). This is the runtime/SDK version, not
-          a framework release. Refresh the catalog separately to discover new
-          versions.
+          a framework release. Cached results remain available if the source
+          cannot be reached.
         </p>
       )}
       <div className="deps-actions">
@@ -703,7 +777,7 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
           disabled={busy || !target}
           onClick={() => void build()}
         >
-          {busy ? "Analyzing…" : "Generate plan"}
+          {busy ? "Analyzing…" : "Check requirements"}
         </button>
         {target?.profile && (
           <button
@@ -763,6 +837,11 @@ function Wizard({ refreshSummary }: { refreshSummary: () => void }) {
       {plan && (
         <div data-deps="preset">
           <h3>Read-only plan — review required</h3>
+          {plan.issues.map((r, i) => (
+            <p role={r.severity === "blocker" ? "alert" : undefined} key={i}>
+              {String(r.severity)}: {String(r.message)}
+            </p>
+          ))}
           <Rows table="checks" rows={plan.checks} />
           <Rows table="steps" rows={plan.steps} />
         </div>
@@ -792,15 +871,22 @@ export default function Dependencies({
   useEffect(() => {
     void load("dependency_scan_host", { refresh: false });
   }, []);
+  if (mode === "setup")
+    return (
+      <div className="deps-layout" data-deps="root">
+        <Wizard refreshSummary={() => void load("dependency_state")} />
+      </div>
+    );
   return (
     <div className="deps-layout" data-deps="root">
       <section className="panel deps-panel">
         <div className="section-title">
           <div>
-            <h2>Local dependency workspace</h2>
+            <h2>Set up an existing project</h2>
             <p className="muted">
-              Read-only discovery. Choose a project using the native folder
-              picker; no scripts, installs, downloads or lockfile writes.
+              Choose the folder containing your project files to see what it
+              needs. Read-only analysis uses the native folder picker; no
+              scripts, installs, downloads or lockfile writes.
             </p>
           </div>
         </div>
@@ -844,55 +930,61 @@ export default function Dependencies({
           </p>
         )}
         {error && <p role="alert">{error}</p>}
-        {summary && (
+        {summary && summary.root && (
           <>
             <p className="catalog-url">
               {summary.root ?? "No project selected"}
             </p>
-            <div className="deps-metrics">
-              {[
-                ["Tool candidates", summary.candidates],
-                ["Manifest files", summary.files],
-                ["Requirements", summary.requirements],
-                ["Installed evidence", summary.installed],
-                ["Locked records", summary.locked],
-                ["Edges", summary.edges],
-                ["Review items", summary.issues],
-              ].map(([label, n]) => (
-                <div key={label}>
-                  <small>{label}</small>
-                  <strong>{n}</strong>
-                </div>
-              ))}
-            </div>
-            <p className="muted">
-              Native architecture: {summary.native_architecture ?? "Unknown"} ·
-              Inventory: {summary.inventory_ms ?? "—"} ms · Project:{" "}
-              {summary.analysis_ms ?? "—"} ms
-            </p>
-            {summary.frameworks.length > 0 && (
-              <p>Detected frameworks: {summary.frameworks.join(", ")}</p>
-            )}
-            {summary.truncated && (
-              <p role="alert">
-                Scan reached a bound. Narrow the selected workspace; results are
-                partial.
+            <details>
+              <summary>Technical scan summary</summary>
+              <div className="deps-metrics">
+                {[
+                  ["Tool candidates", summary.candidates],
+                  ["Manifest files", summary.files],
+                  ["Requirements", summary.requirements],
+                  ["Installed evidence", summary.installed],
+                  ["Locked records", summary.locked],
+                  ["Edges", summary.edges],
+                  ["Review items", summary.issues],
+                ].map(([label, n]) => (
+                  <div key={label}>
+                    <small>{label}</small>
+                    <strong>{n}</strong>
+                  </div>
+                ))}
+              </div>
+              <p className="muted">
+                Native architecture: {summary.native_architecture ?? "Unknown"}{" "}
+                · Inventory: {summary.inventory_ms ?? "—"} ms · Project:{" "}
+                {summary.analysis_ms ?? "—"} ms
               </p>
-            )}
-            <p className="muted">
-              Windows service candidates: {summary.service_candidates} (
-              {summary.service_scan_complete
-                ? "bounded name scan completed"
-                : "scan incomplete or unavailable"}
-              ). Service registrations are not runtime readiness. Depth-limited
-              local scan; excluded caches, generated folders and linked paths.
-              Private registry configuration and environment files are not read.
-              Package graph is not an installed-package or resolved-version
-              guarantee.
-            </p>
+              {summary.frameworks.length > 0 && (
+                <p>Detected frameworks: {summary.frameworks.join(", ")}</p>
+              )}
+              {summary.truncated && (
+                <p role="alert">
+                  Scan reached a bound. Narrow the selected workspace; results
+                  are partial.
+                </p>
+              )}
+              <p className="muted">
+                Windows service candidates: {summary.service_candidates} (
+                {summary.service_scan_complete
+                  ? "bounded name scan completed"
+                  : "scan incomplete or unavailable"}
+                ). Service registrations are not runtime readiness.
+                Depth-limited local scan; excluded caches, generated folders and
+                linked paths. Private registry configuration and environment
+                files are not read. Package graph is not an installed-package or
+                resolved-version guarantee.
+              </p>
+            </details>
           </>
         )}
       </section>
+      {summary?.root && (
+        <ProjectOverview key={summary.generation} summary={summary} />
+      )}
       {summary && summary.probes.length > 0 && (
         <section className="panel deps-panel">
           <h2>Approved runtime diagnostics</h2>
@@ -983,17 +1075,20 @@ export default function Dependencies({
           </details>
         </section>
       )}
-      {mode === "setup" && (
-        <Wizard refreshSummary={() => void load("dependency_state")} />
-      )}
-      {summary && (
-        <Paged
-          key={mode + ":" + summary.generation}
-          summary={summary}
-          mode={mode}
-          run={(command, args) => void load(command, args)}
-          working={busy}
-        />
+
+      {summary && summary.root && (
+        <details className="panel deps-panel">
+          <summary>
+            Advanced details — tools, files and dependency graph
+          </summary>
+          <Paged
+            key={mode + ":" + summary.generation}
+            summary={summary}
+            mode={mode}
+            run={(command, args) => void load(command, args)}
+            working={busy}
+          />
+        </details>
       )}
     </div>
   );

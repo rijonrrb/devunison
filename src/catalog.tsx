@@ -27,6 +27,7 @@ type Release = {
   date: string | null;
   eol: string | null;
   notes: string | null;
+  requirements?: Record<string, string>;
   assets: Asset[];
 };
 type View = {
@@ -52,7 +53,9 @@ export default function TechnologyCatalog() {
     [arch, setArch] = useState("all"),
     [page, setPage] = useState(0),
     [details, setDetails] = useState<string | null>(null),
-    [offline, setOffline] = useState(false);
+    [offline, setOffline] = useState(false),
+    [assetSizes, setAssetSizes] = useState<Record<string, number | null>>({}),
+    [checkingSize, setCheckingSize] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
     invoke<Catalog>("catalog_list")
@@ -84,6 +87,21 @@ export default function TechnologyCatalog() {
   const entry = catalog?.entries.find((e) => e.id === selected);
   const provider = entry?.provider;
   const view = provider ? views[provider] : undefined;
+  const metadataOnly = provider?.startsWith("meta_") ?? false;
+  async function checkSize(p: string, url: string) {
+    setCheckingSize(url);
+    try {
+      const bytes = await invoke<number | null>("catalog_asset_size", {
+        provider: p,
+        url,
+      });
+      setAssetSizes((x) => ({ ...x, [url]: bytes }));
+    } catch {
+      setAssetSizes((x) => ({ ...x, [url]: null }));
+    } finally {
+      setCheckingSize(null);
+    }
+  }
   async function load(p: string, refresh: boolean, localOnly: boolean) {
     setBusy((x) => [...x, p]);
     setError("");
@@ -108,9 +126,13 @@ export default function TechnologyCatalog() {
       6 * 3600 * 1000,
     );
     return () => clearInterval(timer);
+  }, [provider, offline]);
+  useEffect(() => {
     setPage(0);
     setDetails(null);
-  }, [provider, offline]);
+    setOs("all");
+    setArch("all");
+  }, [provider]);
   useEffect(() => {
     setPage(0);
     setDetails(null);
@@ -124,7 +146,9 @@ export default function TechnologyCatalog() {
         (channel === "stable"
           ? ["stable", "lts"].includes(r.channel)
           : r.channel === channel)) &&
-      ((os === "all" && arch === "all") || r.assets.some(matches)),
+      (metadataOnly ||
+        (os === "all" && arch === "all") ||
+        r.assets.some(matches)),
   );
   const stable = view?.snapshot?.releases.find(
     (r) => r.channel === "stable" || r.channel === "lts",
@@ -135,11 +159,13 @@ export default function TechnologyCatalog() {
       <div className="panel">
         <div className="section-title">
           <h2>Technology catalog</h2>
-          <span className="tag">{catalog?.entries.length ?? 0} entries</span>
+          <span className="tag">
+            {catalog?.entries.length ?? 0} technologies
+          </span>
         </div>
         <p className="muted">
-          Discovery only. Installation and managed support require later
-          validation.
+          Find official releases, requirements and download references.
+          Automatic installation is not available yet.
         </p>
         <div className="catalog-filters">
           <input
@@ -183,6 +209,13 @@ export default function TechnologyCatalog() {
           </p>
         )}
         {!catalog && <p role="status">Loading catalog…</p>}
+        {catalog && (
+          <p className="muted">
+            {catalog.entries.filter((e) => e.provider).length} technologies with
+            configured version sources. Live availability depends on the source
+            and connection.
+          </p>
+        )}
         <div className="catalog-list">
           {entries.map((e) => (
             <button
@@ -199,7 +232,7 @@ export default function TechnologyCatalog() {
                 </small>
               </span>
               <span className="tag">
-                {e.provider ? "Live metadata" : "Catalog only"}
+                {e.provider ? "Version lookup" : "Reference only"}
               </span>
             </button>
           ))}
@@ -226,20 +259,41 @@ export default function TechnologyCatalog() {
             </div>
             <p className="muted">
               {entry.provider
-                ? "Official release discovery enabled; binaries are not installed."
-                : "Catalog entry only; release discovery has not been enabled."}
+                ? metadataOnly
+                  ? "Look up published package or project releases. These are not standalone verified installers."
+                  : "Look up official releases and download references."
+                : "Reference information only — no verified version source connected yet."}
             </p>
             {entry.docs && <p className="catalog-url">{entry.docs}</p>}
+            {view?.snapshot?.source.includes("/tags?") && (
+              <p className="muted">
+                Repository tag window only. Tags do not establish release
+                support or a downloadable installer.
+              </p>
+            )}
+            {provider === "meta_nextjs" && (
+              <p className="muted">
+                Latest published package only; full history exceeds the current
+                response budget.
+              </p>
+            )}
+            {provider === "composer" && (
+              <p className="muted">
+                Historical releases depend on availability of the optional
+                upstream history feed.
+              </p>
+            )}
             {entry.requires.length > 0 && (
               <p className="muted">
-                Baseline prerequisite hints:{" "}
+                Usually requires:{" "}
                 {entry.requires
                   .map(
                     (id) =>
                       catalog?.entries.find((e) => e.id === id)?.name ?? id,
                   )
                   .join(", ")}
-                . Exact version requirements are checked in later phases.
+                . Check the selected release requirements where supplied; this
+                list alone does not prove compatibility.
               </p>
             )}
             {provider && (
@@ -285,12 +339,14 @@ export default function TechnologyCatalog() {
                         </p>
                         <div className="catalog-stats">
                           <div>
-                            <small>Latest stable</small>
+                            <small>Latest stable in source</small>
                             <strong>{stable?.version ?? "Unknown"}</strong>
                           </div>
                           <div>
-                            <small>Latest LTS</small>
-                            <strong>{lts?.version ?? "Not supplied"}</strong>
+                            <small>LTS (if designated)</small>
+                            <strong>
+                              {lts?.version ?? "Not designated by source"}
+                            </strong>
                           </div>
                         </div>
                         <div className="catalog-filters">
@@ -314,28 +370,34 @@ export default function TechnologyCatalog() {
                               </option>
                             ))}
                           </select>
-                          <select
-                            aria-label="Asset platform"
-                            value={os}
-                            onChange={(e) => setOs(e.target.value)}
-                          >
-                            {["all", "windows", "macos"].map((x) => (
-                              <option key={x}>{x}</option>
-                            ))}
-                          </select>
-                          <select
-                            aria-label="Asset architecture"
-                            value={arch}
-                            onChange={(e) => setArch(e.target.value)}
-                          >
-                            {["all", "x64", "arm64", "x86"].map((x) => (
-                              <option key={x}>{x}</option>
-                            ))}
-                          </select>
+                          {!metadataOnly && (
+                            <>
+                              <select
+                                aria-label="Asset platform"
+                                value={os}
+                                onChange={(e) => setOs(e.target.value)}
+                              >
+                                {["all", "windows", "macos"].map((x) => (
+                                  <option key={x}>{x}</option>
+                                ))}
+                              </select>
+                              <select
+                                aria-label="Asset architecture"
+                                value={arch}
+                                onChange={(e) => setArch(e.target.value)}
+                              >
+                                {["all", "x64", "arm64", "x86"].map((x) => (
+                                  <option key={x}>{x}</option>
+                                ))}
+                              </select>
+                            </>
+                          )}
                         </div>
                         <p className="muted">
-                          {releases.length} matching releases. Missing metadata
-                          is unknown, not a compatibility guarantee.
+                          {releases.length} matching published releases.{" "}
+                          {metadataOnly
+                            ? "Version history is bounded by the registry feed and excludes withdrawn/deprecated records where identified."
+                            : "Unavailable size or lifecycle data is not a compatibility guarantee."}
                         </p>
                         <div className="release-list">
                           {releases
@@ -354,16 +416,43 @@ export default function TechnologyCatalog() {
                                       <strong>{r.version}</strong>
                                       <small>
                                         {label(r.channel)} ·{" "}
-                                        {r.date ?? "Date unknown"}
+                                        {r.date ?? "Date not supplied"}
                                       </small>
                                     </span>
                                     <span>
-                                      {r.assets.filter(matches).length} assets
+                                      {metadataOnly
+                                        ? "View requirements"
+                                        : r.assets.filter(matches).length +
+                                          " download references"}
                                     </span>
                                   </button>
                                   {details === key && (
                                     <div className="release-detail">
-                                      <p>End of life: {r.eol ?? "Unknown"}</p>
+                                      <p>
+                                        Support end date:{" "}
+                                        {r.eol ?? "Not published in this feed"}
+                                      </p>
+                                      {r.requirements &&
+                                      Object.keys(r.requirements).length > 0 ? (
+                                        <div>
+                                          <strong>
+                                            Published requirements
+                                          </strong>
+                                          {Object.entries(r.requirements).map(
+                                            ([k, v]) => (
+                                              <p key={k}>
+                                                {k}: <code>{v}</code>
+                                              </p>
+                                            ),
+                                          )}
+                                        </div>
+                                      ) : (
+                                        <p className="muted">
+                                          Exact version requirements were not
+                                          supplied. Check official
+                                          documentation.
+                                        </p>
+                                      )}
                                       {r.notes && (
                                         <p className="catalog-url">
                                           Release notes: {r.notes}
@@ -377,16 +466,58 @@ export default function TechnologyCatalog() {
                                           <p className="catalog-url">{a.url}</p>
                                           <small>
                                             {a.size === null
-                                              ? "Size unknown"
+                                              ? "Download size not published"
                                               : (a.size / 1048576).toFixed(1) +
                                                 " MiB"}{" "}
                                             ·{" "}
                                             {a.checksum
-                                              ? "Upstream digest supplied"
+                                              ? "Official source provides a digest (not verified yet)"
                                               : a.checksum_url
                                                 ? "Checksum manifest available"
-                                                : "Checksum unknown"}
+                                                : "Checksum not provided"}
                                           </small>
+                                          {a.size === null && provider && (
+                                            <div>
+                                              {typeof assetSizes[a.url] ===
+                                              "number" ? (
+                                                <small>
+                                                  Official server size:{" "}
+                                                  {(
+                                                    assetSizes[a.url]! / 1048576
+                                                  ).toFixed(1)}{" "}
+                                                  MiB
+                                                </small>
+                                              ) : (
+                                                <>
+                                                  <button
+                                                    className="secondary"
+                                                    disabled={
+                                                      offline ||
+                                                      checkingSize !== null
+                                                    }
+                                                    onClick={() =>
+                                                      void checkSize(
+                                                        provider,
+                                                        a.url,
+                                                      )
+                                                    }
+                                                  >
+                                                    {checkingSize === a.url
+                                                      ? "Checking size…"
+                                                      : "Check download size"}
+                                                  </button>
+                                                  {assetSizes[a.url] ===
+                                                    null && (
+                                                    <small>
+                                                      {" "}
+                                                      Server did not provide a
+                                                      usable size.
+                                                    </small>
+                                                  )}
+                                                </>
+                                              )}
+                                            </div>
+                                          )}
                                           {a.checksum && (
                                             <p className="catalog-url">
                                               {a.checksum}
@@ -407,8 +538,9 @@ export default function TechnologyCatalog() {
                                       ))}
                                       {!r.assets.length && (
                                         <p>
-                                          No verified asset reference in this
-                                          feed.
+                                          {metadataOnly
+                                            ? "Use the official package manager or project documentation. No platform installer is claimed for this entry."
+                                            : "No verified download reference in this feed."}
                                         </p>
                                       )}
                                     </div>

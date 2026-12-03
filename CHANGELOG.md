@@ -16,3 +16,5 @@
 - Phase 5 read-only baseline: bounded inventory and manifest/lock parsing, native folder selection, graph evidence, conflict reviews, preview plans, setup wizard and service registration discovery. Full native resolution and active runtime verification remain open.
 
 - Phase 5 verification: approved runtime and PHP extension version diagnostics, installed package evidence, native npm offline locked snapshot validation, simple workspace/peer support, fingerprint and manager pin checks, reproducible native QA and IPC/desktop consent tests. Full multi-manager native adapters and production containment remain open.
+
+- Phase 5 UX and catalog: beginner setup overview, advanced details, fixed declared build/dev/start/test and Laravel serve hints, separate framework release selection and requirements, hidden roadmap-only menus, 110 configured sources with bounded registry history and rate-limit coordination, official asset HEAD size lookup, website contract update, Windows CI launcher fixes.

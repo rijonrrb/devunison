@@ -12,6 +12,7 @@
                         "allow-report-smoke",
                         "allow-catalog-list",
                         "allow-catalog-versions",
+                        "allow-catalog-asset-size",
                         "allow-hardware-scan",
                         "allow-compatibility-assess",
                         "allow-release-asset-check",

@@ -1,0 +1,1103 @@
+{
+    "date":  "2026-12-04",
+    "scope":  "initial live verification; no installs",
+    "total":  156,
+    "configured":  110,
+    "fresh":  91,
+    "unavailable":  19,
+    "reference_only":  46,
+    "entries":  [
+                    {
+                        "id":  "javascript",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "typescript",
+                        "provider":  "meta_typescript",
+                        "status":  "fresh",
+                        "stable":  "7.0.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "python",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "java",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "csharp",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "php",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "c",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "cpp",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "rust",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "go",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "kotlin",
+                        "provider":  "meta_kotlin",
+                        "status":  "fresh",
+                        "stable":  "2.5.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "dart",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "swift",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "ruby",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "lua",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "r",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "scala",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "elixir",
+                        "provider":  "meta_elixir",
+                        "status":  "fresh",
+                        "stable":  "1.20.5",
+                        "error":  null
+                    },
+                    {
+                        "id":  "zig",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "perl",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "react",
+                        "provider":  "meta_react",
+                        "status":  "fresh",
+                        "stable":  "19.3.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "nextjs",
+                        "provider":  "meta_nextjs",
+                        "status":  "fresh",
+                        "stable":  "16.5.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "vue",
+                        "provider":  "meta_vue",
+                        "status":  "fresh",
+                        "stable":  "3.5.47",
+                        "error":  null
+                    },
+                    {
+                        "id":  "nuxt",
+                        "provider":  "meta_nuxt",
+                        "status":  "fresh",
+                        "stable":  "4.7.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "angular",
+                        "provider":  "meta_angular",
+                        "status":  "fresh",
+                        "stable":  "22.3.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "svelte",
+                        "provider":  "meta_svelte",
+                        "status":  "fresh",
+                        "stable":  "5.60.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "sveltekit",
+                        "provider":  "meta_sveltekit",
+                        "status":  "fresh",
+                        "stable":  "3.4.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "express",
+                        "provider":  "meta_express",
+                        "status":  "fresh",
+                        "stable":  "5.3.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "nestjs",
+                        "provider":  "meta_nestjs",
+                        "status":  "fresh",
+                        "stable":  "12.6.3",
+                        "error":  null
+                    },
+                    {
+                        "id":  "astro",
+                        "provider":  "meta_astro",
+                        "status":  "fresh",
+                        "stable":  "7.4.14",
+                        "error":  null
+                    },
+                    {
+                        "id":  "remix",
+                        "provider":  "meta_remix",
+                        "status":  "fresh",
+                        "stable":  "2.17.5",
+                        "error":  null
+                    },
+                    {
+                        "id":  "fastify",
+                        "provider":  "meta_fastify",
+                        "status":  "fresh",
+                        "stable":  "5.12.8",
+                        "error":  null
+                    },
+                    {
+                        "id":  "hono",
+                        "provider":  "meta_hono",
+                        "status":  "fresh",
+                        "stable":  "4.13.23",
+                        "error":  null
+                    },
+                    {
+                        "id":  "django",
+                        "provider":  "meta_django",
+                        "status":  "fresh",
+                        "stable":  "6.1.4",
+                        "error":  null
+                    },
+                    {
+                        "id":  "flask",
+                        "provider":  "meta_flask",
+                        "status":  "fresh",
+                        "stable":  "3.1.3",
+                        "error":  null
+                    },
+                    {
+                        "id":  "fastapi",
+                        "provider":  "meta_fastapi",
+                        "status":  "fresh",
+                        "stable":  "0.165.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "pyramid",
+                        "provider":  "meta_pyramid",
+                        "status":  "fresh",
+                        "stable":  "2.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "streamlit",
+                        "provider":  "meta_streamlit",
+                        "status":  "fresh",
+                        "stable":  "1.68.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "laravel",
+                        "provider":  "meta_laravel",
+                        "status":  "fresh",
+                        "stable":  "13.45.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "symfony",
+                        "provider":  "meta_symfony",
+                        "status":  "fresh",
+                        "stable":  "8.2.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "codeigniter",
+                        "provider":  "meta_codeigniter",
+                        "status":  "fresh",
+                        "stable":  "4.7.6",
+                        "error":  null
+                    },
+                    {
+                        "id":  "slim",
+                        "provider":  "meta_slim",
+                        "status":  "fresh",
+                        "stable":  "4.16.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "cakephp",
+                        "provider":  "meta_cakephp",
+                        "status":  "fresh",
+                        "stable":  "5.4.5",
+                        "error":  null
+                    },
+                    {
+                        "id":  "spring-boot",
+                        "provider":  "meta_spring_boot",
+                        "status":  "fresh",
+                        "stable":  "4.2.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "quarkus",
+                        "provider":  "meta_quarkus",
+                        "status":  "fresh",
+                        "stable":  "4.0.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "micronaut",
+                        "provider":  "meta_micronaut",
+                        "status":  "fresh",
+                        "stable":  "5.2.27",
+                        "error":  null
+                    },
+                    {
+                        "id":  "jakarta-ee",
+                        "provider":  "meta_jakarta_ee",
+                        "status":  "fresh",
+                        "stable":  "11.0.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "ktor",
+                        "provider":  "meta_ktor",
+                        "status":  "fresh",
+                        "stable":  "3.6.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "jetpack-compose",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "asp-net-core",
+                        "provider":  "meta_asp_net_core",
+                        "status":  "fresh",
+                        "stable":  "11.0.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "blazor",
+                        "provider":  "meta_blazor",
+                        "status":  "fresh",
+                        "stable":  "11.0.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "net-maui",
+                        "provider":  "meta_net_maui",
+                        "status":  "fresh",
+                        "stable":  "11.0.10",
+                        "error":  null
+                    },
+                    {
+                        "id":  "avalonia",
+                        "provider":  "meta_avalonia",
+                        "status":  "fresh",
+                        "stable":  "12.2.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "axum",
+                        "provider":  "meta_axum",
+                        "status":  "fresh",
+                        "stable":  "0.8.9",
+                        "error":  null
+                    },
+                    {
+                        "id":  "actix-web",
+                        "provider":  "meta_actix_web",
+                        "status":  "fresh",
+                        "stable":  "4.20.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "rocket",
+                        "provider":  "meta_rocket",
+                        "status":  "fresh",
+                        "stable":  "0.5.4",
+                        "error":  null
+                    },
+                    {
+                        "id":  "tauri",
+                        "provider":  "meta_tauri",
+                        "status":  "fresh",
+                        "stable":  "2.13.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "bevy",
+                        "provider":  "meta_bevy",
+                        "status":  "fresh",
+                        "stable":  "0.20.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "gin",
+                        "provider":  "meta_gin",
+                        "status":  "fresh",
+                        "stable":  "1.12.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "fiber",
+                        "provider":  "meta_fiber",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "echo",
+                        "provider":  "meta_echo",
+                        "status":  "fresh",
+                        "stable":  "4.16.6",
+                        "error":  null
+                    },
+                    {
+                        "id":  "chi",
+                        "provider":  "meta_chi",
+                        "status":  "fresh",
+                        "stable":  "5.5.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "flutter",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "swiftui",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "vapor",
+                        "provider":  "meta_vapor",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "rails",
+                        "provider":  "meta_rails",
+                        "status":  "fresh",
+                        "stable":  "8.1.4.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "sinatra",
+                        "provider":  "meta_sinatra",
+                        "status":  "fresh",
+                        "stable":  "4.2.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "qt",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "shiny",
+                        "provider":  "meta_shiny",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "play",
+                        "provider":  "meta_play",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "phoenix",
+                        "provider":  "meta_phoenix",
+                        "status":  "fresh",
+                        "stable":  "1.8.17",
+                        "error":  null
+                    },
+                    {
+                        "id":  "mojolicious",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "react-native",
+                        "provider":  "meta_react_native",
+                        "status":  "fresh",
+                        "stable":  "0.88.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "electron",
+                        "provider":  "meta_electron",
+                        "status":  "fresh",
+                        "stable":  "45.6.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "redux",
+                        "provider":  "meta_redux",
+                        "status":  "fresh",
+                        "stable":  "5.0.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "pytorch",
+                        "provider":  "meta_pytorch",
+                        "status":  "fresh",
+                        "stable":  "2.15.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "tensorflow",
+                        "provider":  "meta_tensorflow",
+                        "status":  "fresh",
+                        "stable":  "2.22.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "keras",
+                        "provider":  "meta_keras",
+                        "status":  "fresh",
+                        "stable":  "3.15.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "numpy",
+                        "provider":  "meta_numpy",
+                        "status":  "fresh",
+                        "stable":  "2.5.5",
+                        "error":  null
+                    },
+                    {
+                        "id":  "pandas",
+                        "provider":  "meta_pandas",
+                        "status":  "fresh",
+                        "stable":  "3.1.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "sdl",
+                        "provider":  "meta_sdl",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "unity",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "godot",
+                        "provider":  "meta_godot",
+                        "status":  "fresh",
+                        "stable":  "4.7.2-stable",
+                        "error":  null
+                    },
+                    {
+                        "id":  "unreal-engine",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "love",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "npm",
+                        "provider":  "meta_npm",
+                        "status":  "fresh",
+                        "stable":  "12.2.3",
+                        "error":  null
+                    },
+                    {
+                        "id":  "pnpm",
+                        "provider":  "meta_pnpm",
+                        "status":  "fresh",
+                        "stable":  "12.26.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "yarn",
+                        "provider":  "meta_yarn",
+                        "status":  "fresh",
+                        "stable":  "4.19.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "bun",
+                        "provider":  "meta_bun",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "composer",
+                        "provider":  "composer",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "pip",
+                        "provider":  "meta_pip",
+                        "status":  "fresh",
+                        "stable":  "26.3",
+                        "error":  null
+                    },
+                    {
+                        "id":  "uv",
+                        "provider":  "meta_uv",
+                        "status":  "fresh",
+                        "stable":  "0.13.12",
+                        "error":  null
+                    },
+                    {
+                        "id":  "poetry",
+                        "provider":  "meta_poetry",
+                        "status":  "fresh",
+                        "stable":  "2.5.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "conda",
+                        "provider":  "meta_conda",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "cargo",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "maven",
+                        "provider":  "meta_maven",
+                        "status":  "fresh",
+                        "stable":  "3.10.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "gradle",
+                        "provider":  "meta_gradle",
+                        "status":  "fresh",
+                        "stable":  "9.9.3",
+                        "error":  null
+                    },
+                    {
+                        "id":  "nuget",
+                        "provider":  "meta_nuget",
+                        "status":  "fresh",
+                        "stable":  "8.0.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "go-modules",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "rubygems",
+                        "provider":  "meta_rubygems",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "bundler",
+                        "provider":  "meta_bundler",
+                        "status":  "fresh",
+                        "stable":  "4.1.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "cocoapods",
+                        "provider":  "meta_cocoapods",
+                        "status":  "fresh",
+                        "stable":  "1.17.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "swift-package-manager",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "vcpkg",
+                        "provider":  "meta_vcpkg",
+                        "status":  "fresh",
+                        "stable":  "2026.10.16",
+                        "error":  null
+                    },
+                    {
+                        "id":  "conan",
+                        "provider":  "meta_conan",
+                        "status":  "fresh",
+                        "stable":  "2.35.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "dart-pub",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "luarocks",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "sbt",
+                        "provider":  "meta_sbt",
+                        "status":  "fresh",
+                        "stable":  "2.1.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "mix",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "cpanm",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "winget",
+                        "provider":  "meta_winget",
+                        "status":  "fresh",
+                        "stable":  "1.29.380",
+                        "error":  null
+                    },
+                    {
+                        "id":  "homebrew",
+                        "provider":  "meta_homebrew",
+                        "status":  "fresh",
+                        "stable":  "7.0.19",
+                        "error":  null
+                    },
+                    {
+                        "id":  "scoop",
+                        "provider":  "meta_scoop",
+                        "status":  "fresh",
+                        "stable":  "0.6.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "cmake",
+                        "provider":  "meta_cmake",
+                        "status":  "fresh",
+                        "stable":  "4.5.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "ninja",
+                        "provider":  "meta_ninja",
+                        "status":  "fresh",
+                        "stable":  "1.13.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "msbuild",
+                        "provider":  "meta_msbuild",
+                        "status":  "fresh",
+                        "stable":  "18.12.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "vite",
+                        "provider":  "meta_vite",
+                        "status":  "fresh",
+                        "stable":  "8.4.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "zig-build",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "android-sdk",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "xcode",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "temurin-jdk",
+                        "provider":  "jdk",
+                        "status":  "fresh",
+                        "stable":  "27.0.1+100000004",
+                        "error":  null
+                    },
+                    {
+                        "id":  "dotnet-sdk",
+                        "provider":  "dotnet",
+                        "status":  "fresh",
+                        "stable":  "11.0.100",
+                        "error":  null
+                    },
+                    {
+                        "id":  "flutter-sdk",
+                        "provider":  "flutter",
+                        "status":  "fresh",
+                        "stable":  "3.50.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "node",
+                        "provider":  "node",
+                        "status":  "fresh",
+                        "stable":  "v26.14.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "python-runtime",
+                        "provider":  "python",
+                        "status":  "fresh",
+                        "stable":  "3.15.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "php-runtime",
+                        "provider":  "php",
+                        "status":  "fresh",
+                        "stable":  "8.6.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "go-sdk",
+                        "provider":  "go",
+                        "status":  "fresh",
+                        "stable":  "go1.27.4",
+                        "error":  null
+                    },
+                    {
+                        "id":  "rust-toolchain",
+                        "provider":  "rust",
+                        "status":  "fresh",
+                        "stable":  "1.100.1",
+                        "error":  null
+                    },
+                    {
+                        "id":  "dart-sdk",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "ruby-runtime",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "erlang-otp",
+                        "provider":  "meta_erlang_otp",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "rustup",
+                        "provider":  "meta_rustup",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "mise",
+                        "provider":  "meta_mise",
+                        "status":  "fresh",
+                        "stable":  "2026.12.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "fnm",
+                        "provider":  "meta_fnm",
+                        "status":  "fresh",
+                        "stable":  "1.39.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "nvm",
+                        "provider":  "meta_nvm",
+                        "status":  "fresh",
+                        "stable":  "0.41.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "volta",
+                        "provider":  "meta_volta",
+                        "status":  "fresh",
+                        "stable":  "2.0.2",
+                        "error":  null
+                    },
+                    {
+                        "id":  "pyenv",
+                        "provider":  "meta_pyenv",
+                        "status":  "fresh",
+                        "stable":  "2.8.15",
+                        "error":  null
+                    },
+                    {
+                        "id":  "sdkman",
+                        "provider":  "meta_sdkman",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "apache",
+                        "provider":  "meta_apache",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "nginx",
+                        "provider":  "meta_nginx",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "mysql",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "mariadb",
+                        "provider":  "meta_mariadb",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "postgresql",
+                        "provider":  "meta_postgresql",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "sqlite",
+                        "provider":  "meta_sqlite",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "redis",
+                        "provider":  "meta_redis",
+                        "status":  "fresh",
+                        "stable":  "8.12.0",
+                        "error":  null
+                    },
+                    {
+                        "id":  "mongodb",
+                        "provider":  "meta_mongodb",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "sql-server",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "docker",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "podman",
+                        "provider":  "meta_podman",
+                        "status":  "unavailable",
+                        "stable":  null,
+                        "error":  "Provider rate limited"
+                    },
+                    {
+                        "id":  "neon",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "supabase",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "html",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "css",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "sql",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "bash",
+                        "provider":  null,
+                        "status":  "reference_only",
+                        "stable":  null,
+                        "error":  null
+                    },
+                    {
+                        "id":  "powershell",
+                        "provider":  "meta_powershell",
+                        "status":  "fresh",
+                        "stable":  "7.7.0",
+                        "error":  null
+                    }
+                ]
+}

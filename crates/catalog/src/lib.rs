@@ -11,6 +11,7 @@ use std::{
 };
 mod http_cache;
 pub mod providers;
+mod registry;
 pub const MAX_BODY: usize = 24 * 1024 * 1024;
 pub const TTL: u64 = 6 * 3600;
 pub const RETRY: u64 = 300;
@@ -60,9 +61,211 @@ pub enum Provider {
     Python,
     Php,
     Rust,
+    #[serde(rename = "meta_typescript")]
+    MetaTypescript,
+    #[serde(rename = "meta_react")]
+    MetaReact,
+    #[serde(rename = "meta_nextjs")]
+    MetaNextjs,
+    #[serde(rename = "meta_vue")]
+    MetaVue,
+    #[serde(rename = "meta_nuxt")]
+    MetaNuxt,
+    #[serde(rename = "meta_angular")]
+    MetaAngular,
+    #[serde(rename = "meta_svelte")]
+    MetaSvelte,
+    #[serde(rename = "meta_sveltekit")]
+    MetaSveltekit,
+    #[serde(rename = "meta_express")]
+    MetaExpress,
+    #[serde(rename = "meta_nestjs")]
+    MetaNestjs,
+    #[serde(rename = "meta_astro")]
+    MetaAstro,
+    #[serde(rename = "meta_remix")]
+    MetaRemix,
+    #[serde(rename = "meta_fastify")]
+    MetaFastify,
+    #[serde(rename = "meta_hono")]
+    MetaHono,
+    #[serde(rename = "meta_react_native")]
+    MetaReactNative,
+    #[serde(rename = "meta_electron")]
+    MetaElectron,
+    #[serde(rename = "meta_redux")]
+    MetaRedux,
+    #[serde(rename = "meta_npm")]
+    MetaNpm,
+    #[serde(rename = "meta_pnpm")]
+    MetaPnpm,
+    #[serde(rename = "meta_vite")]
+    MetaVite,
+    #[serde(rename = "meta_yarn")]
+    MetaYarn,
+    #[serde(rename = "meta_django")]
+    MetaDjango,
+    #[serde(rename = "meta_flask")]
+    MetaFlask,
+    #[serde(rename = "meta_fastapi")]
+    MetaFastapi,
+    #[serde(rename = "meta_pyramid")]
+    MetaPyramid,
+    #[serde(rename = "meta_streamlit")]
+    MetaStreamlit,
+    #[serde(rename = "meta_pytorch")]
+    MetaPytorch,
+    #[serde(rename = "meta_tensorflow")]
+    MetaTensorflow,
+    #[serde(rename = "meta_keras")]
+    MetaKeras,
+    #[serde(rename = "meta_numpy")]
+    MetaNumpy,
+    #[serde(rename = "meta_pandas")]
+    MetaPandas,
+    #[serde(rename = "meta_pip")]
+    MetaPip,
+    #[serde(rename = "meta_uv")]
+    MetaUv,
+    #[serde(rename = "meta_poetry")]
+    MetaPoetry,
+    #[serde(rename = "meta_conan")]
+    MetaConan,
+    #[serde(rename = "meta_laravel")]
+    MetaLaravel,
+    #[serde(rename = "meta_symfony")]
+    MetaSymfony,
+    #[serde(rename = "meta_codeigniter")]
+    MetaCodeigniter,
+    #[serde(rename = "meta_slim")]
+    MetaSlim,
+    #[serde(rename = "meta_cakephp")]
+    MetaCakephp,
+    #[serde(rename = "meta_axum")]
+    MetaAxum,
+    #[serde(rename = "meta_actix_web")]
+    MetaActixWeb,
+    #[serde(rename = "meta_rocket")]
+    MetaRocket,
+    #[serde(rename = "meta_tauri")]
+    MetaTauri,
+    #[serde(rename = "meta_bevy")]
+    MetaBevy,
+    #[serde(rename = "meta_rails")]
+    MetaRails,
+    #[serde(rename = "meta_sinatra")]
+    MetaSinatra,
+    #[serde(rename = "meta_bundler")]
+    MetaBundler,
+    #[serde(rename = "meta_cocoapods")]
+    MetaCocoapods,
+    #[serde(rename = "meta_bun")]
+    MetaBun,
+    #[serde(rename = "meta_rustup")]
+    MetaRustup,
+    #[serde(rename = "meta_mise")]
+    MetaMise,
+    #[serde(rename = "meta_fnm")]
+    MetaFnm,
+    #[serde(rename = "meta_nvm")]
+    MetaNvm,
+    #[serde(rename = "meta_volta")]
+    MetaVolta,
+    #[serde(rename = "meta_pyenv")]
+    MetaPyenv,
+    #[serde(rename = "meta_winget")]
+    MetaWinget,
+    #[serde(rename = "meta_homebrew")]
+    MetaHomebrew,
+    #[serde(rename = "meta_scoop")]
+    MetaScoop,
+    #[serde(rename = "meta_cmake")]
+    MetaCmake,
+    #[serde(rename = "meta_ninja")]
+    MetaNinja,
+    #[serde(rename = "meta_vcpkg")]
+    MetaVcpkg,
+    #[serde(rename = "meta_gradle")]
+    MetaGradle,
+    #[serde(rename = "meta_godot")]
+    MetaGodot,
+    #[serde(rename = "meta_sdl")]
+    MetaSdl,
+    #[serde(rename = "meta_powershell")]
+    MetaPowershell,
+    #[serde(rename = "meta_podman")]
+    MetaPodman,
+    #[serde(rename = "meta_redis")]
+    MetaRedis,
+    #[serde(rename = "meta_elixir")]
+    MetaElixir,
+    #[serde(rename = "meta_kotlin")]
+    MetaKotlin,
+    #[serde(rename = "meta_spring_boot")]
+    MetaSpringBoot,
+    #[serde(rename = "meta_quarkus")]
+    MetaQuarkus,
+    #[serde(rename = "meta_micronaut")]
+    MetaMicronaut,
+    #[serde(rename = "meta_jakarta_ee")]
+    MetaJakartaEe,
+    #[serde(rename = "meta_ktor")]
+    MetaKtor,
+    #[serde(rename = "meta_maven")]
+    MetaMaven,
+    #[serde(rename = "meta_sbt")]
+    MetaSbt,
+    #[serde(rename = "meta_asp_net_core")]
+    MetaAspNetCore,
+    #[serde(rename = "meta_blazor")]
+    MetaBlazor,
+    #[serde(rename = "meta_net_maui")]
+    MetaNetMaui,
+    #[serde(rename = "meta_avalonia")]
+    MetaAvalonia,
+    #[serde(rename = "meta_nuget")]
+    MetaNuget,
+    #[serde(rename = "meta_msbuild")]
+    MetaMsbuild,
+    #[serde(rename = "meta_gin")]
+    MetaGin,
+    #[serde(rename = "meta_fiber")]
+    MetaFiber,
+    #[serde(rename = "meta_echo")]
+    MetaEcho,
+    #[serde(rename = "meta_chi")]
+    MetaChi,
+    #[serde(rename = "meta_vapor")]
+    MetaVapor,
+    #[serde(rename = "meta_play")]
+    MetaPlay,
+    #[serde(rename = "meta_phoenix")]
+    MetaPhoenix,
+    #[serde(rename = "meta_shiny")]
+    MetaShiny,
+    #[serde(rename = "meta_conda")]
+    MetaConda,
+    #[serde(rename = "meta_rubygems")]
+    MetaRubygems,
+    #[serde(rename = "meta_erlang_otp")]
+    MetaErlangOtp,
+    #[serde(rename = "meta_sdkman")]
+    MetaSdkman,
+    #[serde(rename = "meta_mariadb")]
+    MetaMariadb,
+    #[serde(rename = "meta_sqlite")]
+    MetaSqlite,
+    #[serde(rename = "meta_mongodb")]
+    MetaMongodb,
+    #[serde(rename = "meta_postgresql")]
+    MetaPostgresql,
+    #[serde(rename = "meta_nginx")]
+    MetaNginx,
+    #[serde(rename = "meta_apache")]
+    MetaApache,
 }
 impl Provider {
-    pub const ALL: [Self; 9] = [
+    pub const ALL: [Self; 110] = [
         Self::Node,
         Self::Go,
         Self::Flutter,
@@ -72,6 +275,107 @@ impl Provider {
         Self::Python,
         Self::Php,
         Self::Rust,
+        Self::MetaTypescript,
+        Self::MetaReact,
+        Self::MetaNextjs,
+        Self::MetaVue,
+        Self::MetaNuxt,
+        Self::MetaAngular,
+        Self::MetaSvelte,
+        Self::MetaSveltekit,
+        Self::MetaExpress,
+        Self::MetaNestjs,
+        Self::MetaAstro,
+        Self::MetaRemix,
+        Self::MetaFastify,
+        Self::MetaHono,
+        Self::MetaReactNative,
+        Self::MetaElectron,
+        Self::MetaRedux,
+        Self::MetaNpm,
+        Self::MetaPnpm,
+        Self::MetaVite,
+        Self::MetaYarn,
+        Self::MetaDjango,
+        Self::MetaFlask,
+        Self::MetaFastapi,
+        Self::MetaPyramid,
+        Self::MetaStreamlit,
+        Self::MetaPytorch,
+        Self::MetaTensorflow,
+        Self::MetaKeras,
+        Self::MetaNumpy,
+        Self::MetaPandas,
+        Self::MetaPip,
+        Self::MetaUv,
+        Self::MetaPoetry,
+        Self::MetaConan,
+        Self::MetaLaravel,
+        Self::MetaSymfony,
+        Self::MetaCodeigniter,
+        Self::MetaSlim,
+        Self::MetaCakephp,
+        Self::MetaAxum,
+        Self::MetaActixWeb,
+        Self::MetaRocket,
+        Self::MetaTauri,
+        Self::MetaBevy,
+        Self::MetaRails,
+        Self::MetaSinatra,
+        Self::MetaBundler,
+        Self::MetaCocoapods,
+        Self::MetaBun,
+        Self::MetaRustup,
+        Self::MetaMise,
+        Self::MetaFnm,
+        Self::MetaNvm,
+        Self::MetaVolta,
+        Self::MetaPyenv,
+        Self::MetaWinget,
+        Self::MetaHomebrew,
+        Self::MetaScoop,
+        Self::MetaCmake,
+        Self::MetaNinja,
+        Self::MetaVcpkg,
+        Self::MetaGradle,
+        Self::MetaGodot,
+        Self::MetaSdl,
+        Self::MetaPowershell,
+        Self::MetaPodman,
+        Self::MetaRedis,
+        Self::MetaElixir,
+        Self::MetaKotlin,
+        Self::MetaSpringBoot,
+        Self::MetaQuarkus,
+        Self::MetaMicronaut,
+        Self::MetaJakartaEe,
+        Self::MetaKtor,
+        Self::MetaMaven,
+        Self::MetaSbt,
+        Self::MetaAspNetCore,
+        Self::MetaBlazor,
+        Self::MetaNetMaui,
+        Self::MetaAvalonia,
+        Self::MetaNuget,
+        Self::MetaMsbuild,
+        Self::MetaGin,
+        Self::MetaFiber,
+        Self::MetaEcho,
+        Self::MetaChi,
+        Self::MetaVapor,
+        Self::MetaPlay,
+        Self::MetaPhoenix,
+        Self::MetaShiny,
+        Self::MetaConda,
+        Self::MetaRubygems,
+        Self::MetaErlangOtp,
+        Self::MetaSdkman,
+        Self::MetaMariadb,
+        Self::MetaSqlite,
+        Self::MetaMongodb,
+        Self::MetaPostgresql,
+        Self::MetaNginx,
+        Self::MetaApache,
     ];
     pub fn id(self) -> &'static str {
         match self {
@@ -84,10 +388,321 @@ impl Provider {
             Self::Python => "python",
             Self::Php => "php",
             Self::Rust => "rust",
+            Self::MetaTypescript => "meta_typescript",
+            Self::MetaReact => "meta_react",
+            Self::MetaNextjs => "meta_nextjs",
+            Self::MetaVue => "meta_vue",
+            Self::MetaNuxt => "meta_nuxt",
+            Self::MetaAngular => "meta_angular",
+            Self::MetaSvelte => "meta_svelte",
+            Self::MetaSveltekit => "meta_sveltekit",
+            Self::MetaExpress => "meta_express",
+            Self::MetaNestjs => "meta_nestjs",
+            Self::MetaAstro => "meta_astro",
+            Self::MetaRemix => "meta_remix",
+            Self::MetaFastify => "meta_fastify",
+            Self::MetaHono => "meta_hono",
+            Self::MetaReactNative => "meta_react_native",
+            Self::MetaElectron => "meta_electron",
+            Self::MetaRedux => "meta_redux",
+            Self::MetaNpm => "meta_npm",
+            Self::MetaPnpm => "meta_pnpm",
+            Self::MetaVite => "meta_vite",
+            Self::MetaYarn => "meta_yarn",
+            Self::MetaDjango => "meta_django",
+            Self::MetaFlask => "meta_flask",
+            Self::MetaFastapi => "meta_fastapi",
+            Self::MetaPyramid => "meta_pyramid",
+            Self::MetaStreamlit => "meta_streamlit",
+            Self::MetaPytorch => "meta_pytorch",
+            Self::MetaTensorflow => "meta_tensorflow",
+            Self::MetaKeras => "meta_keras",
+            Self::MetaNumpy => "meta_numpy",
+            Self::MetaPandas => "meta_pandas",
+            Self::MetaPip => "meta_pip",
+            Self::MetaUv => "meta_uv",
+            Self::MetaPoetry => "meta_poetry",
+            Self::MetaConan => "meta_conan",
+            Self::MetaLaravel => "meta_laravel",
+            Self::MetaSymfony => "meta_symfony",
+            Self::MetaCodeigniter => "meta_codeigniter",
+            Self::MetaSlim => "meta_slim",
+            Self::MetaCakephp => "meta_cakephp",
+            Self::MetaAxum => "meta_axum",
+            Self::MetaActixWeb => "meta_actix_web",
+            Self::MetaRocket => "meta_rocket",
+            Self::MetaTauri => "meta_tauri",
+            Self::MetaBevy => "meta_bevy",
+            Self::MetaRails => "meta_rails",
+            Self::MetaSinatra => "meta_sinatra",
+            Self::MetaBundler => "meta_bundler",
+            Self::MetaCocoapods => "meta_cocoapods",
+            Self::MetaBun => "meta_bun",
+            Self::MetaRustup => "meta_rustup",
+            Self::MetaMise => "meta_mise",
+            Self::MetaFnm => "meta_fnm",
+            Self::MetaNvm => "meta_nvm",
+            Self::MetaVolta => "meta_volta",
+            Self::MetaPyenv => "meta_pyenv",
+            Self::MetaWinget => "meta_winget",
+            Self::MetaHomebrew => "meta_homebrew",
+            Self::MetaScoop => "meta_scoop",
+            Self::MetaCmake => "meta_cmake",
+            Self::MetaNinja => "meta_ninja",
+            Self::MetaVcpkg => "meta_vcpkg",
+            Self::MetaGradle => "meta_gradle",
+            Self::MetaGodot => "meta_godot",
+            Self::MetaSdl => "meta_sdl",
+            Self::MetaPowershell => "meta_powershell",
+            Self::MetaPodman => "meta_podman",
+            Self::MetaRedis => "meta_redis",
+            Self::MetaElixir => "meta_elixir",
+            Self::MetaKotlin => "meta_kotlin",
+            Self::MetaSpringBoot => "meta_spring_boot",
+            Self::MetaQuarkus => "meta_quarkus",
+            Self::MetaMicronaut => "meta_micronaut",
+            Self::MetaJakartaEe => "meta_jakarta_ee",
+            Self::MetaKtor => "meta_ktor",
+            Self::MetaMaven => "meta_maven",
+            Self::MetaSbt => "meta_sbt",
+            Self::MetaAspNetCore => "meta_asp_net_core",
+            Self::MetaBlazor => "meta_blazor",
+            Self::MetaNetMaui => "meta_net_maui",
+            Self::MetaAvalonia => "meta_avalonia",
+            Self::MetaNuget => "meta_nuget",
+            Self::MetaMsbuild => "meta_msbuild",
+            Self::MetaGin => "meta_gin",
+            Self::MetaFiber => "meta_fiber",
+            Self::MetaEcho => "meta_echo",
+            Self::MetaChi => "meta_chi",
+            Self::MetaVapor => "meta_vapor",
+            Self::MetaPlay => "meta_play",
+            Self::MetaPhoenix => "meta_phoenix",
+            Self::MetaShiny => "meta_shiny",
+            Self::MetaConda => "meta_conda",
+            Self::MetaRubygems => "meta_rubygems",
+            Self::MetaErlangOtp => "meta_erlang_otp",
+            Self::MetaSdkman => "meta_sdkman",
+            Self::MetaMariadb => "meta_mariadb",
+            Self::MetaSqlite => "meta_sqlite",
+            Self::MetaMongodb => "meta_mongodb",
+            Self::MetaPostgresql => "meta_postgresql",
+            Self::MetaNginx => "meta_nginx",
+            Self::MetaApache => "meta_apache",
         }
     }
     pub fn source(self) -> &'static str {
-        match self{Self::Node=>"https://nodejs.org/dist/index.json",Self::Go=>"https://go.dev/dl/?mode=json&include=all",Self::Flutter=>"https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json",Self::Composer=>"https://getcomposer.org/versions",Self::Dotnet=>"https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",Self::Jdk=>"https://api.adoptium.net/v3/info/available_releases",Self::Python=>"https://www.python.org/api/v2/downloads/release/?limit=1000",Self::Php=>"https://www.php.net/releases/index.php?json&max=5",Self::Rust=>"https://static.rust-lang.org/dist/channel-rust-stable.toml"}
+        match self{Self::Node=>"https://nodejs.org/dist/index.json",Self::Go=>"https://go.dev/dl/?mode=json&include=all",Self::Flutter=>"https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json",Self::Composer=>"https://getcomposer.org/versions",Self::Dotnet=>"https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",Self::Jdk=>"https://api.adoptium.net/v3/info/available_releases",Self::Python=>"https://www.python.org/api/v2/downloads/release/?limit=1000",Self::Php=>"https://www.php.net/releases/index.php?json&max=5",Self::Rust=>"https://static.rust-lang.org/dist/channel-rust-stable.toml",
+Self::MetaTypescript => "https://registry.npmjs.org/typescript",
+Self::MetaReact => "https://registry.npmjs.org/react",
+Self::MetaNextjs => "https://registry.npmjs.org/next/latest",
+Self::MetaVue => "https://registry.npmjs.org/vue",
+Self::MetaNuxt => "https://registry.npmjs.org/nuxt",
+Self::MetaAngular => "https://registry.npmjs.org/@angular%2fcore",
+Self::MetaSvelte => "https://registry.npmjs.org/svelte",
+Self::MetaSveltekit => "https://registry.npmjs.org/@sveltejs%2fkit",
+Self::MetaExpress => "https://registry.npmjs.org/express",
+Self::MetaNestjs => "https://registry.npmjs.org/@nestjs%2fcore",
+Self::MetaAstro => "https://registry.npmjs.org/astro",
+Self::MetaRemix => "https://registry.npmjs.org/@remix-run%2freact",
+Self::MetaFastify => "https://registry.npmjs.org/fastify",
+Self::MetaHono => "https://registry.npmjs.org/hono",
+Self::MetaReactNative => "https://registry.npmjs.org/react-native",
+Self::MetaElectron => "https://registry.npmjs.org/electron",
+Self::MetaRedux => "https://registry.npmjs.org/redux",
+Self::MetaNpm => "https://registry.npmjs.org/npm",
+Self::MetaPnpm => "https://registry.npmjs.org/pnpm",
+Self::MetaVite => "https://registry.npmjs.org/vite",
+Self::MetaYarn => "https://registry.npmjs.org/@yarnpkg%2fcli-dist",
+Self::MetaDjango => "https://pypi.org/pypi/Django/json",
+Self::MetaFlask => "https://pypi.org/pypi/Flask/json",
+Self::MetaFastapi => "https://pypi.org/pypi/fastapi/json",
+Self::MetaPyramid => "https://pypi.org/pypi/Pyramid/json",
+Self::MetaStreamlit => "https://pypi.org/pypi/streamlit/json",
+Self::MetaPytorch => "https://pypi.org/pypi/torch/json",
+Self::MetaTensorflow => "https://pypi.org/pypi/tensorflow/json",
+Self::MetaKeras => "https://pypi.org/pypi/keras/json",
+Self::MetaNumpy => "https://pypi.org/pypi/numpy/json",
+Self::MetaPandas => "https://pypi.org/pypi/pandas/json",
+Self::MetaPip => "https://pypi.org/pypi/pip/json",
+Self::MetaUv => "https://pypi.org/pypi/uv/json",
+Self::MetaPoetry => "https://pypi.org/pypi/poetry/json",
+Self::MetaConan => "https://pypi.org/pypi/conan/json",
+Self::MetaLaravel => "https://repo.packagist.org/p2/laravel/framework.json",
+Self::MetaSymfony => "https://repo.packagist.org/p2/symfony/symfony.json",
+Self::MetaCodeigniter => "https://repo.packagist.org/p2/codeigniter4/framework.json",
+Self::MetaSlim => "https://repo.packagist.org/p2/slim/slim.json",
+Self::MetaCakephp => "https://repo.packagist.org/p2/cakephp/cakephp.json",
+Self::MetaAxum => "https://crates.io/api/v1/crates/axum/versions",
+Self::MetaActixWeb => "https://crates.io/api/v1/crates/actix-web/versions",
+Self::MetaRocket => "https://crates.io/api/v1/crates/rocket/versions",
+Self::MetaTauri => "https://crates.io/api/v1/crates/tauri/versions",
+Self::MetaBevy => "https://crates.io/api/v1/crates/bevy/versions",
+Self::MetaRails => "https://rubygems.org/api/v1/versions/rails.json",
+Self::MetaSinatra => "https://rubygems.org/api/v1/versions/sinatra.json",
+Self::MetaBundler => "https://rubygems.org/api/v1/versions/bundler.json",
+Self::MetaCocoapods => "https://rubygems.org/api/v1/versions/cocoapods.json",
+Self::MetaBun => "https://api.github.com/repos/oven-sh/bun/releases?per_page=100",
+Self::MetaRustup => "https://api.github.com/repos/rust-lang/rustup/tags?per_page=100",
+Self::MetaMise => "https://api.github.com/repos/jdx/mise/releases?per_page=100",
+Self::MetaFnm => "https://api.github.com/repos/Schniz/fnm/releases?per_page=100",
+Self::MetaNvm => "https://api.github.com/repos/nvm-sh/nvm/releases?per_page=100",
+Self::MetaVolta => "https://api.github.com/repos/volta-cli/volta/releases?per_page=100",
+Self::MetaPyenv => "https://api.github.com/repos/pyenv/pyenv/releases?per_page=100",
+Self::MetaWinget => "https://api.github.com/repos/microsoft/winget-cli/releases?per_page=100",
+Self::MetaHomebrew => "https://api.github.com/repos/Homebrew/brew/releases?per_page=100",
+Self::MetaScoop => "https://api.github.com/repos/ScoopInstaller/Scoop/releases?per_page=100",
+Self::MetaCmake => "https://api.github.com/repos/Kitware/CMake/releases?per_page=100",
+Self::MetaNinja => "https://api.github.com/repos/ninja-build/ninja/releases?per_page=100",
+Self::MetaVcpkg => "https://api.github.com/repos/microsoft/vcpkg/releases?per_page=100",
+Self::MetaGradle => "https://api.github.com/repos/gradle/gradle/releases?per_page=100",
+Self::MetaGodot => "https://api.github.com/repos/godotengine/godot/releases?per_page=100",
+Self::MetaSdl => "https://api.github.com/repos/libsdl-org/SDL/releases?per_page=100",
+Self::MetaPowershell => "https://api.github.com/repos/PowerShell/PowerShell/releases?per_page=100",
+Self::MetaPodman => "https://api.github.com/repos/containers/podman/releases?per_page=20",
+Self::MetaRedis => "https://api.github.com/repos/redis/redis/releases?per_page=100",
+Self::MetaElixir => "https://api.github.com/repos/elixir-lang/elixir/releases?per_page=100",
+Self::MetaKotlin => "https://api.github.com/repos/JetBrains/kotlin/releases?per_page=100",
+Self::MetaSpringBoot => "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml",
+Self::MetaQuarkus => "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-core/maven-metadata.xml",
+Self::MetaMicronaut => "https://repo.maven.apache.org/maven2/io/micronaut/micronaut-core/maven-metadata.xml",
+Self::MetaJakartaEe => "https://repo.maven.apache.org/maven2/jakarta/platform/jakarta.jakartaee-api/maven-metadata.xml",
+Self::MetaKtor => "https://repo.maven.apache.org/maven2/io/ktor/ktor-server-core/maven-metadata.xml",
+Self::MetaMaven => "https://repo.maven.apache.org/maven2/org/apache/maven/maven-core/maven-metadata.xml",
+Self::MetaSbt => "https://repo.maven.apache.org/maven2/org/scala-sbt/sbt/maven-metadata.xml",
+Self::MetaAspNetCore => "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.app.ref/index.json",
+Self::MetaBlazor => "https://api.nuget.org/v3-flatcontainer/microsoft.aspnetcore.components.web/index.json",
+Self::MetaNetMaui => "https://api.nuget.org/v3-flatcontainer/microsoft.maui.controls/index.json",
+Self::MetaAvalonia => "https://api.nuget.org/v3-flatcontainer/avalonia/index.json",
+Self::MetaNuget => "https://api.nuget.org/v3-flatcontainer/nuget.commandline/index.json",
+Self::MetaMsbuild => "https://api.nuget.org/v3-flatcontainer/microsoft.build/index.json",
+Self::MetaGin => "https://proxy.golang.org/github.com/gin-gonic/gin/@v/list",
+Self::MetaFiber => "https://api.github.com/repos/gofiber/fiber/releases?per_page=50",
+Self::MetaEcho => "https://proxy.golang.org/github.com/labstack/echo/v4/@v/list",
+Self::MetaChi => "https://proxy.golang.org/github.com/go-chi/chi/v5/@v/list",
+Self::MetaVapor => "https://api.github.com/repos/vapor/vapor/releases?per_page=50",
+Self::MetaPlay => "https://api.github.com/repos/playframework/playframework/releases?per_page=50",
+Self::MetaPhoenix => "https://hex.pm/api/packages/phoenix",
+Self::MetaShiny => "https://api.github.com/repos/rstudio/shiny/releases?per_page=50",
+Self::MetaConda => "https://api.github.com/repos/conda/conda/releases?per_page=50",
+Self::MetaRubygems => "https://api.github.com/repos/rubygems/rubygems/releases?per_page=50",
+Self::MetaErlangOtp => "https://api.github.com/repos/erlang/otp/releases?per_page=50",
+Self::MetaSdkman => "https://api.github.com/repos/sdkman/sdkman-cli/releases?per_page=50",
+Self::MetaMariadb => "https://api.github.com/repos/MariaDB/server/tags?per_page=100",
+Self::MetaSqlite => "https://api.github.com/repos/sqlite/sqlite/tags?per_page=100",
+Self::MetaMongodb => "https://api.github.com/repos/mongodb/mongo/tags?per_page=100",
+Self::MetaPostgresql => "https://api.github.com/repos/postgres/postgres/tags?per_page=100",
+Self::MetaNginx => "https://api.github.com/repos/nginx/nginx/tags?per_page=100",
+Self::MetaApache => "https://api.github.com/repos/apache/httpd/tags?per_page=100",
+
+}
+    }
+    pub fn registry(self) -> Option<(&'static str, &'static str)> {
+        match self {
+            Self::MetaTypescript => Some(("npm", "typescript")),
+            Self::MetaReact => Some(("npm", "react")),
+            Self::MetaNextjs => Some(("npm_latest", "next")),
+            Self::MetaVue => Some(("npm", "vue")),
+            Self::MetaNuxt => Some(("npm", "nuxt")),
+            Self::MetaAngular => Some(("npm", "@angular/core")),
+            Self::MetaSvelte => Some(("npm", "svelte")),
+            Self::MetaSveltekit => Some(("npm", "@sveltejs/kit")),
+            Self::MetaExpress => Some(("npm", "express")),
+            Self::MetaNestjs => Some(("npm", "@nestjs/core")),
+            Self::MetaAstro => Some(("npm", "astro")),
+            Self::MetaRemix => Some(("npm", "@remix-run/react")),
+            Self::MetaFastify => Some(("npm", "fastify")),
+            Self::MetaHono => Some(("npm", "hono")),
+            Self::MetaReactNative => Some(("npm", "react-native")),
+            Self::MetaElectron => Some(("npm", "electron")),
+            Self::MetaRedux => Some(("npm", "redux")),
+            Self::MetaNpm => Some(("npm", "npm")),
+            Self::MetaPnpm => Some(("npm", "pnpm")),
+            Self::MetaVite => Some(("npm", "vite")),
+            Self::MetaYarn => Some(("npm", "@yarnpkg/cli-dist")),
+            Self::MetaDjango => Some(("pypi", "Django")),
+            Self::MetaFlask => Some(("pypi", "Flask")),
+            Self::MetaFastapi => Some(("pypi", "fastapi")),
+            Self::MetaPyramid => Some(("pypi", "Pyramid")),
+            Self::MetaStreamlit => Some(("pypi", "streamlit")),
+            Self::MetaPytorch => Some(("pypi", "torch")),
+            Self::MetaTensorflow => Some(("pypi", "tensorflow")),
+            Self::MetaKeras => Some(("pypi", "keras")),
+            Self::MetaNumpy => Some(("pypi", "numpy")),
+            Self::MetaPandas => Some(("pypi", "pandas")),
+            Self::MetaPip => Some(("pypi", "pip")),
+            Self::MetaUv => Some(("pypi", "uv")),
+            Self::MetaPoetry => Some(("pypi", "poetry")),
+            Self::MetaConan => Some(("pypi", "conan")),
+            Self::MetaLaravel => Some(("packagist", "laravel/framework")),
+            Self::MetaSymfony => Some(("packagist", "symfony/symfony")),
+            Self::MetaCodeigniter => Some(("packagist", "codeigniter4/framework")),
+            Self::MetaSlim => Some(("packagist", "slim/slim")),
+            Self::MetaCakephp => Some(("packagist", "cakephp/cakephp")),
+            Self::MetaAxum => Some(("crates", "axum")),
+            Self::MetaActixWeb => Some(("crates", "actix-web")),
+            Self::MetaRocket => Some(("crates", "rocket")),
+            Self::MetaTauri => Some(("crates", "tauri")),
+            Self::MetaBevy => Some(("crates", "bevy")),
+            Self::MetaRails => Some(("rubygems", "rails")),
+            Self::MetaSinatra => Some(("rubygems", "sinatra")),
+            Self::MetaBundler => Some(("rubygems", "bundler")),
+            Self::MetaCocoapods => Some(("rubygems", "cocoapods")),
+            Self::MetaBun => Some(("github", "oven-sh/bun")),
+            Self::MetaRustup => Some(("github_tags", "rust-lang/rustup")),
+            Self::MetaMise => Some(("github", "jdx/mise")),
+            Self::MetaFnm => Some(("github", "Schniz/fnm")),
+            Self::MetaNvm => Some(("github", "nvm-sh/nvm")),
+            Self::MetaVolta => Some(("github", "volta-cli/volta")),
+            Self::MetaPyenv => Some(("github", "pyenv/pyenv")),
+            Self::MetaWinget => Some(("github", "microsoft/winget-cli")),
+            Self::MetaHomebrew => Some(("github", "Homebrew/brew")),
+            Self::MetaScoop => Some(("github", "ScoopInstaller/Scoop")),
+            Self::MetaCmake => Some(("github", "Kitware/CMake")),
+            Self::MetaNinja => Some(("github", "ninja-build/ninja")),
+            Self::MetaVcpkg => Some(("github", "microsoft/vcpkg")),
+            Self::MetaGradle => Some(("github", "gradle/gradle")),
+            Self::MetaGodot => Some(("github", "godotengine/godot")),
+            Self::MetaSdl => Some(("github", "libsdl-org/SDL")),
+            Self::MetaPowershell => Some(("github", "PowerShell/PowerShell")),
+            Self::MetaPodman => Some(("github", "containers/podman")),
+            Self::MetaRedis => Some(("github", "redis/redis")),
+            Self::MetaElixir => Some(("github", "elixir-lang/elixir")),
+            Self::MetaKotlin => Some(("github", "JetBrains/kotlin")),
+            Self::MetaSpringBoot => Some(("maven", "org/springframework/boot/spring-boot")),
+            Self::MetaQuarkus => Some(("maven", "io/quarkus/quarkus-core")),
+            Self::MetaMicronaut => Some(("maven", "io/micronaut/micronaut-core")),
+            Self::MetaJakartaEe => Some(("maven", "jakarta/platform/jakarta.jakartaee-api")),
+            Self::MetaKtor => Some(("maven", "io/ktor/ktor-server-core")),
+            Self::MetaMaven => Some(("maven", "org/apache/maven/maven-core")),
+            Self::MetaSbt => Some(("maven", "org/scala-sbt/sbt")),
+            Self::MetaAspNetCore => Some(("nuget", "microsoft.aspnetcore.app.ref")),
+            Self::MetaBlazor => Some(("nuget", "microsoft.aspnetcore.components.web")),
+            Self::MetaNetMaui => Some(("nuget", "microsoft.maui.controls")),
+            Self::MetaAvalonia => Some(("nuget", "avalonia")),
+            Self::MetaNuget => Some(("nuget", "nuget.commandline")),
+            Self::MetaMsbuild => Some(("nuget", "microsoft.build")),
+            Self::MetaGin => Some(("go", "github.com/gin-gonic/gin")),
+            Self::MetaFiber => Some(("github", "gofiber/fiber")),
+            Self::MetaEcho => Some(("go", "github.com/labstack/echo/v4")),
+            Self::MetaChi => Some(("go", "github.com/go-chi/chi/v5")),
+            Self::MetaVapor => Some(("github", "vapor/vapor")),
+            Self::MetaPlay => Some(("github", "playframework/playframework")),
+            Self::MetaPhoenix => Some(("hex", "phoenix")),
+            Self::MetaShiny => Some(("github", "rstudio/shiny")),
+            Self::MetaConda => Some(("github", "conda/conda")),
+            Self::MetaRubygems => Some(("github", "rubygems/rubygems")),
+            Self::MetaErlangOtp => Some(("github", "erlang/otp")),
+            Self::MetaSdkman => Some(("github", "sdkman/sdkman-cli")),
+            Self::MetaMariadb => Some(("github_tags", "MariaDB/server")),
+            Self::MetaSqlite => Some(("github_tags", "sqlite/sqlite")),
+            Self::MetaMongodb => Some(("github_tags", "mongodb/mongo")),
+            Self::MetaPostgresql => Some(("github_tags", "postgres/postgres")),
+            Self::MetaNginx => Some(("github_tags", "nginx/nginx")),
+            Self::MetaApache => Some(("github_tags", "apache/httpd")),
+
+            _ => None,
+        }
     }
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -120,6 +735,8 @@ pub struct Release {
     pub date: Option<String>,
     pub eol: Option<String>,
     pub notes: Option<String>,
+    #[serde(default)]
+    pub requirements: std::collections::BTreeMap<String, String>,
     pub assets: Vec<Asset>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -292,6 +909,7 @@ pub fn allowed(p: Provider, url: &str, asset: bool) -> bool {
                 || host == "downloads.php.net" && path.starts_with("/~windows/releases/")
         }
         Provider::Rust => host == "static.rust-lang.org" && path.starts_with("/dist/"),
+        _ => !asset && url == p.source(),
     }
 }
 pub fn validate_snapshot(s: &Snapshot) -> Result<()> {
@@ -308,7 +926,14 @@ pub fn validate_snapshot(s: &Snapshot) -> Result<()> {
             || !r
                 .version
                 .bytes()
-                .all(|c| c.is_ascii_alphanumeric() || b".-+_ ".contains(&c))
+                .all(|c| c.is_ascii_alphanumeric() || b".-+_ !".contains(&c))
+            || r.requirements.len() > 40
+            || r.requirements.iter().any(|(k, v)| {
+                k.len() > 100
+                    || v.len() > 200
+                    || k.chars().any(char::is_control)
+                    || v.chars().any(char::is_control)
+            })
             || r.assets.len() > 100
             || r.date.as_ref().is_some_and(|d| d.len() > 50)
             || r.eol.as_ref().is_some_and(|d| d.len() > 50)
@@ -385,7 +1010,15 @@ pub fn latest(s: &Snapshot, lts: bool) -> Option<&Release> {
                 is_stable(r.channel)
             }
         })
-        .max_by(|a, b| compare_versions(&a.version, &b.version))
+        .max_by(|a, b| registry::compare(s.provider, &a.version, &b.version))
+}
+pub(crate) fn metadata_request(client: &Client, url: &str) -> reqwest::blocking::RequestBuilder {
+    let request = client.get(url);
+    if url.starts_with("https://registry.npmjs.org/") {
+        request.header("Accept", "application/vnd.npm.install-v1+json")
+    } else {
+        request
+    }
 }
 pub struct Http {
     client: Client,
@@ -416,7 +1049,9 @@ impl Http {
         if let Some(feeds) = &self.feeds {
             return feeds.fetch(&self.client, p, url);
         }
-        let response = self.client.get(url).send().map_err(|_| Error::Network)?;
+        let response = metadata_request(&self.client, url)
+            .send()
+            .map_err(|_| Error::Network)?;
         if response.status().as_u16() == 429
             || (response.status().as_u16() == 403
                 && response
@@ -446,6 +1081,33 @@ impl Http {
         }
         String::from_utf8(bytes).map_err(|_| Error::Invalid)
     }
+
+    /// Explicit header-only query for an allowlisted release asset. No payload downloaded.
+    pub fn asset_size(&self, p: Provider, asset: &Asset) -> Result<Option<u64>> {
+        if !allowed(p, &asset.url, true) {
+            return Err(Error::Invalid);
+        }
+        if asset.size.is_some() {
+            return Ok(asset.size);
+        }
+        let r = self
+            .client
+            .head(&asset.url)
+            .send()
+            .map_err(|_| Error::Network)?;
+        if r.status().as_u16() == 429 {
+            return Err(Error::RateLimited);
+        }
+        if !r.status().is_success() {
+            return Err(Error::Network);
+        }
+        Ok(r.headers()
+            .get(reqwest::header::CONTENT_LENGTH)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.parse::<u64>().ok())
+            .filter(|n| *n > 0))
+    }
+
     pub fn json(&self, p: Provider, url: &str) -> Result<Value> {
         serde_json::from_str(&self.text(p, url)?).map_err(|_| Error::Invalid)
     }
@@ -488,7 +1150,7 @@ impl Cache {
         let db = Connection::open(path).map_err(|_| Error::Cache)?;
         db.busy_timeout(Duration::from_secs(3))
             .map_err(|_| Error::Cache)?;
-        db.execute_batch("CREATE TABLE IF NOT EXISTS provider_cache (provider TEXT PRIMARY KEY, snapshot TEXT, retry_at INTEGER NOT NULL DEFAULT 0);").map_err(|_|Error::Cache)?;
+        db.execute_batch("CREATE TABLE IF NOT EXISTS provider_cache (provider TEXT PRIMARY KEY, snapshot TEXT, retry_at INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS source_retry (host TEXT PRIMARY KEY,retry_at INTEGER NOT NULL);").map_err(|_|Error::Cache)?;
         Ok(Self { db })
     }
     fn get(&self, p: Provider) -> Result<(Option<Snapshot>, u64)> {
@@ -553,6 +1215,36 @@ impl Cache {
         {
             return Ok(prior);
         }
+        // Share the primary-host throttle across providers, while preserving existing fresh snapshots.
+        let host = Url::parse(p.source())
+            .map_err(|_| Error::Invalid)?
+            .host_str()
+            .ok_or(Error::Invalid)?
+            .to_owned();
+        let host_retry = self.db.query_row(
+            "SELECT retry_at FROM source_retry WHERE host=?1",
+            [&host],
+            |r| r.get::<_, i64>(0),
+        );
+        let host_retry = match host_retry {
+            Ok(n) => u64::try_from(n).map_err(|_| Error::Cache)?,
+            Err(rusqlite::Error::QueryReturnedNoRows) => 0,
+            Err(_) => return Err(Error::Cache),
+        };
+        if host_retry > t {
+            return Ok(View {
+                provider: p,
+                status: if prior.snapshot.is_some() {
+                    "stale"
+                } else {
+                    "unavailable"
+                }
+                .into(),
+                error: Some("Source rate limited; shared cooldown active".into()),
+                snapshot: prior.snapshot,
+                retry_at: Some(host_retry),
+            });
+        }
         let result = source.discover(p).and_then(|releases| {
             let s = Snapshot {
                 schema_version: 1,
@@ -579,6 +1271,9 @@ impl Cache {
                 } else {
                     RETRY
                 });
+                if matches!(e, Error::RateLimited) {
+                    self.db.execute("INSERT INTO source_retry(host,retry_at) VALUES (?1,?2) ON CONFLICT(host) DO UPDATE SET retry_at=max(retry_at,excluded.retry_at)",params![host,i64::try_from(retry).map_err(|_|Error::Cache)?]).map_err(|_|Error::Cache)?;
+                }
                 self.db.execute("INSERT INTO provider_cache(provider,retry_at) VALUES (?1,?2) ON CONFLICT(provider) DO UPDATE SET retry_at=excluded.retry_at",params![p.id(),i64::try_from(retry).map_err(|_|Error::Cache)?]).map_err(|_|Error::Cache)?;
                 Ok(View {
                     provider: p,
@@ -608,6 +1303,7 @@ mod tests {
             date: None,
             eol: None,
             notes: None,
+            requirements: Default::default(),
             assets: vec![],
         }
     }
@@ -622,7 +1318,7 @@ mod tests {
     }
     fn cache() -> Cache {
         let db = Connection::open_in_memory().unwrap();
-        db.execute_batch("CREATE TABLE provider_cache(provider TEXT PRIMARY KEY,snapshot TEXT,retry_at INTEGER NOT NULL DEFAULT 0)").unwrap();
+        db.execute_batch("CREATE TABLE provider_cache(provider TEXT PRIMARY KEY,snapshot TEXT,retry_at INTEGER NOT NULL DEFAULT 0); CREATE TABLE source_retry(host TEXT PRIMARY KEY,retry_at INTEGER NOT NULL)").unwrap();
         Cache { db }
     }
     struct Fake {
@@ -650,7 +1346,10 @@ mod tests {
             c.entries.iter().filter(|e| e.kind == "language").count(),
             20
         );
-        assert_eq!(c.entries.iter().filter(|e| e.provider.is_some()).count(), 9);
+        assert_eq!(
+            c.entries.iter().filter(|e| e.provider.is_some()).count(),
+            Provider::ALL.len()
+        );
     }
     #[test]
     fn malformed_and_executable_fields_denied() {
@@ -903,5 +1602,40 @@ mod tests {
         }
         assert_eq!(f.calls.get(), 1);
         std::fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn shared_source_rate_limit_stops_other_provider_requests() {
+        let mut c = cache();
+        let f = Fake {
+            calls: Cell::new(0),
+            fail: false,
+            rate: true,
+        };
+        assert_eq!(
+            c.refresh(Provider::MetaReact, 100, true, &f)
+                .unwrap()
+                .status,
+            "unavailable"
+        );
+        let v = c.refresh(Provider::MetaVue, 101, true, &f).unwrap();
+        assert_eq!(v.status, "unavailable");
+        assert_eq!(f.calls.get(), 1);
+        assert_eq!(v.retry_at, Some(3700));
+    }
+    #[test]
+    fn asset_size_does_not_accept_arbitrary_url() {
+        let a = Asset {
+            os: "windows".into(),
+            arch: "x64".into(),
+            url: "https://example.com/unknown.zip".into(),
+            size: None,
+            checksum: None,
+            checksum_url: None,
+            signature_url: None,
+        };
+        assert!(matches!(
+            Http::new().unwrap().asset_size(Provider::Flutter, &a),
+            Err(Error::Invalid)
+        ));
     }
 }

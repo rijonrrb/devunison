@@ -42,3 +42,6 @@ Windows-first hardware compatibility engine implemented and locally verified. Fi
 
 ## Phase 5 implementation checkpoint
 Windows-first static inventory, manifest/lock evidence and wizard baseline implemented/tested. Do not mark full Phase 5 complete: native resolver and active-runtime/extension validation, workspace/conditional graph fidelity and wider real-world testing remain open. See PHASE-5-ACCEPTANCE.md and research/phase-5/RESEARCH.md.
+
+## Phase 5 walkthrough UX acceptance additions
+Beginner existing-project overview, framework-specific setup planning, explicit source coverage and missing metadata, and eventual one-click approved official starter creation are mandatory. See research/phase-5/UX-AND-CATALOG-REVIEW.md. Project creation/installation remains gated by Phase 6–8; do not close Phase 5 before reviewing outstanding native adapters and provider verification.

@@ -45,3 +45,6 @@ foreach($case in @('valid','stale','manager-pin','workspace','workspace-stale'))
 }
 $results|ConvertTo-Json -Depth 4
 Save $base 'summary.json' ($results|ConvertTo-Json -Depth 4)
+
+# Negative cases intentionally return nonzero; all assertions above must pass.
+exit 0

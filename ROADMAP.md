@@ -17,3 +17,5 @@ macOS native work deferred; core portable. Provider-specific validation remains 
 Phase 5 read-only baseline locally verified; native resolution and active runtime validation still open. Do not move to Phase 6 until the open acceptance gates are reviewed.
 
 Phase 5 verification follow-up: approved diagnostics, installed evidence and scoped native npm resolution locally verified. Expanded cross-ecosystem native resolver and production trust gates open; do not start Phase 6.
+
+Phase 5 walkthrough feedback: see research/phase-5/UX-AND-CATALOG-REVIEW.md. New project UX selects individual framework/runtime/starter, verifies requirements, approves destination/download/install, then scaffolds and runs via Phase 6–8 capabilities. Phase 5 remains open for complete native dependency adapters and production trust gates; no main merge yet.

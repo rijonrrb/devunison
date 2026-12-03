@@ -1025,3 +1025,20 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.deps-next {
+  border: 1px solid var(--line);
+  padding: 14px;
+  margin: 16px 0;
+  border-radius: 5px;
+}
+.deps-next p {
+  margin: 6px 0 0;
+}
+.deps-panel details > summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.deps-panel h3 {
+  margin-top: 20px;
+}

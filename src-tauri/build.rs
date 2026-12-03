@@ -7,6 +7,7 @@ fn main() {
             "report_smoke",
             "catalog_list",
             "catalog_versions",
+            "catalog_asset_size",
             "hardware_scan",
             "compatibility_assess",
             "release_asset_check",

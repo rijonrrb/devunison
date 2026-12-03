@@ -12,7 +12,7 @@ mod resolver;
 pub use fs::analyze;
 pub use inventory::discover;
 pub use model::*;
-pub use planner::{plan, preset_plan, targets, version_match};
+pub use planner::{apply_framework_requirements, plan, preset_plan, targets, version_match};
 pub use probe::{PreparedProbe, ProbeEvidence};
 pub use resolver::{NpmSnapshot, ResolutionEvidence};
 

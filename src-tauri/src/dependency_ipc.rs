@@ -38,6 +38,7 @@ pub(crate) struct Summary {
     issues: usize,
     checks: usize,
     steps: usize,
+    instructions: Vec<deps::ProjectInstruction>,
     truncated: bool,
     executable: bool,
 }
@@ -70,6 +71,7 @@ impl DependencyState {
             issues: p.map_or(0, |x| x.issues.len()),
             checks: p.map_or(0, |x| x.checks.len()),
             steps: p.map_or(0, |x| x.steps.len()),
+            instructions: p.map(|x| x.instructions.clone()).unwrap_or_default(),
             truncated: a.is_some_and(|x| x.truncated) || i.is_some_and(|x| x.truncated),
             executable: false,
         }
@@ -336,9 +338,13 @@ pub(crate) fn dependency_targets() -> Vec<deps::Target> {
 pub(crate) async fn dependency_preset(
     target: String,
     version: Option<String>,
+    framework_version: Option<String>,
     state: State<'_, AppState>,
 ) -> Result<deps::Plan, ApiError> {
-    if target.len() > 100 || version.as_ref().is_some_and(|x| x.len() > 100) {
+    if target.len() > 100
+        || version.as_ref().is_some_and(|x| x.len() > 100)
+        || framework_version.as_ref().is_some_and(|x| x.len() > 100)
+    {
         return Err(error());
     }
     let d = state.dependencies.clone();
@@ -349,7 +355,7 @@ pub(crate) async fn dependency_preset(
             .find(|x| x.id == target)
             .ok_or_else(error)?;
         if let Some(version) = version.as_ref() {
-            let provider = selected.provider.ok_or_else(error)?;
+            let provider = selected.provider.clone().ok_or_else(error)?;
             let provider: devunison_catalog::Provider =
                 serde_json::from_value(serde_json::Value::String(provider)).map_err(|_| error())?;
             let c = devunison_catalog::Cache::open(&cache).map_err(|_| error())?;
@@ -363,10 +369,38 @@ pub(crate) async fn dependency_preset(
                 return Err(error());
             }
         }
+        let framework_requirements = if let Some(version) = framework_version.as_ref() {
+            let key = selected.framework_provider.as_ref().ok_or_else(error)?;
+            let provider: devunison_catalog::Provider =
+                serde_json::from_value(serde_json::Value::String(key.clone()))
+                    .map_err(|_| error())?;
+            let c = devunison_catalog::Cache::open(&cache).map_err(|_| error())?;
+            let view = c
+                .read(provider, devunison_catalog::now())
+                .map_err(|_| error())?;
+            Some(
+                view.snapshot
+                    .and_then(|s| s.releases.into_iter().find(|r| &r.version == version))
+                    .ok_or_else(error)?
+                    .requirements,
+            )
+        } else {
+            None
+        };
         let mut s = d.lock().map_err(|_| lock_error())?;
         s.scan_inventory(false);
         let i = &s.inventory.as_ref().ok_or_else(error)?.1;
-        deps::preset_plan(&target, version.as_deref(), i).ok_or_else(error)
+        let mut plan = deps::preset_plan(&target, version.as_deref(), i).ok_or_else(error)?;
+        if let Some(requirements) = framework_requirements {
+            deps::apply_framework_requirements(
+                &mut plan,
+                &selected,
+                version.as_deref(),
+                &requirements,
+                i,
+            )
+        }
+        Ok(plan)
     })
     .await
     .map_err(|_| lock_error())?

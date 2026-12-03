@@ -534,6 +534,67 @@ fn infer(
         }
     }
 }
+fn execution_guidance(a: &Analysis, out: &mut Plan) {
+    if a.truncated
+        || out
+            .issues
+            .iter()
+            .any(|i| i.severity == "blocker" || i.severity == "error")
+    {
+        return;
+    }
+    for (module, scripts) in &a.script_names {
+        let mut managers = out
+            .steps
+            .iter()
+            .filter(|s| {
+                s.module == *module && matches!(s.manager.as_str(), "npm" | "pnpm" | "yarn" | "bun")
+            })
+            .map(|s| s.manager.as_str());
+        let Some(manager) = managers.next() else {
+            continue;
+        };
+        if managers.any(|m| m != manager) {
+            continue;
+        }
+        if out.issues.iter().any(|i| {
+            i.module == *module
+                && matches!(
+                    i.code.as_str(),
+                    "ancestor_lock" | "choose_manager" | "manager_conflict"
+                )
+        }) {
+            continue;
+        }
+        for (name, action) in [
+            ("build", "Build the project (if required)"),
+            ("dev", "Start the development server"),
+            ("start", "Start the application"),
+            ("test", "Run project tests"),
+        ] {
+            if scripts.iter().any(|s| s == name) {
+                if out.instructions.len() >= 200 {
+                    return;
+                }
+                out.instructions.push(ProjectInstruction{module:module.clone(),action:action.into(),command:format!("{manager} run {name}"),caution:"Declared script name only. Review the actual script, install dependencies first, and configure required environment/services. This command has not been executed.".into()})
+            }
+        }
+    }
+    for module in &a.artisan_modules {
+        if a.requirements.iter().any(|r| {
+            r.module == *module
+                && r.name == "laravel/framework"
+                && r.ecosystem == Php
+                && r.kind == Direct
+        }) {
+            if out.instructions.len() >= 200 {
+                return;
+            }
+            out.instructions.push(ProjectInstruction{module:module.clone(),action:"Start the Laravel local development server".into(),command:"php artisan serve".into(),caution:"Artisan file and Laravel dependency found. Install packages and review .env, APP_KEY, database and project instructions first. Do not automatically migrate or execute untrusted code.".into()});
+        }
+    }
+}
+
 pub fn plan(a: &Analysis, inv: &Inventory) -> Plan {
     let mut out = Plan {
         issues: a.issues.clone(),
@@ -618,6 +679,7 @@ pub fn plan(a: &Analysis, inv: &Inventory) -> Plan {
             out.checks.push(candidate_check(&r, inv))
         }
     }
+    execution_guidance(a, &mut out);
     out.executable = false;
     out
 }
@@ -639,12 +701,63 @@ fn t(
         name: name.into(),
         tools: tools.iter().map(|x| x.to_string()).collect(),
         provider: provider.map(str::to_owned),
+        framework_provider: match id {
+            "react" => Some("meta_react"),
+            "nextjs" => Some("meta_nextjs"),
+            "vue" => Some("meta_vue"),
+            "nuxt" => Some("meta_nuxt"),
+            "angular" => Some("meta_angular"),
+            "svelte" => Some("meta_svelte"),
+            "sveltekit" => Some("meta_sveltekit"),
+            "express" => Some("meta_express"),
+            "nest" => Some("meta_nestjs"),
+            "laravel" => Some("meta_laravel"),
+            "symfony" => Some("meta_symfony"),
+            "codeigniter" => Some("meta_codeigniter"),
+            "django" => Some("meta_django"),
+            "flask" => Some("meta_flask"),
+            "fastapi" => Some("meta_fastapi"),
+            "pytorch" => Some("meta_pytorch"),
+            "tensorflow" => Some("meta_tensorflow"),
+            "keras" => Some("meta_keras"),
+            "axum" => Some("meta_axum"),
+            "actix" => Some("meta_actix_web"),
+            "rocket" => Some("meta_rocket"),
+            "tauri" => Some("meta_tauri"),
+            "electron" => Some("meta_electron"),
+            "react-native" => Some("meta_react_native"),
+            "java" => Some("meta_spring_boot"),
+            "asp-net-core" => Some("meta_asp_net_core"),
+            "gin" => Some("meta_gin"),
+            "fiber" => Some("meta_fiber"),
+            _ => None,
+        }
+        .map(str::to_owned),
         profile: profile.map(str::to_owned),
         notes: notes.into(),
     }
 }
 pub fn targets() -> Vec<Target> {
     vec![
+t("nextjs","Web","JavaScript / TypeScript","Next.js",&["node","npm"],Some("node"),Some("node-windows"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("nuxt","Web","JavaScript / TypeScript","Nuxt",&["node","npm"],Some("node"),Some("node-windows"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("sveltekit","Web","JavaScript / TypeScript","SvelteKit",&["node","npm"],Some("node"),Some("node-windows"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("express","Backend","TypeScript","Express.js",&["node","npm"],Some("node"),Some("node-windows"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("laravel","Backend","PHP","Laravel",&["php","composer"],Some("php"),Some("php-83"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("symfony","Backend","PHP","Symfony",&["php","composer"],Some("php"),Some("php-83"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("codeigniter","Backend","PHP","CodeIgniter",&["php","composer"],Some("php"),Some("php-83"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("django","Backend","Python","Django",&["python","pip"],Some("python"),Some("python-314"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("flask","Backend","Python","Flask",&["python","pip"],Some("python"),Some("python-314"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("fastapi","Backend","Python","FastAPI",&["python","pip"],Some("python"),Some("python-314"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("pytorch","AI / Data","Python","PyTorch",&["python","pip"],Some("python"),Some("ai-8gb"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("tensorflow","AI / Data","Python","TensorFlow",&["python","pip"],Some("python"),Some("ai-8gb"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("keras","AI / Data","Python","Keras",&["python","pip"],Some("python"),Some("ai-8gb"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("axum","Desktop / Backend","Rust","Axum",&["rustc","cargo"],Some("rust"),None,"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("actix","Desktop / Backend","Rust","Actix Web",&["rustc","cargo"],Some("rust"),None,"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("rocket","Desktop / Backend","Rust","Rocket",&["rustc","cargo"],Some("rust"),None,"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("asp-net-core","Backend / Desktop","C#","ASP.NET Core",&["dotnet","dotnet-sdk"],Some("dotnet"),Some("dotnet-windows"),"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("gin","Backend","Go","Gin",&["go"],Some("go"),None,"Planning target only. Check exact framework release requirements before installation or project creation."),
+t("fiber","Backend","Go","Fiber",&["go"],Some("go"),None,"Planning target only. Check exact framework release requirements before installation or project creation."),
         t(
             "node",
             "Web",
@@ -659,7 +772,7 @@ pub fn targets() -> Vec<Target> {
             "react",
             "Web",
             "JavaScript / TypeScript",
-            "React / Next.js",
+            "React",
             &["node", "npm"],
             Some("node"),
             Some("node-windows"),
@@ -669,7 +782,7 @@ pub fn targets() -> Vec<Target> {
             "vue",
             "Web",
             "JavaScript / TypeScript",
-            "Vue / Nuxt",
+            "Vue.js",
             &["node", "npm"],
             Some("node"),
             Some("node-windows"),
@@ -689,7 +802,7 @@ pub fn targets() -> Vec<Target> {
             "svelte",
             "Web",
             "JavaScript / TypeScript",
-            "Svelte / SvelteKit",
+            "Svelte",
             &["node", "npm"],
             Some("node"),
             Some("node-windows"),
@@ -699,7 +812,7 @@ pub fn targets() -> Vec<Target> {
             "nest",
             "Backend",
             "TypeScript",
-            "Express / NestJS",
+            "NestJS",
             &["node", "npm"],
             Some("node"),
             Some("node-windows"),
@@ -709,7 +822,7 @@ pub fn targets() -> Vec<Target> {
             "php",
             "Backend",
             "PHP",
-            "PHP / Laravel / Symfony / CodeIgniter",
+            "Plain PHP",
             &["php", "composer"],
             Some("php"),
             Some("php-83"),
@@ -719,7 +832,7 @@ pub fn targets() -> Vec<Target> {
             "python",
             "Backend",
             "Python",
-            "Python / Django / Flask / FastAPI",
+            "Plain Python",
             &["python", "pip"],
             Some("python"),
             Some("python-314"),
@@ -729,7 +842,7 @@ pub fn targets() -> Vec<Target> {
             "ai",
             "AI / Data",
             "Python",
-            "PyTorch / TensorFlow / Keras",
+            "Python AI environment",
             &["python", "pip"],
             Some("python"),
             Some("ai-8gb"),
@@ -759,7 +872,7 @@ pub fn targets() -> Vec<Target> {
             "dotnet",
             "Backend / Desktop",
             "C#",
-            ".NET / ASP.NET Core",
+            ".NET SDK",
             &["dotnet", "dotnet-sdk"],
             Some("dotnet"),
             Some("dotnet-windows"),
@@ -769,7 +882,7 @@ pub fn targets() -> Vec<Target> {
             "rust",
             "Desktop / Backend",
             "Rust",
-            "Rust / Axum / Actix / Rocket",
+            "Plain Rust",
             &["rustc", "cargo"],
             Some("rust"),
             None,
@@ -993,6 +1106,63 @@ pub fn preset_plan(id: &str, version: Option<&str>, inv: &Inventory) -> Option<P
     step(&mut out,"new environment","DevUnison planning","Review hardware, runtime versions, required tools, permissions and disk before creating a project","No project/lockfile created",None,&target.notes);
     Some(out)
 }
+
+pub fn apply_framework_requirements(
+    plan: &mut Plan,
+    target: &Target,
+    runtime_version: Option<&str>,
+    requirements: &std::collections::BTreeMap<String, String>,
+    inv: &Inventory,
+) {
+    if requirements.is_empty() {
+        issue_out(plan,"new environment","framework_metadata_incomplete","review","The selected framework release did not supply runtime requirements. Consult its official documentation.");
+        return;
+    }
+    for (name, raw) in requirements.iter().take(40) {
+        let (ecosystem, tool, kind, constraint) = match name.as_str() {
+            "node" => (Node, "node", Runtime, raw.clone()),
+            "npm" => (Node, "npm", Tool, raw.clone()),
+            "php" => (Php, "php", Runtime, raw.clone()),
+            "python" => (Python, "python", Runtime, raw.clone()),
+            "rust" => (Rust, "rustc", Runtime, format!(">={raw}")),
+            "ruby" => (Ruby, "ruby", Runtime, raw.clone()),
+            x if x.starts_with("ext-") => (Php, x, Extension, raw.clone()),
+            _ => {
+                issue_out(
+                    plan,
+                    "new environment",
+                    "framework_platform_review",
+                    "review",
+                    "A framework-specific platform/API prerequisite needs manual verification.",
+                );
+                continue;
+            }
+        };
+        if safe_constraint(&constraint) != constraint {
+            continue;
+        }
+        let r = Requirement {
+            module: "framework release".into(),
+            ecosystem,
+            kind,
+            name: tool.into(),
+            constraint: constraint.clone(),
+            source: "published release requirements".into(),
+            conditional: false,
+        };
+        plan.checks.push(candidate_check(&r, inv));
+        if target.tools.first().is_some_and(|t| t == tool) {
+            if let Some(selected) = runtime_version {
+                match version_match(ecosystem,&constraint,selected){
+                    Match::Mismatch=>issue_out(plan,"new environment","framework_runtime_conflict","blocker","Selected runtime version conflicts with the selected framework's published requirement."),
+                    Match::Unknown=>issue_out(plan,"new environment","framework_runtime_unknown","review","The selected runtime constraint could not be evaluated reliably."),
+                    Match::Match=>{}
+                }
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

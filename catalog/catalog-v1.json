@@ -1,2034 +1,1928 @@
 {
-    "schema_version":  1,
-    "revision":  "2026-12-03.1",
-    "entries":  [
-                    {
-                        "id":  "javascript",
-                        "name":  "JavaScript",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-                        "language":  null,
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "typescript",
-                        "name":  "TypeScript",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://www.typescriptlang.org/",
-                        "language":  null,
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "python",
-                        "name":  "Python",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://www.python.org/",
-                        "language":  null,
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "java",
-                        "name":  "Java",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "csharp",
-                        "name":  "C#",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "php",
-                        "name":  "PHP",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://www.php.net/",
-                        "language":  null,
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "c",
-                        "name":  "C",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cpp",
-                        "name":  "C++",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "rust",
-                        "name":  "Rust",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://www.rust-lang.org/",
-                        "language":  null,
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "go",
-                        "name":  "Go",
-                        "kind":  "language",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://go.dev/",
-                        "language":  null,
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "kotlin",
-                        "name":  "Kotlin",
-                        "kind":  "language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "dart",
-                        "name":  "Dart",
-                        "kind":  "language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "flutter-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "swift",
-                        "name":  "Swift",
-                        "kind":  "language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "xcode"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "ruby",
-                        "name":  "Ruby",
-                        "kind":  "language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "ruby-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "lua",
-                        "name":  "Lua",
-                        "kind":  "language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "r",
-                        "name":  "R",
-                        "kind":  "language",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "scala",
-                        "name":  "Scala",
-                        "kind":  "language",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "elixir",
-                        "name":  "Elixir",
-                        "kind":  "language",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-                                         "erlang-otp"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "zig",
-                        "name":  "Zig",
-                        "kind":  "language",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "perl",
-                        "name":  "Perl",
-                        "kind":  "language",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "react",
-                        "name":  "React",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://react.dev/",
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nextjs",
-                        "name":  "Next.js",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://nextjs.org/docs/app/getting-started/installation",
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "vue",
-                        "name":  "Vue.js",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nuxt",
-                        "name":  "Nuxt",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "angular",
-                        "name":  "Angular",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "svelte",
-                        "name":  "Svelte",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sveltekit",
-                        "name":  "SvelteKit",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "express",
-                        "name":  "Express.js",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nestjs",
-                        "name":  "NestJS",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "astro",
-                        "name":  "Astro",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "remix",
-                        "name":  "Remix",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "fastify",
-                        "name":  "Fastify",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "hono",
-                        "name":  "Hono",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "django",
-                        "name":  "Django",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://docs.djangoproject.com/",
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "flask",
-                        "name":  "Flask",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "fastapi",
-                        "name":  "FastAPI",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "pyramid",
-                        "name":  "Pyramid",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "streamlit",
-                        "name":  "Streamlit",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "laravel",
-                        "name":  "Laravel",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://laravel.com/docs/installation",
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "symfony",
-                        "name":  "Symfony",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "codeigniter",
-                        "name":  "CodeIgniter",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "slim",
-                        "name":  "Slim",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cakephp",
-                        "name":  "CakePHP",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "spring-boot",
-                        "name":  "Spring Boot",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://docs.spring.io/spring-boot/system-requirements.html",
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "quarkus",
-                        "name":  "Quarkus",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "micronaut",
-                        "name":  "Micronaut",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "jakarta-ee",
-                        "name":  "Jakarta EE",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "ktor",
-                        "name":  "Ktor",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "kotlin",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "jetpack-compose",
-                        "name":  "Jetpack Compose",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "kotlin",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "asp-net-core",
-                        "name":  "ASP.NET Core",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "blazor",
-                        "name":  "Blazor",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "net-maui",
-                        "name":  ".NET MAUI",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "avalonia",
-                        "name":  "Avalonia",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "axum",
-                        "name":  "Axum",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "actix-web",
-                        "name":  "Actix Web",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "rocket",
-                        "name":  "Rocket",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "tauri",
-                        "name":  "Tauri",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "bevy",
-                        "name":  "Bevy",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "gin",
-                        "name":  "Gin",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "go",
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "fiber",
-                        "name":  "Fiber",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "go",
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "echo",
-                        "name":  "Echo",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "go",
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "chi",
-                        "name":  "Chi",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "go",
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "flutter",
-                        "name":  "Flutter",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://docs.flutter.dev/",
-                        "language":  "dart",
-                        "requires":  [
-                                         "flutter-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "swiftui",
-                        "name":  "SwiftUI",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "swift",
-                        "requires":  [
-                                         "xcode"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "vapor",
-                        "name":  "Vapor",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "swift",
-                        "requires":  [
-                                         "xcode"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "rails",
-                        "name":  "Ruby on Rails",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "ruby",
-                        "requires":  [
-                                         "ruby-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sinatra",
-                        "name":  "Sinatra",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "ruby",
-                        "requires":  [
-                                         "ruby-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "qt",
-                        "name":  "Qt",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "shiny",
-                        "name":  "Shiny",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "r",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "play",
-                        "name":  "Play",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "scala",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "phoenix",
-                        "name":  "Phoenix",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "elixir",
-                        "requires":  [
-                                         "erlang-otp"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mojolicious",
-                        "name":  "Mojolicious",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "perl",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "react-native",
-                        "name":  "React Native",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://reactnative.dev/docs/set-up-your-environment",
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "electron",
-                        "name":  "Electron",
-                        "kind":  "framework",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "redux",
-                        "name":  "Redux",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "pytorch",
-                        "name":  "PyTorch",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "tensorflow",
-                        "name":  "TensorFlow",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "keras",
-                        "name":  "Keras",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "numpy",
-                        "name":  "NumPy",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "pandas",
-                        "name":  "pandas",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sdl",
-                        "name":  "SDL",
-                        "kind":  "library",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "unity",
-                        "name":  "Unity",
-                        "kind":  "engine",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "godot",
-                        "name":  "Godot",
-                        "kind":  "engine",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "unreal-engine",
-                        "name":  "Unreal Engine",
-                        "kind":  "engine",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "love",
-                        "name":  "LÃ–VE",
-                        "kind":  "engine",
-                        "tier":  3,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "lua",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "npm",
-                        "name":  "npm",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  "https://docs.npmjs.com/",
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "pnpm",
-                        "name":  "pnpm",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "yarn",
-                        "name":  "Yarn",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "bun",
-                        "name":  "Bun",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "composer",
-                        "name":  "Composer",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  "composer",
-                        "docs":  "https://getcomposer.org/download/",
-                        "language":  "php",
-                        "requires":  [
-                                         "php-runtime"
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "pip",
-                        "name":  "pip",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "uv",
-                        "name":  "uv",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "poetry",
-                        "name":  "Poetry",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "conda",
-                        "name":  "Conda",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "python",
-                        "requires":  [
-                                         "python-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cargo",
-                        "name":  "Cargo",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "maven",
-                        "name":  "Maven",
-                        "kind":  "build_tool",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "gradle",
-                        "name":  "Gradle",
-                        "kind":  "build_tool",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "java",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nuget",
-                        "name":  "NuGet",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "go-modules",
-                        "name":  "Go Modules",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "go",
-                        "requires":  [
-                                         "go-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "rubygems",
-                        "name":  "RubyGems",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "ruby",
-                        "requires":  [
-                                         "ruby-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "bundler",
-                        "name":  "Bundler",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "ruby",
-                        "requires":  [
-                                         "ruby-runtime"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cocoapods",
-                        "name":  "CocoaPods",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "swift",
-                        "requires":  [
-                                         "xcode"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "swift-package-manager",
-                        "name":  "Swift Package Manager",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "swift",
-                        "requires":  [
-                                         "xcode"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "vcpkg",
-                        "name":  "vcpkg",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "conan",
-                        "name":  "Conan",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "dart-pub",
-                        "name":  "Dart pub",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "dart",
-                        "requires":  [
-                                         "flutter-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "luarocks",
-                        "name":  "LuaRocks",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "lua",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sbt",
-                        "name":  "sbt",
-                        "kind":  "build_tool",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "scala",
-                        "requires":  [
-                                         "temurin-jdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mix",
-                        "name":  "Mix",
-                        "kind":  "build_tool",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "elixir",
-                        "requires":  [
-                                         "erlang-otp"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cpanm",
-                        "name":  "cpanm",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "perl",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "winget",
-                        "name":  "WinGet",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "homebrew",
-                        "name":  "Homebrew",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "scoop",
-                        "name":  "Scoop",
-                        "kind":  "package_manager",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "cmake",
-                        "name":  "CMake",
-                        "kind":  "build_tool",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "ninja",
-                        "name":  "Ninja",
-                        "kind":  "build_tool",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "cpp",
-                        "requires":  [
-                                         "cmake"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "msbuild",
-                        "name":  "MSBuild",
-                        "kind":  "build_tool",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "csharp",
-                        "requires":  [
-                                         "dotnet-sdk"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "vite",
-                        "name":  "Vite",
-                        "kind":  "build_tool",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "javascript",
-                        "requires":  [
-                                         "node"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "zig-build",
-                        "name":  "Zig build",
-                        "kind":  "build_tool",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "zig",
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "android-sdk",
-                        "name":  "Android SDK",
-                        "kind":  "sdk",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "xcode",
-                        "name":  "Xcode",
-                        "kind":  "sdk",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "temurin-jdk",
-                        "name":  "Temurin JDK",
-                        "kind":  "sdk",
-                        "tier":  2,
-                        "provider":  "jdk",
-                        "docs":  "https://adoptium.net/temurin/releases/",
-                        "language":  "java",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "dotnet-sdk",
-                        "name":  ".NET SDK",
-                        "kind":  "sdk",
-                        "tier":  2,
-                        "provider":  "dotnet",
-                        "docs":  "https://dotnet.microsoft.com/download",
-                        "language":  "csharp",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "flutter-sdk",
-                        "name":  "Flutter SDK",
-                        "kind":  "sdk",
-                        "tier":  2,
-                        "provider":  "flutter",
-                        "docs":  "https://docs.flutter.dev/install/archive",
-                        "language":  "dart",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "node",
-                        "name":  "Node.js",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  "node",
-                        "docs":  "https://nodejs.org/en/download",
-                        "language":  "javascript",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "python-runtime",
-                        "name":  "Python runtime",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  "python",
-                        "docs":  "https://www.python.org/downloads/",
-                        "language":  "python",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "php-runtime",
-                        "name":  "PHP runtime",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  "php",
-                        "docs":  "https://www.php.net/downloads.php",
-                        "language":  "php",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "go-sdk",
-                        "name":  "Go SDK",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  "go",
-                        "docs":  "https://go.dev/dl/",
-                        "language":  "go",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "rust-toolchain",
-                        "name":  "Rust toolchain",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  "rust",
-                        "docs":  "https://rust-lang.org/tools/install/",
-                        "language":  "rust",
-                        "requires":  [
-
-                                     ],
-                        "support":  "live_metadata"
-                    },
-                    {
-                        "id":  "dart-sdk",
-                        "name":  "Dart SDK",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "ruby-runtime",
-                        "name":  "Ruby runtime",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "erlang-otp",
-                        "name":  "Erlang/OTP",
-                        "kind":  "runtime",
-                        "tier":  1,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "rustup",
-                        "name":  "rustup",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  "rust",
-                        "requires":  [
-                                         "rust-toolchain"
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mise",
-                        "name":  "mise",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "fnm",
-                        "name":  "fnm",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nvm",
-                        "name":  "NVM",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "volta",
-                        "name":  "Volta",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "pyenv",
-                        "name":  "pyenv",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sdkman",
-                        "name":  "SDKMAN",
-                        "kind":  "version_manager",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "apache",
-                        "name":  "Apache",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "nginx",
-                        "name":  "Nginx",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mysql",
-                        "name":  "MySQL",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mariadb",
-                        "name":  "MariaDB",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "postgresql",
-                        "name":  "PostgreSQL",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  "https://www.postgresql.org/",
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sqlite",
-                        "name":  "SQLite",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "redis",
-                        "name":  "Redis",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "mongodb",
-                        "name":  "MongoDB",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sql-server",
-                        "name":  "SQL Server",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "docker",
-                        "name":  "Docker",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "podman",
-                        "name":  "Podman",
-                        "kind":  "service",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "neon",
-                        "name":  "Neon",
-                        "kind":  "cloud",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  "https://neon.com/docs",
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "supabase",
-                        "name":  "Supabase",
-                        "kind":  "cloud",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  "https://supabase.com/docs",
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "html",
-                        "name":  "HTML",
-                        "kind":  "markup",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "css",
-                        "name":  "CSS",
-                        "kind":  "markup",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "sql",
-                        "name":  "SQL",
-                        "kind":  "query_language",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "bash",
-                        "name":  "Bash",
-                        "kind":  "shell",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    },
-                    {
-                        "id":  "powershell",
-                        "name":  "PowerShell",
-                        "kind":  "shell",
-                        "tier":  2,
-                        "provider":  null,
-                        "docs":  null,
-                        "language":  null,
-                        "requires":  [
-
-                                     ],
-                        "support":  "catalog_only"
-                    }
-                ]
+  "schema_version": 1,
+  "revision": "phase5-registry-expansion-2",
+  "entries": [
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      "language": null,
+      "requires": [
+        "node"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "kind": "language",
+      "tier": 1,
+      "provider": "meta_typescript",
+      "docs": "https://www.typescriptlang.org/",
+      "language": null,
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://www.python.org/",
+      "language": null,
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://www.php.net/",
+      "language": null,
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "cmake"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://www.rust-lang.org/",
+      "language": null,
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "kind": "language",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://go.dev/",
+      "language": null,
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "kind": "language",
+      "tier": 2,
+      "provider": "meta_kotlin",
+      "docs": "https://github.com/JetBrains/kotlin",
+      "language": null,
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "kind": "language",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "flutter-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "kind": "language",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "xcode"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "kind": "language",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "ruby-runtime"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "kind": "language",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "kind": "language",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "kind": "language",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "kind": "language",
+      "tier": 3,
+      "provider": "meta_elixir",
+      "docs": "https://github.com/elixir-lang/elixir",
+      "language": null,
+      "requires": [
+        "erlang-otp"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "kind": "language",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "kind": "language",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_react",
+      "docs": "https://react.dev/",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js (latest release lookup)",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_nextjs",
+      "docs": "https://nextjs.org/docs/app/getting-started/installation",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "vue",
+      "name": "Vue.js",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_vue",
+      "docs": "https://www.npmjs.com/package/vue",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_nuxt",
+      "docs": "https://www.npmjs.com/package/nuxt",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_angular",
+      "docs": "https://www.npmjs.com/package/@angular/core",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_svelte",
+      "docs": "https://www.npmjs.com/package/svelte",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sveltekit",
+      "name": "SvelteKit",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_sveltekit",
+      "docs": "https://www.npmjs.com/package/@sveltejs/kit",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "express",
+      "name": "Express.js",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_express",
+      "docs": "https://www.npmjs.com/package/express",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_nestjs",
+      "docs": "https://www.npmjs.com/package/@nestjs/core",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "astro",
+      "name": "Astro",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_astro",
+      "docs": "https://www.npmjs.com/package/astro",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "remix",
+      "name": "Remix",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_remix",
+      "docs": "https://www.npmjs.com/package/@remix-run/react",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "fastify",
+      "name": "Fastify",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_fastify",
+      "docs": "https://www.npmjs.com/package/fastify",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "hono",
+      "name": "Hono",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_hono",
+      "docs": "https://www.npmjs.com/package/hono",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_django",
+      "docs": "https://docs.djangoproject.com/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "flask",
+      "name": "Flask",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_flask",
+      "docs": "https://pypi.org/project/Flask/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_fastapi",
+      "docs": "https://pypi.org/project/fastapi/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pyramid",
+      "name": "Pyramid",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_pyramid",
+      "docs": "https://pypi.org/project/Pyramid/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "streamlit",
+      "name": "Streamlit",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_streamlit",
+      "docs": "https://pypi.org/project/streamlit/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_laravel",
+      "docs": "https://laravel.com/docs/installation",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "symfony",
+      "name": "Symfony",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_symfony",
+      "docs": "https://packagist.org/packages/symfony/symfony",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "codeigniter",
+      "name": "CodeIgniter 4",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_codeigniter",
+      "docs": "https://packagist.org/packages/codeigniter4/framework",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "slim",
+      "name": "Slim",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_slim",
+      "docs": "https://packagist.org/packages/slim/slim",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "cakephp",
+      "name": "CakePHP",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_cakephp",
+      "docs": "https://packagist.org/packages/cakephp/cakephp",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_spring_boot",
+      "docs": "https://docs.spring.io/spring-boot/system-requirements.html",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus core",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_quarkus",
+      "docs": "https://central.sonatype.com/artifact/io.quarkus/quarkus-core",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "micronaut",
+      "name": "Micronaut core",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_micronaut",
+      "docs": "https://central.sonatype.com/artifact/io.micronaut/micronaut-core",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "jakarta-ee",
+      "name": "Jakarta EE API",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_jakarta_ee",
+      "docs": "https://central.sonatype.com/artifact/jakarta.platform/jakarta.jakartaee-api",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "ktor",
+      "name": "Ktor server core",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_ktor",
+      "docs": "https://central.sonatype.com/artifact/io.ktor/ktor-server-core",
+      "language": "kotlin",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "jetpack-compose",
+      "name": "Jetpack Compose",
+      "kind": "framework",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "kotlin",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "asp-net-core",
+      "name": "ASP.NET Core reference pack",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_asp_net_core",
+      "docs": "https://www.nuget.org/packages/microsoft.aspnetcore.app.ref",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "blazor",
+      "name": "Blazor Web components package",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_blazor",
+      "docs": "https://www.nuget.org/packages/microsoft.aspnetcore.components.web",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "net-maui",
+      "name": ".NET MAUI Controls",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_net_maui",
+      "docs": "https://www.nuget.org/packages/microsoft.maui.controls",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "avalonia",
+      "name": "Avalonia",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_avalonia",
+      "docs": "https://www.nuget.org/packages/avalonia",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "axum",
+      "name": "Axum",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_axum",
+      "docs": "https://crates.io/crates/axum",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "actix-web",
+      "name": "Actix Web",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_actix_web",
+      "docs": "https://crates.io/crates/actix-web",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_rocket",
+      "docs": "https://crates.io/crates/rocket",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "tauri",
+      "name": "Tauri (Rust crate)",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_tauri",
+      "docs": "https://crates.io/crates/tauri",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_bevy",
+      "docs": "https://crates.io/crates/bevy",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "gin",
+      "name": "Gin",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_gin",
+      "docs": "https://pkg.go.dev/github.com/gin-gonic/gin",
+      "language": "go",
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "fiber",
+      "name": "Fiber",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_fiber",
+      "docs": "https://github.com/gofiber/fiber",
+      "language": "go",
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "echo",
+      "name": "Echo v4 module",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_echo",
+      "docs": "https://pkg.go.dev/github.com/labstack/echo/v4",
+      "language": "go",
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "chi",
+      "name": "Chi v5 module",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_chi",
+      "docs": "https://pkg.go.dev/github.com/go-chi/chi/v5",
+      "language": "go",
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "kind": "framework",
+      "tier": 1,
+      "provider": null,
+      "docs": "https://docs.flutter.dev/",
+      "language": "dart",
+      "requires": [
+        "flutter-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "swiftui",
+      "name": "SwiftUI",
+      "kind": "framework",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "swift",
+      "requires": [
+        "xcode"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "vapor",
+      "name": "Vapor",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_vapor",
+      "docs": "https://github.com/vapor/vapor",
+      "language": "swift",
+      "requires": [
+        "xcode"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "rails",
+      "name": "Ruby on Rails",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_rails",
+      "docs": "https://rubygems.org/gems/rails",
+      "language": "ruby",
+      "requires": [
+        "ruby-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sinatra",
+      "name": "Sinatra",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_sinatra",
+      "docs": "https://rubygems.org/gems/sinatra",
+      "language": "ruby",
+      "requires": [
+        "ruby-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "qt",
+      "name": "Qt",
+      "kind": "framework",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "shiny",
+      "name": "Shiny",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_shiny",
+      "docs": "https://github.com/rstudio/shiny",
+      "language": "r",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "play",
+      "name": "Play",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_play",
+      "docs": "https://github.com/playframework/playframework",
+      "language": "scala",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_phoenix",
+      "docs": "https://hex.pm/packages/phoenix",
+      "language": "elixir",
+      "requires": [
+        "erlang-otp"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "mojolicious",
+      "name": "Mojolicious",
+      "kind": "framework",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "perl",
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_react_native",
+      "docs": "https://reactnative.dev/docs/set-up-your-environment",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "kind": "framework",
+      "tier": 1,
+      "provider": "meta_electron",
+      "docs": "https://www.npmjs.com/package/electron",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "redux",
+      "name": "Redux",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_redux",
+      "docs": "https://www.npmjs.com/package/redux",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_pytorch",
+      "docs": "https://pypi.org/project/torch/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_tensorflow",
+      "docs": "https://pypi.org/project/tensorflow/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "keras",
+      "name": "Keras",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_keras",
+      "docs": "https://pypi.org/project/keras/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_numpy",
+      "docs": "https://pypi.org/project/numpy/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_pandas",
+      "docs": "https://pypi.org/project/pandas/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sdl",
+      "name": "SDL",
+      "kind": "library",
+      "tier": 1,
+      "provider": "meta_sdl",
+      "docs": "https://github.com/libsdl-org/SDL",
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "kind": "engine",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "godot",
+      "name": "Godot",
+      "kind": "engine",
+      "tier": 3,
+      "provider": "meta_godot",
+      "docs": "https://github.com/godotengine/godot",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "unreal-engine",
+      "name": "Unreal Engine",
+      "kind": "engine",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "love",
+      "name": "LÃ–VE",
+      "kind": "engine",
+      "tier": 3,
+      "provider": null,
+      "docs": null,
+      "language": "lua",
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_npm",
+      "docs": "https://docs.npmjs.com/",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pnpm",
+      "name": "pnpm",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_pnpm",
+      "docs": "https://www.npmjs.com/package/pnpm",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "yarn",
+      "name": "Yarn (modern CLI)",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_yarn",
+      "docs": "https://www.npmjs.com/package/@yarnpkg/cli-dist",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "meta_bun",
+      "docs": "https://github.com/oven-sh/bun",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "composer",
+      "name": "Composer",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "composer",
+      "docs": "https://getcomposer.org/download/",
+      "language": "php",
+      "requires": [
+        "php-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pip",
+      "name": "pip",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_pip",
+      "docs": "https://pypi.org/project/pip/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_uv",
+      "docs": "https://pypi.org/project/uv/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "poetry",
+      "name": "Poetry",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_poetry",
+      "docs": "https://pypi.org/project/poetry/",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "conda",
+      "name": "Conda",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_conda",
+      "docs": "https://github.com/conda/conda",
+      "language": "python",
+      "requires": [
+        "python-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "maven",
+      "name": "Maven core",
+      "kind": "build_tool",
+      "tier": 1,
+      "provider": "meta_maven",
+      "docs": "https://central.sonatype.com/artifact/org.apache.maven/maven-core",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "gradle",
+      "name": "Gradle",
+      "kind": "build_tool",
+      "tier": 1,
+      "provider": "meta_gradle",
+      "docs": "https://github.com/gradle/gradle",
+      "language": "java",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nuget",
+      "name": "NuGet CLI",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_nuget",
+      "docs": "https://www.nuget.org/packages/nuget.commandline",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "go-modules",
+      "name": "Go Modules",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "go",
+      "requires": [
+        "go-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "rubygems",
+      "name": "RubyGems",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_rubygems",
+      "docs": "https://github.com/rubygems/rubygems",
+      "language": "ruby",
+      "requires": [
+        "ruby-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "bundler",
+      "name": "Bundler",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_bundler",
+      "docs": "https://rubygems.org/gems/bundler",
+      "language": "ruby",
+      "requires": [
+        "ruby-runtime"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "cocoapods",
+      "name": "CocoaPods",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_cocoapods",
+      "docs": "https://rubygems.org/gems/cocoapods",
+      "language": "swift",
+      "requires": [
+        "xcode"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "swift-package-manager",
+      "name": "Swift Package Manager",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "swift",
+      "requires": [
+        "xcode"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "vcpkg",
+      "name": "vcpkg",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_vcpkg",
+      "docs": "https://github.com/microsoft/vcpkg",
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "conan",
+      "name": "Conan",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_conan",
+      "docs": "https://pypi.org/project/conan/",
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "dart-pub",
+      "name": "Dart pub",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "dart",
+      "requires": [
+        "flutter-sdk"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "luarocks",
+      "name": "LuaRocks",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "lua",
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "sbt",
+      "name": "sbt",
+      "kind": "build_tool",
+      "tier": 1,
+      "provider": "meta_sbt",
+      "docs": "https://central.sonatype.com/artifact/org.scala-sbt/sbt",
+      "language": "scala",
+      "requires": [
+        "temurin-jdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "kind": "build_tool",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "elixir",
+      "requires": [
+        "erlang-otp"
+      ],
+      "support": "catalog_only"
+    },
+    {
+      "id": "cpanm",
+      "name": "cpanm",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": "perl",
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "winget",
+      "name": "WinGet",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_winget",
+      "docs": "https://github.com/microsoft/winget-cli",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_homebrew",
+      "docs": "https://github.com/Homebrew/brew",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "scoop",
+      "name": "Scoop",
+      "kind": "package_manager",
+      "tier": 1,
+      "provider": "meta_scoop",
+      "docs": "https://github.com/ScoopInstaller/Scoop",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "kind": "build_tool",
+      "tier": 2,
+      "provider": "meta_cmake",
+      "docs": "https://github.com/Kitware/CMake",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "kind": "build_tool",
+      "tier": 2,
+      "provider": "meta_ninja",
+      "docs": "https://github.com/ninja-build/ninja",
+      "language": "cpp",
+      "requires": [
+        "cmake"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "msbuild",
+      "name": "Microsoft.Build package",
+      "kind": "build_tool",
+      "tier": 2,
+      "provider": "meta_msbuild",
+      "docs": "https://www.nuget.org/packages/microsoft.build",
+      "language": "csharp",
+      "requires": [
+        "dotnet-sdk"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "kind": "build_tool",
+      "tier": 2,
+      "provider": "meta_vite",
+      "docs": "https://www.npmjs.com/package/vite",
+      "language": "javascript",
+      "requires": [
+        "node"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "zig-build",
+      "name": "Zig build",
+      "kind": "build_tool",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": "zig",
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "android-sdk",
+      "name": "Android SDK",
+      "kind": "sdk",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode",
+      "kind": "sdk",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "temurin-jdk",
+      "name": "Temurin JDK",
+      "kind": "sdk",
+      "tier": 2,
+      "provider": "jdk",
+      "docs": "https://adoptium.net/temurin/releases/",
+      "language": "java",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "dotnet-sdk",
+      "name": ".NET SDK",
+      "kind": "sdk",
+      "tier": 2,
+      "provider": "dotnet",
+      "docs": "https://dotnet.microsoft.com/download",
+      "language": "csharp",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "flutter-sdk",
+      "name": "Flutter SDK",
+      "kind": "sdk",
+      "tier": 2,
+      "provider": "flutter",
+      "docs": "https://docs.flutter.dev/install/archive",
+      "language": "dart",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "node",
+      "docs": "https://nodejs.org/en/download",
+      "language": "javascript",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "python-runtime",
+      "name": "Python runtime",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "python",
+      "docs": "https://www.python.org/downloads/",
+      "language": "python",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "php-runtime",
+      "name": "PHP runtime",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "php",
+      "docs": "https://www.php.net/downloads.php",
+      "language": "php",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "go-sdk",
+      "name": "Go SDK",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "go",
+      "docs": "https://go.dev/dl/",
+      "language": "go",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "rust-toolchain",
+      "name": "Rust toolchain",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "rust",
+      "docs": "https://rust-lang.org/tools/install/",
+      "language": "rust",
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "dart-sdk",
+      "name": "Dart SDK",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "ruby-runtime",
+      "name": "Ruby runtime",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "erlang-otp",
+      "name": "Erlang/OTP",
+      "kind": "runtime",
+      "tier": 1,
+      "provider": "meta_erlang_otp",
+      "docs": "https://github.com/erlang/otp",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "rustup",
+      "name": "rustup",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_rustup",
+      "docs": "https://github.com/rust-lang/rustup",
+      "language": "rust",
+      "requires": [
+        "rust-toolchain"
+      ],
+      "support": "live_metadata"
+    },
+    {
+      "id": "mise",
+      "name": "mise",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_mise",
+      "docs": "https://github.com/jdx/mise",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "fnm",
+      "name": "fnm",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_fnm",
+      "docs": "https://github.com/Schniz/fnm",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nvm",
+      "name": "NVM (Unix/macOS)",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_nvm",
+      "docs": "https://github.com/nvm-sh/nvm",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "volta",
+      "name": "Volta",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_volta",
+      "docs": "https://github.com/volta-cli/volta",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "pyenv",
+      "name": "pyenv",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_pyenv",
+      "docs": "https://github.com/pyenv/pyenv",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sdkman",
+      "name": "SDKMAN",
+      "kind": "version_manager",
+      "tier": 2,
+      "provider": "meta_sdkman",
+      "docs": "https://github.com/sdkman/sdkman-cli",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "apache",
+      "name": "Apache HTTP Server",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_apache",
+      "docs": "https://github.com/apache/httpd",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_nginx",
+      "docs": "https://github.com/nginx/nginx",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "kind": "service",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB Server",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_mariadb",
+      "docs": "https://github.com/MariaDB/server",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_postgresql",
+      "docs": "https://www.postgresql.org/",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_sqlite",
+      "docs": "https://github.com/sqlite/sqlite",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_redis",
+      "docs": "https://github.com/redis/redis",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB Server",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_mongodb",
+      "docs": "https://github.com/mongodb/mongo",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "sql-server",
+      "name": "SQL Server",
+      "kind": "service",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "kind": "service",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "kind": "service",
+      "tier": 2,
+      "provider": "meta_podman",
+      "docs": "https://github.com/containers/podman",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "kind": "cloud",
+      "tier": 2,
+      "provider": null,
+      "docs": "https://neon.com/docs",
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "kind": "cloud",
+      "tier": 2,
+      "provider": null,
+      "docs": "https://supabase.com/docs",
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "kind": "markup",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "kind": "markup",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "kind": "query_language",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "kind": "shell",
+      "tier": 2,
+      "provider": null,
+      "docs": null,
+      "language": null,
+      "requires": [],
+      "support": "catalog_only"
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "kind": "shell",
+      "tier": 2,
+      "provider": "meta_powershell",
+      "docs": "https://github.com/PowerShell/PowerShell",
+      "language": null,
+      "requires": [],
+      "support": "live_metadata"
+    }
+  ]
 }

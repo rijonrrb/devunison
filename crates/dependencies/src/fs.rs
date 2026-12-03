@@ -331,6 +331,10 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
                 }
                 continue;
             }
+            if name == "artisan" && m.is_file() && a.artisan_modules.len() < 256 {
+                a.artisan_modules.push(module.clone());
+                continue;
+            }
             let Some(fmt) = format(&name) else { continue };
             let rel = relative(&root, &p);
 

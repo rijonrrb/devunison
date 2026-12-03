@@ -711,6 +711,8 @@ name = "devunison-catalog"
 version = "0.2.0"
 dependencies = [
  "ed25519-dalek",
+ "pep440_rs",
+ "quick-xml",
  "reqwest",
  "rusqlite",
  "semver",

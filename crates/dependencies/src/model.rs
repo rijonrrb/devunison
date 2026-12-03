@@ -74,6 +74,8 @@ pub struct Issue {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Analysis {
     pub root: String,
+    pub script_names: std::collections::BTreeMap<String, Vec<String>>,
+    pub artisan_modules: Vec<String>,
     pub files: Vec<Manifest>,
     pub installed: Vec<crate::installed::InstalledCheck>,
     pub requirements: Vec<Requirement>,
@@ -134,6 +136,7 @@ pub struct PlanStep {
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Plan {
+    pub instructions: Vec<ProjectInstruction>,
     pub checks: Vec<ToolCheck>,
     pub steps: Vec<PlanStep>,
     pub issues: Vec<Issue>,
@@ -147,6 +150,7 @@ pub struct Target {
     pub name: String,
     pub tools: Vec<String>,
     pub provider: Option<String>,
+    pub framework_provider: Option<String>,
     pub profile: Option<String>,
     pub notes: String,
 }
@@ -275,4 +279,11 @@ pub(crate) fn add_locked(a: &mut Analysis, mut row: Locked) {
     }
     a.edge_budget_used += row.dependencies.len();
     a.locked.push(row)
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProjectInstruction {
+    pub module: String,
+    pub action: String,
+    pub command: String,
+    pub caution: String,
 }

@@ -24,6 +24,7 @@ fn rel(
         date,
         eol,
         notes,
+        requirements: Default::default(),
         assets,
     }
 }
@@ -410,13 +411,15 @@ pub fn discover(h: &Http, p: Provider) -> Result<Vec<Release>> {
         }
         Provider::Composer => {
             let mut out = composer(&h.json(p, p.source())?)?;
-            out.extend(composer_history(
-                &h.json(
-                    p,
-                    "https://api.github.com/repos/composer/composer/releases?per_page=100",
-                )?,
-                &out,
-            )?);
+            // The current official Composer feed remains usable if optional GitHub history is rate limited.
+            match h.json(
+                p,
+                "https://api.github.com/repos/composer/composer/releases?per_page=100",
+            ) {
+                Ok(history) => out.extend(composer_history(&history, &out)?),
+                Err(Error::RateLimited | Error::Network) => {}
+                Err(e) => return Err(e),
+            }
             out
         }
         Provider::Dotnet => {
@@ -484,6 +487,7 @@ pub fn discover(h: &Http, p: Provider) -> Result<Vec<Release>> {
             )?);
             out
         }
+        _ => super::registry::discover(h, p)?,
     };
     // Merge same channel/version across platform-specific feeds and SDK feature bands.
     let mut merged: Vec<Release> = Vec::new();
@@ -498,6 +502,9 @@ pub fn discover(h: &Http, p: Provider) -> Result<Vec<Release>> {
             if old.eol.is_none() {
                 old.eol = r.eol;
             }
+            if old.requirements.is_empty() {
+                old.requirements = r.requirements;
+            }
             if old.notes.is_none() {
                 old.notes = r.notes;
             }
@@ -510,7 +517,7 @@ pub fn discover(h: &Http, p: Provider) -> Result<Vec<Release>> {
             merged.push(r)
         }
     }
-    merged.sort_by(|a, b| compare_versions(&b.version, &a.version));
+    merged.sort_by(|a, b| super::registry::compare(p, &b.version, &a.version));
     Ok(merged)
 }
 

@@ -545,3 +545,60 @@ fn npm_recursive_workspace_glob_is_not_supported() {
     f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{"name":"root","version":"1.0.0","workspaces":["**/packages/*"]}}}"#);
     assert!(NpmSnapshot::prepare(&f.scan()).is_err());
 }
+
+#[test]
+fn declared_script_guidance_is_fixed_and_blockers_prevent_run_hints() {
+    let f = Fixture::new();
+    f.write("package.json",r#"{"name":"example","version":"1.0.0","scripts":{"dev":"node server.js","build":"tsc","start":"node dist/index.js","evil;cmd":"SECRET_COMMAND"},"packageManager":"npm@11.0.0","dependencies":{"express":"^5.0.0"}}"#);
+    f.write(
+        "package-lock.json",
+        r#"{"lockfileVersion":3,"packages":{"":{"dependencies":{"express":"^5.0.0"}}}}"#,
+    );
+    let a = f.scan();
+    let p = plan(&a, &Inventory::default());
+    assert!(p.instructions.iter().any(|x| x.command == "npm run build"));
+    assert!(p.instructions.iter().any(|x| x.command == "npm run dev"));
+    assert!(!serde_json::to_string(&p)
+        .unwrap()
+        .contains("SECRET_COMMAND"));
+    assert!(!p.executable);
+    f.write("yarn.lock", "# yarn lockfile v1\n");
+    assert!(plan(&f.scan(), &Inventory::default())
+        .instructions
+        .is_empty());
+}
+#[test]
+fn laravel_serve_hint_requires_artisan_and_manifest() {
+    let f = Fixture::new();
+    f.write(
+        "composer.json",
+        r#"{"require":{"php":"^8.3","laravel/framework":"^13.0"}}"#,
+    );
+    assert!(plan(&f.scan(), &Inventory::default())
+        .instructions
+        .is_empty());
+    f.write("artisan", "<?php /* Never execute during scan */");
+    assert!(plan(&f.scan(), &Inventory::default())
+        .instructions
+        .iter()
+        .any(|x| x.command == "php artisan serve"));
+}
+
+#[test]
+fn selected_framework_requirement_conflicts_with_runtime() {
+    let target = targets().into_iter().find(|t| t.id == "laravel").unwrap();
+    let mut p = preset_plan("laravel", Some("8.2.0"), &Inventory::default()).unwrap();
+    let reqs = [
+        ("php".to_string(), "^8.3".to_string()),
+        ("ext-mbstring".to_string(), "*".to_string()),
+    ]
+    .into_iter()
+    .collect();
+    apply_framework_requirements(&mut p, &target, Some("8.2.0"), &reqs, &Inventory::default());
+    assert!(p
+        .issues
+        .iter()
+        .any(|i| i.code == "framework_runtime_conflict" && i.severity == "blocker"));
+    assert!(p.checks.iter().any(|c| c.tool == "ext-mbstring"));
+    assert!(!p.executable);
+}

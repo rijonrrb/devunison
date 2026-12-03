@@ -250,6 +250,21 @@ fn node(a: &mut Analysis, m: &str, p: &str, v: &V) {
     ] {
         map_req(a, m, Node, k, &v[field], p, matches!(k, Optional | Peer))
     }
+    if let Some(scripts) = v["scripts"].as_object() {
+        let names: Vec<_> = ["build", "dev", "start", "test"]
+            .into_iter()
+            .filter(|n| {
+                scripts
+                    .get(*n)
+                    .and_then(V::as_str)
+                    .is_some_and(|s| !s.trim().is_empty())
+            })
+            .map(str::to_owned)
+            .collect();
+        if !names.is_empty() {
+            a.script_names.insert(m.to_owned(), names);
+        }
+    }
     if v.get("scripts").is_some() {
         issue(a,m,"lifecycle_scripts","review","Project scripts are present. No scripts were executed; require trust review before installation or running.")
     }
