@@ -402,7 +402,15 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
             .or_default()
             .push(&row.locator)
     }
+    let exact_sources: std::collections::BTreeSet<_> =
+        a.edges.iter().map(|e| e.source.clone()).collect();
     for row in &a.locked {
+        if exact_sources.contains(&row.source)
+            || row.source.ends_with("Cargo.lock")
+            || row.source.ends_with("packages.lock.json")
+        {
+            continue;
+        }
         for dependency in &row.dependencies {
             if a.edges.len() >= 30000 {
                 a.truncated = true;

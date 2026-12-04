@@ -224,10 +224,12 @@ const tableStatus = (s: string) =>
             "metadata_match",
             "detected",
             "unique_candidate",
+            "exact_lock_reference",
             "probe_match",
             "installed_metadata_match",
             "verified",
             "native_dry_run_passed",
+            "native_pnpm_frozen_lock_passed",
           ].includes(s)
         ? "compatible"
         : "unknown";
@@ -363,9 +365,9 @@ function Paged({
       </div>
       {table === "edges" && (
         <p className="muted">
-          Edges reflect declared lock references. A unique candidate is not
-          proof of an effective resolution; ambiguous versions remain
-          unresolved.
+          Edges reflect declared lock references. Exact lock identities and
+          unique candidates are not proof of an effective runtime resolution;
+          ambiguous versions remain unresolved.
         </p>
       )}
       {table === "locked" && (
@@ -463,6 +465,20 @@ function Paged({
                             }
                           >
                             Verify configured PHP
+                          </button>
+                        )}
+                        {tool === "node" && summary.root && (
+                          <button
+                            className="secondary"
+                            disabled={working}
+                            onClick={() =>
+                              run("dependency_validate_pnpm", {
+                                generation: summary.generation,
+                                path,
+                              })
+                            }
+                          >
+                            Validate pnpm v9 lock offline
                           </button>
                         )}
                         {tool === "node" && summary.root && (

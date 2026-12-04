@@ -64,3 +64,6 @@ Final local regression: 109 Rust tests (38 dependency, 36 catalog, 22 core, 5 pl
 
 ## Daily metadata discovery checkpoint (2026-12-04)
 See research/phase-5/DAILY-METADATA-DISCOVERY.md. All 46 previously unmapped catalog entries plus 11 fallback/reference entries have explicit source or scope mappings. 139 daily check keys; 33 fresh supplemental observations, 10 stale related snapshots, 13 reference-only and 1 unavailable. SQLite daily claims, opt-in desktop worker, website daily export and source labeling implemented; no unverified installers, no OS scheduler. Local 112 Rust, 7 frontend, 25 Windows smoke checks and export contract passed. Phase 5 remains open; Phase 6 not started.
+
+## Exact graph and native pnpm checkpoint (2026-12-04)
+See research/phase-5/EXACT-GRAPH-AND-PNPM.md. Cargo exact lock identity (version/source), NuGet target framework scope and pnpm v9 peer snapshot references improved. Real DevUnison Cargo comparison: 524 lock rows, 1,637 exact lock edges; 933/933 native Windows x64 package-version pair edges present, Cargo.lock unchanged. Scoped pnpm v10 single-importer native frozen lock-only adapter and 9/9 synthetic fixtures verified. Final 116 Rust, 7 frontend, 25 smoke checks, strict lint/build passed. Previous 710653f Windows CI passed. Phase 5 remains open; Phase 6 not started.

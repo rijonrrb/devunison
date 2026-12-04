@@ -39,7 +39,7 @@ pub struct NpmSnapshot {
     manifest_sha256: String,
     lock_sha256: String,
 }
-fn name(n: &str) -> bool {
+pub(crate) fn name(n: &str) -> bool {
     let valid = |s: &str| {
         !s.is_empty()
             && s.len() <= 128
@@ -80,7 +80,7 @@ fn safe_deps(v: &V) -> Option<V> {
         None
     }
 }
-fn simple_strings(v: &V) -> bool {
+pub(crate) fn simple_strings(v: &V) -> bool {
     v.as_array().is_some_and(|a| {
         a.len() <= 32
             && a.iter().all(|v| {

@@ -549,3 +549,33 @@ pub(crate) async fn dependency_validate_python(
   s.resolution=Some(snap.run(python,pip,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
  }).await.map_err(|_|lock_error())?
 }
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_pnpm(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+  let mut s=d.try_lock().map_err(|_|error())?;
+  if s.generation!=generation{return Err(error())}
+  let a=s.project.as_ref().ok_or_else(error)?;
+  let snap=deps::PnpmSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"Only bounded registry-only single-importer pnpm v9 locks with supported settings and pnpm v10 are eligible. Rescan and review references, overrides and workspace/config files. No commands executed."})?;
+  let c=s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="node")).ok_or_else(error)?;
+  let node=deps::PreparedProbe::prepare(c,"clean").map_err(|_|error())?;
+  let Some(file)=app.dialog().file().set_title("Select trusted pnpm v10 dist/pnpm.cjs").add_filter("CommonJS bundle",&["cjs"]).blocking_pick_file()else{return Ok(s.summary())};
+  let pnpm=deps::PnpmEntry::prepare(&file.into_path().map_err(|_|error())?).map_err(|_|error())?;
+  let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+  if [node.path(),pnpm.path()].iter().any(|p|p.to_string_lossy().to_lowercase().starts_with(&root)){return Err(error())}
+  let msg=format!("Validate bounded pnpm v9 lock using trusted pnpm v10?\n\nNode: {}\nSHA-256: {}\npnpm bundle: {}\nSHA-256: {}\nManifest: {}\nLock: {}\n\nRuns frozen lock-only verification in app-owned scratch with offline mode and scripts/pnpmfile disabled. No package payload or original project scripts executed. Trust the complete selected Node and pnpm distribution. Not an OS sandbox or installation readiness check.",node.path().display(),node.sha256(),pnpm.path().display(),pnpm.sha256(),snap.manifest_sha256(),snap.lock_sha256());
+  if !app.dialog().message(msg).title("Approve native pnpm lock validation").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+  std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+  s.resolution=Some(snap.run(node,pnpm,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}

@@ -71,7 +71,7 @@ fn toml(s: &str) -> Result<V, ()> {
     let t: toml::Value = toml::from_str(s).map_err(|_| ())?;
     serde_json::to_value(t).map_err(|_| ())
 }
-fn yaml(s: &str) -> Result<V, ()> {
+pub(crate) fn yaml(s: &str) -> Result<V, ()> {
     // Budget applies to parser events and replay. Includes and merges are not permitted.
     let mut options = serde_saphyr::Options::default();
     let mut budget = serde_saphyr::Budget::default();
@@ -639,6 +639,9 @@ fn dart(a: &mut Analysis, m: &str, p: &str, v: &V) {
     }
 }
 fn pnpm(a: &mut Analysis, m: &str, p: &str, v: &V) {
+    if crate::lock_graph::pnpm(a, m, p, v) {
+        return;
+    }
     let packages = &v["packages"];
     let snapshots = &v["snapshots"];
     for (i, (key, x)) in obj(packages).enumerate() {
@@ -1003,23 +1006,7 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
                         "SDK pin and rollForward policy require native SDK selection.",
                     )
                 }
-                "packages.lock.json" => {
-                    for (_, tfm) in obj(&v["dependencies"]) {
-                        for (n, x) in obj(tfm) {
-                            let i = a.locked.len();
-                            row(
-                                a,
-                                m,
-                                Dotnet,
-                                n,
-                                strv(&x["resolved"]),
-                                p,
-                                i,
-                                dep_names(&x["dependencies"]),
-                            )
-                        }
-                    }
-                }
+                "packages.lock.json" => crate::lock_graph::nuget(a, m, p, &v),
                 "vcpkg.json" => {
                     tool(a, m, Native, "vcpkg", "*", p);
                     for x in arr(&v["dependencies"]) {
@@ -1062,7 +1049,7 @@ pub(crate) fn parse(a: &mut Analysis, m: &str, name: &str, p: &str, s: &str) -> 
                 "pyproject.toml" => python(a, m, p, &v),
                 "uv.lock" | "poetry.lock" => toml_lock(a, m, p, Python, &v),
                 "Cargo.toml" => cargo(a, m, p, &v),
-                "Cargo.lock" => toml_lock(a, m, p, Rust, &v),
+                "Cargo.lock" => crate::lock_graph::cargo(a, m, p, &v),
                 "rust-toolchain.toml" => {
                     runtime(a, m, Rust, "rustc", strv(&v["toolchain"]["channel"]), p)
                 }
