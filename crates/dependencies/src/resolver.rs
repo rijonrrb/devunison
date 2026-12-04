@@ -30,6 +30,8 @@ pub struct ResolutionEvidence {
     pub metadata_count: usize,
     pub elapsed_ms: u64,
     pub explanation: String,
+    #[serde(default)]
+    pub native_edges: Vec<crate::NativeModuleEdge>,
 }
 pub struct NpmSnapshot {
     manifest: V,
@@ -39,7 +41,7 @@ pub struct NpmSnapshot {
     manifest_sha256: String,
     lock_sha256: String,
 }
-fn name(n: &str) -> bool {
+pub(crate) fn name(n: &str) -> bool {
     let valid = |s: &str| {
         !s.is_empty()
             && s.len() <= 128
@@ -80,7 +82,7 @@ fn safe_deps(v: &V) -> Option<V> {
         None
     }
 }
-fn simple_strings(v: &V) -> bool {
+pub(crate) fn simple_strings(v: &V) -> bool {
     v.as_array().is_some_and(|a| {
         a.len() <= 32
             && a.iter().all(|v| {
@@ -514,6 +516,7 @@ impl NpmSnapshot {
             metadata_count: 0,
             elapsed_ms: now.elapsed().as_millis() as u64,
             explanation: explanation.into(),
+            native_edges: Vec::new(),
         }
     }
     fn execute(

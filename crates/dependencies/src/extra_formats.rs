@@ -197,7 +197,7 @@ pub(crate) fn gem_lock(a: &mut Analysis, m: &str, p: &str, s: &str) -> bool {
     recognized
 }
 /// Strip JSONC comments and trailing commas without changing quoted strings.
-fn jsonc(s: &str) -> Option<String> {
+pub(crate) fn jsonc(s: &str) -> Option<String> {
     let b = s.as_bytes();
     let mut out = Vec::with_capacity(b.len());
     let mut i = 0;

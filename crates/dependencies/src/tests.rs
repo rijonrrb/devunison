@@ -602,3 +602,129 @@ fn selected_framework_requirement_conflicts_with_runtime() {
     assert!(p.checks.iter().any(|c| c.tool == "ext-mbstring"));
     assert!(!p.executable);
 }
+
+#[test]
+fn cargo_exact_lock_edges_preserve_qualified_source_and_version() {
+    let f = Fixture::new();
+    f.write(
+        "Cargo.lock",
+        r#"version=4
+[[package]]
+name="app"
+version="0.1.0"
+dependencies=["dup 1.0.0 (registry+https://example.invalid/SECRET)", "dup 2.0.0", "missing", "dup"]
+[[package]]
+name="dup"
+version="1.0.0"
+source="registry+https://example.invalid/SECRET"
+[[package]]
+name="dup"
+version="1.0.0"
+source="registry+https://other.invalid/index"
+[[package]]
+name="dup"
+version="2.0.0"
+"#,
+    );
+    let a = f.scan();
+    assert_eq!(a.edges.len(), 4);
+    assert!(a
+        .edges
+        .iter()
+        .any(|e| e.candidate.as_deref() == Some("entry-1") && e.status == "exact_lock_reference"));
+    assert!(a
+        .edges
+        .iter()
+        .any(|e| e.candidate.as_deref() == Some("entry-3") && e.status == "exact_lock_reference"));
+    assert!(a.edges.iter().any(|e| e.status == "ambiguous"));
+    assert!(a.edges.iter().any(|e| e.status == "unresolved"));
+    assert!(!serde_json::to_string(&a).unwrap().contains("SECRET"));
+}
+#[test]
+fn nuget_lock_edges_are_framework_scoped_and_case_insensitive() {
+    let f = Fixture::new();
+    f.write("packages.lock.json",r#"{"version":1,"dependencies":{"net8.0":{"A":{"resolved":"1.0","dependencies":{"b":"1.0"}},"B":{"resolved":"1.0"}},"net9.0":{"A":{"resolved":"2.0","dependencies":{"B":"2.0"}},"B":{"resolved":"2.0"}}}}"#);
+    let a = f.scan();
+    assert_eq!(a.edges.len(), 2);
+    assert!(a
+        .edges
+        .iter()
+        .any(|e| e.from == "entry-0" && e.candidate.as_deref() == Some("entry-1")));
+    assert!(a
+        .edges
+        .iter()
+        .any(|e| e.from == "entry-2" && e.candidate.as_deref() == Some("entry-3")));
+}
+#[test]
+fn pnpm_v9_keeps_peer_snapshot_identity_and_rejects_external_links() {
+    let f = Fixture::new();
+    f.write(
+        "pnpm-lock.yaml",
+        r#"lockfileVersion: '9.0'
+packages:
+  foo@1.0.0: {}
+snapshots:
+  app@1.0.0:
+    dependencies:
+      foo: 1.0.0(peer@2.0.0)
+      local: link:../private
+  foo@1.0.0(peer@1.0.0): {}
+  foo@1.0.0(peer@2.0.0): {}
+"#,
+    );
+    let a = f.scan();
+    assert_eq!(a.locked.len(), 3);
+    assert!(a.edges.iter().any(|e| e.dependency == "foo"
+        && e.candidate.as_deref() == Some("entry-2")
+        && e.status == "exact_lock_reference"));
+    assert!(a.edges.iter().any(|e| e.dependency == "local"
+        && e.status == "unsupported_reference"
+        && e.candidate.is_none()));
+}
+
+#[test]
+fn local_transitive_lock_evidence_preserves_nested_paths_and_optional_scope() {
+    let f = Fixture::new();
+    f.write("package.json", r#"{"dependencies":{"a":"1.0.0"}}"#);
+    f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{},"node_modules/a":{"version":"1.0.0","dependencies":{"b":"2.0.0"}},"node_modules/b":{"version":"1.0.0"},"node_modules/a/node_modules/b":{"version":"2.0.0"},"node_modules/optional":{"version":"1.0.0","optional":true}}}"#);
+    f.write(
+        "node_modules/a/package.json",
+        r#"{"name":"a","version":"1.0.0"}"#,
+    );
+    f.write(
+        "node_modules/b/package.json",
+        r#"{"name":"b","version":"1.0.0"}"#,
+    );
+    f.write(
+        "node_modules/a/node_modules/b/package.json",
+        r#"{"name":"b","version":"3.0.0"}"#,
+    );
+    f.write("composer.lock",r#"{"packages":[{"name":"vendor/a","version":"v1.0.0","require":{"vendor/b":"^1"}},{"name":"vendor/b","version":"v1.0.0"}]}"#);
+    f.write(
+        "vendor/composer/installed.json",
+        r#"{"packages":[{"name":"vendor/a","version":"1.0.0"}]}"#,
+    );
+    let a = f.scan();
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.locator == "node_modules/a/node_modules/b"
+            && r.status == "lock_metadata_mismatch"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.locator == "node_modules/b" && r.status == "lock_metadata_match"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "optional" && r.status == "conditional_review"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "vendor/a" && r.status == "lock_metadata_match"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "vendor/b" && r.status == "not_observed"));
+    assert!(!a.lock_installed_partial);
+}

@@ -101,3 +101,85 @@ export function nextAction(
     return "Review the package manager instructions below; run them only in a trusted project.";
   return "No supported setup recipe was identified. Consult the project's README.";
 }
+
+export function verificationActions(tool: string, files: string[]) {
+  const actions: { command: string; label: string; mode?: string }[] = [];
+  if (
+    ["node", "php", "python", "rustc", "go", "dotnet", "java", "bun"].includes(
+      tool,
+    )
+  )
+    actions.push({
+      command: "dependency_probe_candidate",
+      label: "Verify version",
+      mode: "clean",
+    });
+  if (tool === "go" && files.includes("go.mod"))
+    actions.push({
+      command: "dependency_validate_go",
+      label: "Verify Go module graph",
+    });
+  if (tool === "bun" && files.includes("bun.lock"))
+    actions.push({
+      command: "dependency_validate_bun",
+      label: "Verify Bun frozen lock",
+    });
+  if (tool === "php") {
+    actions.push({
+      command: "dependency_probe_candidate",
+      label: "Check PHP extensions",
+      mode: "configured",
+    });
+    if (files.includes("composer.json") && files.includes("composer.lock"))
+      actions.push({
+        command: "dependency_validate_composer",
+        label: "Validate Composer lock",
+      });
+  }
+  if (
+    tool === "python" &&
+    files.some((f) =>
+      [
+        "requirements.txt",
+        "pyproject.toml",
+        "Pipfile",
+        "uv.lock",
+        "poetry.lock",
+      ].includes(f),
+    )
+  )
+    actions.push({
+      command: "dependency_validate_python",
+      label: "Check .venv package metadata",
+    });
+  if (tool === "node") {
+    if (files.includes("package.json") && files.includes("yarn.lock"))
+      actions.push({
+        command: "dependency_validate_yarn",
+        label: "Validate Yarn v4 lock",
+      });
+    if (files.includes("package.json") && files.includes("package-lock.json"))
+      actions.push({
+        command: "dependency_resolve_npm",
+        label: "Validate npm lock",
+      });
+    if (files.includes("package.json") && files.includes("pnpm-lock.yaml"))
+      actions.push({
+        command: "dependency_validate_pnpm",
+        label: "Validate pnpm lock",
+      });
+  }
+  return actions;
+}
+export function verificationCandidates(
+  tool: unknown,
+  candidates: EvidenceRow[],
+) {
+  return candidates.filter(
+    (c) =>
+      c.tool === tool &&
+      c.wrapper === false &&
+      typeof c.path === "string" &&
+      c.path.toLowerCase().endsWith(".exe"),
+  );
+}

@@ -34,6 +34,7 @@ pub struct PreparedProbe {
 fn allowed(tool: &str, file: &str, mode: &str) -> bool {
     let expected = match tool {
         "node" => "node.exe",
+        "bun" => "bun.exe",
         "php" => "php.exe",
         "python" => "python.exe",
         "rustc" => "rustc.exe",
@@ -188,7 +189,7 @@ impl PreparedProbe {
     fn execute_in(&self, work: &Path) -> Result<ProbeOutput, &'static str> {
         let mut cmd = isolated_command(&self.path, work)?;
         match self.tool.as_str() {
-            "node" => {
+            "node" | "bun" => {
                 cmd.arg("--version");
             }
             "python" => {
@@ -383,7 +384,7 @@ fn parse(tool: &str, stdout: &str, stderr: &str) -> Option<ProbeOutput> {
         return Some((ver, names, versions));
     }
     let s = match tool {
-        "node" | "dotnet" => stdout.trim(),
+        "node" | "dotnet" | "bun" => stdout.trim(),
         "python" | "rustc" => stdout.split_whitespace().nth(1)?,
         "go" => stdout.split_whitespace().nth(2)?.strip_prefix("go")?,
         "java" => stderr.lines().next()?.split('"').nth(1)?,

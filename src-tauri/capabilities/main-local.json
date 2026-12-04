@@ -31,6 +31,10 @@
                         "allow-dependency-probe-candidate",
                         "allow-dependency-resolve-npm",
                         "allow-dependency-validate-composer",
-                        "allow-dependency-validate-python"
+                        "allow-dependency-validate-python",
+                        "allow-dependency-validate-pnpm",
+                        "allow-dependency-validate-yarn",
+                        "allow-dependency-validate-go",
+                        "allow-dependency-validate-bun"
                     ]
 }

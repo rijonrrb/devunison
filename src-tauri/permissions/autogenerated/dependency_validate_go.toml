@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-validate-go"
+description = "Enables the dependency_validate_go command without any pre-configured scope."
+commands.allow = ["dependency_validate_go"]
+
+[[permission]]
+identifier = "deny-dependency-validate-go"
+description = "Denies the dependency_validate_go command without any pre-configured scope."
+commands.deny = ["dependency_validate_go"]

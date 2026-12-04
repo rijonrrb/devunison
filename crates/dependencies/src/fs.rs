@@ -4,12 +4,12 @@ use std::{
     fs::{self, File, Metadata, OpenOptions},
     io::Read,
     path::{Path, PathBuf},
-    time::Instant,
+    time::{Duration, Instant},
 };
 const MAX_FILE: u64 = 24 * 1024 * 1024;
 const MAX_TOTAL: u64 = 64 * 1024 * 1024;
-const MAX_DIRS: usize = 96;
-const MAX_ENTRIES: usize = 6000;
+const MAX_DIRS: usize = 256;
+const MAX_ENTRIES: usize = 16000;
 const MAX_DEPTH: usize = 3;
 const MAX_FILES: usize = 256;
 pub(crate) fn reparse(m: &Metadata) -> bool {
@@ -253,6 +253,7 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
             || entries >= MAX_ENTRIES
             || a.files.len() >= MAX_FILES
             || total >= MAX_TOTAL
+            || now.elapsed() > Duration::from_secs(8)
         {
             a.truncated = true;
             break;
@@ -293,13 +294,32 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
         };
         for entry in list {
             entries += 1;
-            if entries > MAX_ENTRIES || a.files.len() >= MAX_FILES {
+            if entries > MAX_ENTRIES
+                || a.files.len() >= MAX_FILES
+                || now.elapsed() > Duration::from_secs(8)
+            {
                 a.truncated = true;
                 break;
             }
             let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
                 continue;
             };
+            // Avoid expensive metadata calls for ordinary non-manifest files. All traversed directories and read manifests still use no-link verification.
+            if entry.file_type().is_ok_and(|t| t.is_file())
+                && format(&name).is_none()
+                && !matches!(
+                    name.as_str(),
+                    ".npmrc"
+                        | ".yarnrc.yml"
+                        | ".env"
+                        | ".env.local"
+                        | "auth.json"
+                        | "settings.xml"
+                        | "artisan"
+                )
+            {
+                continue;
+            }
             let p = entry.path();
             let Ok(m) = fs::symlink_metadata(&p) else {
                 continue;
@@ -402,7 +422,15 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
             .or_default()
             .push(&row.locator)
     }
+    let exact_sources: std::collections::BTreeSet<_> =
+        a.edges.iter().map(|e| e.source.clone()).collect();
     for row in &a.locked {
+        if exact_sources.contains(&row.source)
+            || row.source.ends_with("Cargo.lock")
+            || row.source.ends_with("packages.lock.json")
+        {
+            continue;
+        }
         for dependency in &row.dependencies {
             if a.edges.len() >= 30000 {
                 a.truncated = true;
@@ -424,6 +452,7 @@ pub fn analyze(root: &Path) -> Result<Analysis, Error> {
         }
     }
     a.installed = crate::installed::inspect(&root, &a);
+    (a.lock_installed, a.lock_installed_partial) = crate::installed::inspect_lock(&root, &a);
     a.elapsed_ms = now.elapsed().as_millis() as u64;
     if a.truncated {
         issue(&mut a,".","scan_limit","review","Analysis reached a bounded scan limit. Select a narrower workspace for a complete local inspection.")

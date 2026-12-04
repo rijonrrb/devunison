@@ -107,6 +107,8 @@ struct SmokeResult {
     invalid_probe_denied: bool,
     invalid_resolver_denied: bool,
     installed_evidence_loaded: bool,
+    lock_metadata_loaded: bool,
+    invalid_native_adapters_denied: bool,
 }
 #[tauri::command]
 fn report_smoke(
@@ -144,7 +146,9 @@ fn report_smoke(
         && result.invalid_target_denied
         && result.invalid_probe_denied
         && result.invalid_resolver_denied
-        && result.installed_evidence_loaded;
+        && result.installed_evidence_loaded
+        && result.lock_metadata_loaded
+        && result.invalid_native_adapters_denied;
     let snap = snapshot(&state)?;
     let report = serde_json::json!({"passed":pass,"checks":result,"schema_version":snap.dashboard.schema_version,"theme":snap.dashboard.theme,"platform":snap.dashboard.platform.os});
     let json = serde_json::to_vec_pretty(&report).map_err(|_| lock_error())?;
@@ -564,6 +568,10 @@ fn main() {
             dependency_ipc::dependency_resolve_npm,
             dependency_ipc::dependency_validate_composer,
             dependency_ipc::dependency_validate_python,
+            dependency_ipc::dependency_validate_pnpm,
+            dependency_ipc::dependency_validate_yarn,
+            dependency_ipc::dependency_validate_go,
+            dependency_ipc::dependency_validate_bun,
             dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())

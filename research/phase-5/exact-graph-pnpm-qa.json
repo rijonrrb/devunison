@@ -1,0 +1,122 @@
+{
+    "date":  "2026-12-04",
+    "cargo_graph":  {
+                        "scope":  "trusted DevUnison workspace; native Cargo metadata selected Windows x64 target; package name/version pair comparison, not full feature/target or source identity verification",
+                        "lock_entries":  524,
+                        "lock_exact_edges":  1637,
+                        "native_nodes":  352,
+                        "native_unique_edges":  933,
+                        "native_edges_in_static_graph":  933,
+                        "missing_edge_count":  0
+                    },
+    "pnpm_cases":  {
+                       "value":  [
+                                     {
+                                         "case":  "empty",
+                                         "status":  "native_pnpm_frozen_lock_passed",
+                                         "expected":  "native_pnpm_frozen_lock_passed",
+                                         "exit":  0,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "registry",
+                                         "status":  "native_pnpm_frozen_lock_passed",
+                                         "expected":  "native_pnpm_frozen_lock_passed",
+                                         "exit":  0,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "stale",
+                                         "status":  "native_review",
+                                         "expected":  "native_review",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "peer-context",
+                                         "status":  "native_pnpm_frozen_lock_passed",
+                                         "expected":  "native_pnpm_frozen_lock_passed",
+                                         "exit":  0,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "bad-reference",
+                                         "status":  "unsupported_pnpm_importers",
+                                         "expected":  "unsupported_pnpm_importers",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "workspace",
+                                         "status":  "unsupported_pnpm_importers",
+                                         "expected":  "unsupported_pnpm_importers",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "private-url",
+                                         "status":  "unsupported_pnpm_manifest",
+                                         "expected":  "unsupported_pnpm_manifest",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "pin-mismatch",
+                                         "status":  "manager_pin_mismatch",
+                                         "expected":  "manager_pin_mismatch",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     },
+                                     {
+                                         "case":  "config",
+                                         "status":  "manager_or_config_review",
+                                         "expected":  "manager_or_config_review",
+                                         "exit":  1,
+                                         "source_unchanged":  true,
+                                         "pass":  true
+                                     }
+                                 ],
+                       "Count":  9
+                   },
+    "windows_smoke":  {
+                          "passed":  true,
+                          "checks":  {
+                                         "rendered":  true,
+                                         "theme_persisted":  true,
+                                         "invalid_theme_rejected":  true,
+                                         "restricted_denied":  true,
+                                         "unknown_denied":  true,
+                                         "catalog_loaded":  true,
+                                         "catalog_rendered":  true,
+                                         "catalog_offline":  true,
+                                         "invalid_provider_denied":  true,
+                                         "supplemental_catalog_loaded":  true,
+                                         "invalid_observation_denied":  true,
+                                         "hardware_loaded":  true,
+                                         "compatibility_rendered":  true,
+                                         "invalid_profile_denied":  true,
+                                         "invalid_volume_denied":  true,
+                                         "oversized_estimate_denied":  true,
+                                         "release_empty_cache":  true,
+                                         "dependency_fixture_loaded":  true,
+                                         "dependency_rendered":  true,
+                                         "setup_rendered":  true,
+                                         "invalid_dependency_page_denied":  true,
+                                         "invalid_target_denied":  true,
+                                         "invalid_probe_denied":  true,
+                                         "invalid_resolver_denied":  true,
+                                         "installed_evidence_loaded":  true
+                                     },
+                          "schema_version":  2,
+                          "theme":  "system",
+                          "platform":  "windows"
+                      }
+}

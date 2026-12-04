@@ -329,6 +329,7 @@ impl ComposerSnapshot {
             metadata_count: 0,
             elapsed_ms: start.elapsed().as_millis() as u64,
             explanation: explanation.into(),
+            native_edges: Vec::new(),
         }
     }
     fn execute(
