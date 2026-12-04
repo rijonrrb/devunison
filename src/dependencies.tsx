@@ -34,6 +34,9 @@ type Summary = {
     manifest_sha256: string;
     lock_sha256: string;
     runtime_sha256: string;
+    manager_sha256?: string | null;
+    metadata_sha256?: string | null;
+    metadata_count?: number;
     elapsed_ms: number;
     explanation: string;
   } | null;
@@ -1043,17 +1046,17 @@ export default function Dependencies({
       )}
       {summary?.resolution && (
         <section className="panel deps-panel">
-          <h2>Native npm snapshot evidence</h2>
+          <h2>Native {summary.resolution.manager} snapshot evidence</h2>
           <p>
             <strong>{label(summary.resolution.status)}</strong> ·{" "}
-            {summary.resolution.elapsed_ms} ms · npm{" "}
+            {summary.resolution.elapsed_ms} ms · {summary.resolution.manager}{" "}
             {summary.resolution.manager_version ?? "Unknown"} ·{" "}
             {summary.resolution.workspace_count} workspace manifests
           </p>
           <p>{summary.resolution.explanation}</p>
           <p className="muted">
-            Evidence is tied to the scanned manifest and lock fingerprints.
-            Rescan after any project change.
+            Evidence is tied to the captured manifest, lock or distribution
+            metadata fingerprints. Rescan after any project change.
           </p>
           <details>
             <summary>Snapshot fingerprints</summary>

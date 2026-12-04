@@ -456,6 +456,8 @@ fn main() {
             dependency_ipc::dependency_preset,
             dependency_ipc::dependency_probe_candidate,
             dependency_ipc::dependency_resolve_npm,
+            dependency_ipc::dependency_validate_composer,
+            dependency_ipc::dependency_validate_python,
             dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())

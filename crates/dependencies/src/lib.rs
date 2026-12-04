@@ -1,5 +1,9 @@
 //! Read-only dependency inventory and planning. No project execution, network or writes.
+mod composer_native;
+#[cfg(windows)]
+mod contained_process;
 mod extra_formats;
+pub use composer_native::{ComposerPhar, ComposerSnapshot};
 mod fs;
 mod installed;
 mod inventory;
@@ -8,6 +12,8 @@ mod manifests;
 mod model;
 mod planner;
 mod probe;
+mod python_native;
+pub use python_native::{PipEntry, PythonMetadataSnapshot};
 mod resolver;
 pub use fs::analyze;
 pub use inventory::discover;

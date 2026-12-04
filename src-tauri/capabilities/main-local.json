@@ -26,6 +26,8 @@
                         "allow-dependency-preset",
                         "allow-dependency-smoke-fixture",
                         "allow-dependency-probe-candidate",
-                        "allow-dependency-resolve-npm"
+                        "allow-dependency-resolve-npm",
+                        "allow-dependency-validate-composer",
+                        "allow-dependency-validate-python"
                     ]
 }

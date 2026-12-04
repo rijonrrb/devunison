@@ -28,3 +28,6 @@ Approved fixed executable probes and scoped native npm v3 dry-runs now implement
 
 ## Walkthrough follow-up
 91/110 configured providers responded fresh in initial live QA; 19 rate-limited and 46 entries reference-only. Registry/package/tag metadata is not a binary, install, compatibility or lifecycle guarantee. Next.js latest-only; history bound. Missing LTS/EOL, download sizes and platform requirements remain explicit. Full native manager adapters and complete installed graph remain open. New project wizard generates a plan only; automatic project creation requires Phase 6–8 verified installation and runner infrastructure.
+
+## Native adapter and containment checkpoint (2026-12-04)
+See research/phase-5/NATIVE-ADAPTERS-CONTAINMENT.md and catalog-live-retry.json. Native bounded Composer validate/platform adapter and native pip installed metadata checks are implemented; 5/5 and 7/7 synthetic native fixture results respectively. Creation-time Windows job containment, explicit inherited handle list, resource budgets and scoped scratch admission checks added; not a complete OS sandbox. Cumulative catalog response evidence 99/110 configured, 11 unavailable, 46 reference-only. Previous 258a869 hosted CI succeeded. Phase 5 remains OPEN for all remaining native manager, full graph, production trust/isolation and real-world gates. Phase 6 not started.

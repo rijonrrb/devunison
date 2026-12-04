@@ -22,6 +22,8 @@ fn main() {
             "dependency_smoke_fixture",
             "dependency_probe_candidate",
             "dependency_resolve_npm",
+            "dependency_validate_composer",
+            "dependency_validate_python",
         ]),
     ))
     .expect("Tauri build configuration");
