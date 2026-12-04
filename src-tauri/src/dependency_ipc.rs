@@ -603,3 +603,100 @@ pub(crate) async fn dependency_validate_pnpm(
   s.resolution=Some(snap.run(node,pnpm,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
  }).await.map_err(|_|lock_error())?
 }
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_yarn(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+ let mut s=d.try_lock().map_err(|_|error())?;
+ if s.generation!=generation{return Err(error())}
+ let a=s.project.as_ref().ok_or_else(error)?;
+ let snap=deps::YarnSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"Only a bounded Yarn v4, lock v8 registry-only single-root snapshot with no custom configs is eligible. No commands executed."})?;
+ let c=s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="node")).ok_or_else(error)?;
+ let node=deps::PreparedProbe::prepare(c,"clean").map_err(|_|error())?;
+ let Some(file)=app.dialog().file().set_title("Select trusted standalone Yarn v4 bundle").add_filter("Yarn bundle",&["js","cjs"]).blocking_pick_file()else{return Ok(s.summary())};
+ let yarn=deps::YarnEntry::prepare(&file.into_path().map_err(|_|error())?).map_err(|_|error())?;
+ let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+ if [node.path(),yarn.path()].iter().any(|p|p.to_string_lossy().to_lowercase().starts_with(&root)){return Err(error())}
+ let msg=format!("Validate Yarn v4 lock v8?\n\nNode: {}\nSHA-256: {}\nYarn bundle: {}\nSHA-256: {}\nManifest: {}\nLock: {}\n\nRuns offline lock regeneration in app-owned scratch with scripts disabled. Original project files are not used for execution. Only approve a trusted standalone bundle and Node installation. Not an OS sandbox or package integrity check.",node.path().display(),node.sha256(),yarn.path().display(),yarn.sha256(),snap.manifest_sha256(),snap.lock_sha256());
+ if !app.dialog().message(msg).title("Approve Yarn lock validation").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+ std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+ s.resolution=Some(snap.run(node,yarn,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_go(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+ let mut s=d.try_lock().map_err(|_|error())?;
+ if s.generation!=generation{return Err(error())}
+ let a=s.project.as_ref().ok_or_else(error)?;
+ let snap=deps::GoSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"Go graph validation requires a single local go.mod, supported directives, and go.sum checksums for direct modules. Workspaces and replace directives require separate review."})?;
+ let candidate=if path.is_empty(){
+  let Some(file)=app.dialog().file().set_title("Select trusted Go SDK go.exe").add_filter("Go executable",&["exe"]).blocking_pick_file()else{return Ok(s.summary())};
+  deps::Candidate{tool:"go".into(),path:file.into_path().map_err(|_|error())?.to_string_lossy().into_owned(),architecture:None,version:None,evidence:"native picker".into(),wrapper:false}
+ }else{s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="go")).cloned().ok_or_else(error)?};
+ let go=deps::PreparedProbe::prepare(&candidate,"clean").map_err(|_|error())?;
+ let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+ if go.path().to_string_lossy().to_lowercase().starts_with(&root){return Err(error())}
+ let selected=if snap.needs_cache(){
+  let Some(folder)=app.dialog().file().set_title("Select trusted GOMODCACHE root (contains cache/download)").blocking_pick_folder()else{return Ok(s.summary())};
+  Some(folder.into_path().map_err(|_|error())?)
+ }else{None};
+ let cache=snap.cache(selected.as_deref()).map_err(|_|ApiError{code:"go_cache_review",message:"Could not find or checksum-verify required cached go.mod files. Select the actual GOMODCACHE containing cache/download. No project commands were executed."})?;
+ let msg=format!("Validate Go module graph offline?\n\nGo SDK: {}\nSHA-256: {}\nManifest: {}\ngo.sum: {}\nCached metadata entries: {}\nCache fingerprint: {}\nCache root: {}\n\nOnly checksum-matched .mod metadata is copied to scratch. Go runs with network and toolchain downloads disabled. No source compilation or original project writes. Approve only a trusted Go SDK.",go.path().display(),go.sha256(),snap.manifest_sha256(),snap.lock_sha256(),cache.count(),cache.sha256(),cache.root().display());
+ if !app.dialog().message(msg).title("Approve Go module graph").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+ std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+ s.resolution=Some(snap.run(go,cache,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_bun(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+ let mut s=d.try_lock().map_err(|_|error())?;
+ if s.generation!=generation{return Err(error())}
+ let a=s.project.as_ref().ok_or_else(error)?;
+ let snap=deps::BunSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"Bun verification requires a single-root registry-only text lock v2 with supported settings and no custom config. No commands executed."})?;
+ let c=if path.is_empty(){
+  let Some(f)=app.dialog().file().set_title("Select trusted Bun executable").add_filter("Bun executable",&["exe"]).blocking_pick_file()else{return Ok(s.summary())};
+  deps::Candidate{tool:"bun".into(),path:f.into_path().map_err(|_|error())?.to_string_lossy().into_owned(),architecture:None,version:None,evidence:"native picker".into(),wrapper:false}
+ }else{s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="bun")).cloned().ok_or_else(error)?};
+ let bun=deps::PreparedProbe::prepare(&c,"clean").map_err(|_|error())?;
+ let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+ if bun.path().to_string_lossy().to_lowercase().starts_with(&root){return Err(error())}
+ let msg=format!("Verify Bun frozen text lock offline?\n\nBun: {}\nSHA-256: {}\nManifest: {}\nLock: {}\n\nDry-run, network disabled, scripts disabled. Only sanitized snapshots run in app-owned scratch. No package installation or project changes. Approve only a trusted Bun executable.",bun.path().display(),bun.sha256(),snap.manifest_sha256(),snap.lock_sha256());
+ if !app.dialog().message(msg).title("Approve Bun lock verification").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+ std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+ s.resolution=Some(snap.run(bun,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}

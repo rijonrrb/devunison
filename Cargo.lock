@@ -735,6 +735,7 @@ dependencies = [
 name = "devunison-dependencies"
 version = "0.2.0"
 dependencies = [
+ "base64 0.23.1",
  "node-semver",
  "pep440_rs",
  "quick-xml",

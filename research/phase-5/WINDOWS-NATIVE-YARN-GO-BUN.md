@@ -1,0 +1,21 @@
+# Windows-local Phase 5 native Yarn, Go and Bun checkpoint — 2026-12-04
+
+## Acceptance scope (owner instruction)
+Current completion target is Windows local development. macOS validation, production-only hardening, distribution signing, notarization, hosting and deployment are separate release gates and are NOT counted in local Phase 5 completion. Cross-platform architecture and long-term requirements remain. Do not convert scoped native checks into universal readiness claims. Actual installer/project creation/serving belongs to phases 6–8, unchanged. Windows x64 is the actual test host; other Windows architecture behavior is not verified.
+
+## Native adapters
+- Yarn v4.12.0: standalone official npm registry cli-dist archive SHA-512 matched registry metadata; bundle bytes snapshot, explicit Node and Yarn fingerprints; bounded registry-only single-root Yarn lock v8, known fields, no custom config/patch/workspace/source protocols. Offline update-lockfile on disposable sanitized manifest; compare parsed original/result lock, no linking or scripts. 9/9 native fixtures: empty, registry, stale, private URL, workspace, pin mismatch, config, patch, changed graph. Original fixture hashes unchanged.
+- Go 1.27.4: official Go Windows x64 archive SHA-256 matched official JSON metadata, portable E-drive QA SDK. Single-root supported go.mod directives and go.sum; user-selected trusted GOMODCACHE; copy only checksum-matched .mod metadata with Go h1 hash independently recomputed; no original module cache writes. Native go mod graph with GOPROXY/GOSUMDB off, no auto toolchain downloads, scratch-only Go telemetry mode off. Returns actual module edges; no source compilation, payload verification, workspace/replace support or full target package build. 8/8 native fixtures: empty, actual transitive graph (rsc.io/quote -> sampler -> x/text), corrupt checksum, missing cache, replace, workspace, missing sum, incompatible Go version; original files unchanged.
+- Bun 1.4.5: official npm Windows binary archive integrity matched registry SHA-512; native text lock v2 single-root registry-only snapshot, strict source and integrity shape, offline frozen dry-run, no scripts or package payload install; compare unchanged scratch lock. 8/8 native fixtures: registry, stale, external URL, workspace, pin mismatch, config, external lock source, malformed integrity. Original source files unchanged.
+- All three in desktop with explicit native approvals, selected trusted executables, existing Windows creation-time Job Object and bounded scratch. Portable Go/Bun selectable via native picker. Go graph displayed in native results. Native CLI QA is not manual yes/no approval path QA; smoke validates invalid invocation rejection and rendering, not full positive dialog interactions.
+- No Windows Registry, global PATH or startup modifications. No global SDK install. Only local QA artifacts on E drive.
+
+## Evidence
+120 Rust tests (46 dependency, 39 catalog, 22 core, 5 platform, 8 storage), 11 frontend, 27 Windows smoke checks, 25 native fixtures (9+8+8), strict Clippy, TypeScript, formatting and desktop build passed. Prior 503d324 hosted Windows CI 47335420447 succeeded. Current hosted CI pending after push.
+References: https://yarnpkg.com/cli/install ; https://yarnpkg.com/configuration/yarnrc/ ; https://go.dev/ref/mod ; https://go.dev/dl/ ; https://go.dev/doc/telemetry ; https://bun.sh/docs/pm/cli/install ; https://bun.sh/docs/pm/lockfile .
+
+## Windows-local outstanding (does not count production or macOS)
+- Native Cargo application adapter; Java/Maven/Gradle; .NET/NuGet; uv/Poetry and full Python lock resolution; Dart/Ruby/C/C++ and remaining catalog ecosystems. npm/pnpm/Composer/pip/Yarn/Bun/Go native scopes exist but unrestricted format/workspace/override/local/private/conditional coverage is incomplete.
+- Full selected interpreter/SDK and target feature/marker graph, actual installed transitive evidence for all supported stacks, local positive approval UI verification, repeated local scratch retention/cleanup, real toolchain and project coverage.
+- Remaining catalog feed gaps and real elapsed daily refresh verification. Offline unsupported data must stay unknown, not fabricated.
+- No production or macOS item prevents local closure. Local gaps above do. Phase 5 remains open; Phase 6 not started.

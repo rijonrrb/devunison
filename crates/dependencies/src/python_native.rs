@@ -243,6 +243,7 @@ impl PythonMetadataSnapshot {
             metadata_count: self.rows.len(),
             elapsed_ms: start.elapsed().as_millis() as u64,
             explanation: explanation.into(),
+            native_edges: Vec::new(),
         }
     }
     fn execute(

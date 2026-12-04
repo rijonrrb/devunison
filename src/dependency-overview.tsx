@@ -66,6 +66,26 @@ function VerifyTools({
   const [selected, setSelected] = useState("");
   const path = choices.length === 1 ? String(choices[0]?.path ?? "") : selected;
   const actions = verificationActions(String(tool), files);
+  if (!choices.length && tool === "go" && files.includes("go.mod"))
+    return (
+      <button
+        className="secondary"
+        disabled={busy}
+        onClick={() => run("dependency_validate_go", { generation, path: "" })}
+      >
+        Select Go SDK and verify graph
+      </button>
+    );
+  if (!choices.length && tool === "bun" && files.includes("bun.lock"))
+    return (
+      <button
+        className="secondary"
+        disabled={busy}
+        onClick={() => run("dependency_validate_bun", { generation, path: "" })}
+      >
+        Select Bun and verify lock
+      </button>
+    );
   if (!choices.length || !actions.length) return null;
   return (
     <div className="deps-actions">

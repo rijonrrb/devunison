@@ -30,6 +30,8 @@ pub struct ResolutionEvidence {
     pub metadata_count: usize,
     pub elapsed_ms: u64,
     pub explanation: String,
+    #[serde(default)]
+    pub native_edges: Vec<crate::NativeModuleEdge>,
 }
 pub struct NpmSnapshot {
     manifest: V,
@@ -514,6 +516,7 @@ impl NpmSnapshot {
             metadata_count: 0,
             elapsed_ms: now.elapsed().as_millis() as u64,
             explanation: explanation.into(),
+            native_edges: Vec::new(),
         }
     }
     fn execute(

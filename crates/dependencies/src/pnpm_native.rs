@@ -399,6 +399,7 @@ impl PnpmSnapshot {
             metadata_count: 0,
             elapsed_ms: started.elapsed().as_millis() as u64,
             explanation: explanation.into(),
+            native_edges: Vec::new(),
         }
     }
     fn execute(

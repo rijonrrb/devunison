@@ -104,11 +104,25 @@ export function nextAction(
 
 export function verificationActions(tool: string, files: string[]) {
   const actions: { command: string; label: string; mode?: string }[] = [];
-  if (["node", "php", "python", "rustc", "go", "dotnet", "java"].includes(tool))
+  if (
+    ["node", "php", "python", "rustc", "go", "dotnet", "java", "bun"].includes(
+      tool,
+    )
+  )
     actions.push({
       command: "dependency_probe_candidate",
       label: "Verify version",
       mode: "clean",
+    });
+  if (tool === "go" && files.includes("go.mod"))
+    actions.push({
+      command: "dependency_validate_go",
+      label: "Verify Go module graph",
+    });
+  if (tool === "bun" && files.includes("bun.lock"))
+    actions.push({
+      command: "dependency_validate_bun",
+      label: "Verify Bun frozen lock",
     });
   if (tool === "php") {
     actions.push({
@@ -139,6 +153,11 @@ export function verificationActions(tool: string, files: string[]) {
       label: "Check .venv package metadata",
     });
   if (tool === "node") {
+    if (files.includes("package.json") && files.includes("yarn.lock"))
+      actions.push({
+        command: "dependency_validate_yarn",
+        label: "Validate Yarn v4 lock",
+      });
     if (files.includes("package.json") && files.includes("package-lock.json"))
       actions.push({
         command: "dependency_resolve_npm",

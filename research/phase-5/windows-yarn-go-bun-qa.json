@@ -1,0 +1,261 @@
+{
+    "date":  "2026-12-04",
+    "yarn":  {
+                 "value":  [
+                               {
+                                   "case":  "empty",
+                                   "status":  "native_yarn_lock_passed",
+                                   "expected":  "native_yarn_lock_passed",
+                                   "exit":  0,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "registry",
+                                   "status":  "native_yarn_lock_passed",
+                                   "expected":  "native_yarn_lock_passed",
+                                   "exit":  0,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "stale",
+                                   "status":  "native_review",
+                                   "expected":  "native_review",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "private-url",
+                                   "status":  "unsupported_yarn_manifest",
+                                   "expected":  "unsupported_yarn_manifest",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "workspace",
+                                   "status":  "unsupported_yarn_manifest",
+                                   "expected":  "unsupported_yarn_manifest",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "manager-pin",
+                                   "status":  "manager_pin_mismatch",
+                                   "expected":  "manager_pin_mismatch",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "config",
+                                   "status":  "manager_or_config_review",
+                                   "expected":  "manager_or_config_review",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "patch",
+                                   "status":  "unsupported_yarn_descriptor",
+                                   "expected":  "unsupported_yarn_descriptor",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               },
+                               {
+                                   "case":  "changed-graph",
+                                   "status":  "native_review",
+                                   "expected":  "native_review",
+                                   "exit":  1,
+                                   "source_unchanged":  true,
+                                   "pass":  true
+                               }
+                           ],
+                 "Count":  9
+             },
+    "go":  {
+               "value":  [
+                             {
+                                 "case":  "empty",
+                                 "status":  "native_go_graph_passed",
+                                 "expected":  "native_go_graph_passed",
+                                 "exit":  0,
+                                 "source_unchanged":  true,
+                                 "edges":  2,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "transitive",
+                                 "status":  "native_go_graph_passed",
+                                 "expected":  "native_go_graph_passed",
+                                 "exit":  0,
+                                 "source_unchanged":  true,
+                                 "edges":  5,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "bad-checksum",
+                                 "status":  "go_mod_checksum_mismatch",
+                                 "expected":  "go_mod_checksum_mismatch",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "missing-cache",
+                                 "status":  "missing_go_cache_metadata",
+                                 "expected":  "missing_go_cache_metadata",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "replace",
+                                 "status":  "unsupported_go_manifest",
+                                 "expected":  "unsupported_go_manifest",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "workspace",
+                                 "status":  "unsupported_go_workspace",
+                                 "expected":  "unsupported_go_workspace",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "missing-sum",
+                                 "status":  "missing_go_mod_checksum",
+                                 "expected":  "missing_go_mod_checksum",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             },
+                             {
+                                 "case":  "stale-go-version",
+                                 "status":  "native_review",
+                                 "expected":  "native_review",
+                                 "exit":  1,
+                                 "source_unchanged":  true,
+                                 "edges":  0,
+                                 "pass":  true
+                             }
+                         ],
+               "Count":  8
+           },
+    "bun":  {
+                "value":  [
+                              {
+                                  "case":  "registry",
+                                  "status":  "native_bun_frozen_lock_passed",
+                                  "expected":  "native_bun_frozen_lock_passed",
+                                  "exit":  0,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "stale",
+                                  "status":  "native_review",
+                                  "expected":  "native_review",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "external-url",
+                                  "status":  "unsupported_bun_manifest",
+                                  "expected":  "unsupported_bun_manifest",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "workspace",
+                                  "status":  "unsupported_bun_manifest",
+                                  "expected":  "unsupported_bun_manifest",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "pin-mismatch",
+                                  "status":  "manager_pin_mismatch",
+                                  "expected":  "manager_pin_mismatch",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "config",
+                                  "status":  "manager_or_config_review",
+                                  "expected":  "manager_or_config_review",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "lock-source",
+                                  "status":  "unsupported_bun_resolution",
+                                  "expected":  "unsupported_bun_resolution",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              },
+                              {
+                                  "case":  "bad-integrity",
+                                  "status":  "unsupported_bun_resolution",
+                                  "expected":  "unsupported_bun_resolution",
+                                  "exit":  1,
+                                  "source_unchanged":  true,
+                                  "pass":  true
+                              }
+                          ],
+                "Count":  8
+            },
+    "windows_smoke":  {
+                          "passed":  true,
+                          "checks":  {
+                                         "rendered":  true,
+                                         "theme_persisted":  true,
+                                         "invalid_theme_rejected":  true,
+                                         "restricted_denied":  true,
+                                         "unknown_denied":  true,
+                                         "catalog_loaded":  true,
+                                         "catalog_rendered":  true,
+                                         "catalog_offline":  true,
+                                         "invalid_provider_denied":  true,
+                                         "supplemental_catalog_loaded":  true,
+                                         "invalid_observation_denied":  true,
+                                         "hardware_loaded":  true,
+                                         "compatibility_rendered":  true,
+                                         "invalid_profile_denied":  true,
+                                         "invalid_volume_denied":  true,
+                                         "oversized_estimate_denied":  true,
+                                         "release_empty_cache":  true,
+                                         "dependency_fixture_loaded":  true,
+                                         "dependency_rendered":  true,
+                                         "setup_rendered":  true,
+                                         "invalid_dependency_page_denied":  true,
+                                         "invalid_target_denied":  true,
+                                         "invalid_probe_denied":  true,
+                                         "invalid_resolver_denied":  true,
+                                         "installed_evidence_loaded":  true,
+                                         "lock_metadata_loaded":  true,
+                                         "invalid_native_adapters_denied":  true
+                                     },
+                          "schema_version":  2,
+                          "theme":  "system",
+                          "platform":  "windows"
+                      }
+}

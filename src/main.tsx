@@ -379,6 +379,9 @@ function App() {
           "dependency_validate_composer",
           "dependency_validate_python",
           "dependency_validate_pnpm",
+          "dependency_validate_yarn",
+          "dependency_validate_go",
+          "dependency_validate_bun",
         ]) {
           try {
             await invoke(cmd, {
@@ -389,7 +392,7 @@ function App() {
             denied++;
           }
         }
-        invalid_native_adapters_denied = denied === 3;
+        invalid_native_adapters_denied = denied === 6;
         try {
           await invoke("dependency_probe_candidate", {
             generation: d.generation,

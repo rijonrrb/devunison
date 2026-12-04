@@ -40,6 +40,7 @@ type Summary = {
     manager_sha256?: string | null;
     metadata_sha256?: string | null;
     metadata_count?: number;
+    native_edges?: { from: string; to: string }[];
     elapsed_ms: number;
     explanation: string;
   } | null;
@@ -458,6 +459,7 @@ function Paged({
                         "go",
                         "dotnet",
                         "java",
+                        "bun",
                       ].includes(tool) &&
                       r.wrapper === false &&
                       path.toLowerCase().endsWith(".exe");
@@ -520,6 +522,21 @@ function Paged({
                             Check .venv package metadata
                           </button>
                         )}
+                        {tool === "node" &&
+                          summary.root_files.includes("yarn.lock") && (
+                            <button
+                              className="secondary"
+                              disabled={working}
+                              onClick={() =>
+                                run("dependency_validate_yarn", {
+                                  generation: summary.generation,
+                                  path,
+                                })
+                              }
+                            >
+                              Validate Yarn v4 lock offline
+                            </button>
+                          )}
                         {tool === "node" && summary.root && (
                           <button
                             className="secondary"
@@ -1133,6 +1150,32 @@ export default function Dependencies({
             Evidence is tied to the captured manifest, lock or distribution
             metadata fingerprints. Rescan after any project change.
           </p>
+          {(summary.resolution.native_edges?.length ?? 0) > 0 && (
+            <details>
+              <summary>
+                Native module graph ({summary.resolution.native_edges?.length}{" "}
+                edges)
+              </summary>
+              <div className="deps-table-wrap">
+                <table className="deps-table">
+                  <thead>
+                    <tr>
+                      <th>From module</th>
+                      <th>Required module</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {summary.resolution.native_edges?.map((e, i) => (
+                      <tr key={i}>
+                        <td>{e.from}</td>
+                        <td>{e.to}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
           <details>
             <summary>Snapshot fingerprints</summary>
             {summary.resolution.manager_sha256 && (

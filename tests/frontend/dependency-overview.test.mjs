@@ -76,3 +76,24 @@ test("local verification commands match the selected ecosystem and root lock", (
     1,
   );
 });
+
+test("Yarn lock selects native verification", () =>
+  assert.ok(
+    verificationActions("node", ["package.json", "yarn.lock"]).some(
+      (x) => x.command === "dependency_validate_yarn",
+    ),
+  ));
+
+test("Go manifest selects native module graph", () =>
+  assert.ok(
+    verificationActions("go", ["go.mod"]).some(
+      (x) => x.command === "dependency_validate_go",
+    ),
+  ));
+
+test("Bun text lock selects native frozen validation", () =>
+  assert.ok(
+    verificationActions("bun", ["package.json", "bun.lock"]).some(
+      (x) => x.command === "dependency_validate_bun",
+    ),
+  ));

@@ -26,3 +26,5 @@
 - Add exact Cargo, NuGet and pnpm v9 lock identity edges and scoped native pnpm v10 frozen lock validation.
 
 - Improve Windows local project scan performance, show runtime/native verification actions in the overview, add separate nested npm and Composer lock-vs-installed metadata checks.
+
+- Add scoped native Yarn v4, Go offline module graph with verified metadata and Bun frozen text lock verification for Windows local diagnostics.

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-validate-yarn"
+description = "Enables the dependency_validate_yarn command without any pre-configured scope."
+commands.allow = ["dependency_validate_yarn"]
+
+[[permission]]
+identifier = "deny-dependency-validate-yarn"
+description = "Denies the dependency_validate_yarn command without any pre-configured scope."
+commands.deny = ["dependency_validate_yarn"]
