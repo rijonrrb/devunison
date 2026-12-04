@@ -1,0 +1,101 @@
+[
+    {
+        "value":  [
+                      {
+                          "case":  "valid",
+                          "status":  "native_composer_validation_passed",
+                          "exit":  0,
+                          "source_unchanged":  true,
+                          "pass":  true,
+                          "explanation":  "Native Composer validate and check-platform-reqs --lock passed on the bounded snapshot with the selected configured PHP. No installation, full resolution, payload integrity or autoload verification."
+                      },
+                      {
+                          "case":  "stale",
+                          "status":  "native_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true,
+                          "explanation":  "Composer rejected the sanitized manifest/lock or freshness check. Review the original manifest; no install readiness claim."
+                      },
+                      {
+                          "case":  "platform",
+                          "status":  "native_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true,
+                          "explanation":  "Composer\u0027s lock platform check returned nonzero. PHP, extension, Composer platform or runtime configuration requires review."
+                      },
+                      {
+                          "case":  "external-repository",
+                          "status":  "unsupported_composer_metadata",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true,
+                          "explanation":  null
+                      },
+                      {
+                          "case":  "platform-override",
+                          "status":  "unsupported_composer_config",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true,
+                          "explanation":  null
+                      }
+                  ],
+        "Count":  5
+    },
+    {
+        "value":  [
+                      {
+                          "case":  "valid",
+                          "status":  "native_python_metadata_passed",
+                          "exit":  0,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "missing-transitive",
+                          "status":  "native_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "wrong-version",
+                          "status":  "native_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "python-incompatible",
+                          "status":  "native_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "marker-not-applicable",
+                          "status":  "native_python_metadata_passed",
+                          "exit":  0,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "pth-rejected",
+                          "status":  "python_extended_environment_review",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      },
+                      {
+                          "case":  "private-url-rejected",
+                          "status":  "unsupported_python_requirement",
+                          "exit":  1,
+                          "source_unchanged":  true,
+                          "pass":  true
+                      }
+                  ],
+        "Count":  7
+    }
+]

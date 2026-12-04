@@ -1,0 +1,181 @@
+{
+    "date":  "2026-12-04",
+    "initial_fresh":  91,
+    "initial_unavailable":  19,
+    "retry_count":  19,
+    "retry_fresh":  8,
+    "retry_unavailable":  11,
+    "cumulative_observed_fresh":  99,
+    "reference_only":  46,
+    "note":  "Cumulative observed response coverage, not simultaneous freshness or install support",
+    "results":  [
+                    {
+                        "count":  100,
+                        "error":  null,
+                        "provider":  "composer",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "2.11.3",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_apache",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  100,
+                        "error":  null,
+                        "provider":  "meta_bun",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "1.4.5",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_conda",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_erlang_otp",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  50,
+                        "error":  null,
+                        "provider":  "meta_fiber",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "3.7.0",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_mariadb",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_mongodb",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_nginx",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  50,
+                        "error":  null,
+                        "provider":  "meta_play",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "3.0.12",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider unavailable",
+                        "provider":  "meta_podman",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_postgresql",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_rubygems",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  67,
+                        "error":  null,
+                        "provider":  "meta_rustup",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "1.29.3",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_sdkman",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  71,
+                        "error":  null,
+                        "provider":  "meta_sdl",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "3.4.22",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  15,
+                        "error":  null,
+                        "provider":  "meta_shiny",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "1.15.0",
+                        "status":  "fresh"
+                    },
+                    {
+                        "count":  null,
+                        "error":  "Provider rate limited",
+                        "provider":  "meta_sqlite",
+                        "requirements":  null,
+                        "stable":  null,
+                        "status":  "unavailable"
+                    },
+                    {
+                        "count":  50,
+                        "error":  null,
+                        "provider":  "meta_vapor",
+                        "requirements":  {
+
+                                         },
+                        "stable":  "4.122.4",
+                        "status":  "fresh"
+                    }
+                ]
+}

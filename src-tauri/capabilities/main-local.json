@@ -13,6 +13,9 @@
                         "allow-catalog-list",
                         "allow-catalog-versions",
                         "allow-catalog-asset-size",
+                        "allow-catalog-observations",
+                        "allow-catalog-set-daily",
+                        "allow-catalog-refresh-observation",
                         "allow-hardware-scan",
                         "allow-compatibility-assess",
                         "allow-release-asset-check",
@@ -26,6 +29,8 @@
                         "allow-dependency-preset",
                         "allow-dependency-smoke-fixture",
                         "allow-dependency-probe-candidate",
-                        "allow-dependency-resolve-npm"
+                        "allow-dependency-resolve-npm",
+                        "allow-dependency-validate-composer",
+                        "allow-dependency-validate-python"
                     ]
 }

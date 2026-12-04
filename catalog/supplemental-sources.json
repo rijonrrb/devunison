@@ -1,0 +1,401 @@
+[
+    {
+        "id":  "javascript",
+        "kind":  "reference",
+        "source":  "https://tc39.es/ecma262/",
+        "key":  "",
+        "scope":  "ECMAScript standard; JavaScript has no single runtime release."
+    },
+    {
+        "id":  "python",
+        "kind":  "alias",
+        "source":  "python-runtime",
+        "key":  "",
+        "scope":  "Python language version via CPython runtime; not every implementation."
+    },
+    {
+        "id":  "java",
+        "kind":  "alias",
+        "source":  "temurin-jdk",
+        "key":  "",
+        "scope":  "Temurin JDK release, not the Java language standard."
+    },
+    {
+        "id":  "csharp",
+        "kind":  "alias",
+        "source":  "dotnet-sdk",
+        "key":  "",
+        "scope":  "Related .NET SDK release; C# language version is separate."
+    },
+    {
+        "id":  "php",
+        "kind":  "alias",
+        "source":  "php-runtime",
+        "key":  "",
+        "scope":  "PHP implementation release."
+    },
+    {
+        "id":  "c",
+        "kind":  "reference",
+        "source":  "https://www.iso.org/standard/82075.html",
+        "key":  "",
+        "scope":  "ISO C standard; compiler versions are separate."
+    },
+    {
+        "id":  "cpp",
+        "kind":  "reference",
+        "source":  "https://isocpp.org/std/the-standard",
+        "key":  "",
+        "scope":  "ISO C++ standard; compiler versions are separate."
+    },
+    {
+        "id":  "rust",
+        "kind":  "alias",
+        "source":  "rust-toolchain",
+        "key":  "",
+        "scope":  "Rust toolchain release."
+    },
+    {
+        "id":  "go",
+        "kind":  "alias",
+        "source":  "go-sdk",
+        "key":  "",
+        "scope":  "Go toolchain release."
+    },
+    {
+        "id":  "dart",
+        "kind":  "dart",
+        "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+        "key":  "",
+        "scope":  "Dart stable SDK release."
+    },
+    {
+        "id":  "swift",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/swift.json",
+        "key":  "swift",
+        "scope":  "Homebrew-packaged Swift release."
+    },
+    {
+        "id":  "ruby",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/ruby.json",
+        "key":  "ruby",
+        "scope":  "Homebrew-packaged Ruby runtime release."
+    },
+    {
+        "id":  "lua",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/lua.json",
+        "key":  "lua",
+        "scope":  "Homebrew-packaged Lua runtime release."
+    },
+    {
+        "id":  "r",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/r.json",
+        "key":  "r",
+        "scope":  "Homebrew-packaged R runtime release."
+    },
+    {
+        "id":  "scala",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/scala.json",
+        "key":  "scala",
+        "scope":  "Homebrew-packaged Scala release."
+    },
+    {
+        "id":  "zig",
+        "kind":  "zig",
+        "source":  "https://ziglang.org/download/index.json",
+        "key":  "",
+        "scope":  "Zig stable release index; no asset lookup here."
+    },
+    {
+        "id":  "perl",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/perl.json",
+        "key":  "perl",
+        "scope":  "Homebrew-packaged Perl release."
+    },
+    {
+        "id":  "jetpack-compose",
+        "kind":  "maven",
+        "source":  "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/maven-metadata.xml",
+        "key":  "androidx.compose.ui/ui",
+        "scope":  "Compose UI artifact stable numeric version; not entire Compose BOM."
+    },
+    {
+        "id":  "flutter",
+        "kind":  "alias",
+        "source":  "flutter-sdk",
+        "key":  "",
+        "scope":  "Flutter SDK release."
+    },
+    {
+        "id":  "swiftui",
+        "kind":  "reference",
+        "source":  "https://developer.apple.com/documentation/swiftui",
+        "key":  "",
+        "scope":  "Apple SDK framework; no independent release series. Xcode and target OS determine availability."
+    },
+    {
+        "id":  "qt",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/qt.json",
+        "key":  "qt",
+        "scope":  "Homebrew-packaged Qt release."
+    },
+    {
+        "id":  "mojolicious",
+        "kind":  "cpan",
+        "source":  "https://fastapi.metacpan.org/v1/release/Mojolicious",
+        "key":  "Mojolicious",
+        "scope":  "MetaCPAN published distribution version."
+    },
+    {
+        "id":  "unity",
+        "kind":  "cask",
+        "source":  "https://formulae.brew.sh/api/cask/unity.json",
+        "key":  "unity",
+        "scope":  "Homebrew Unity Editor cask version, not Unity Hub or a vendor installer."
+    },
+    {
+        "id":  "unreal-engine",
+        "kind":  "reference",
+        "source":  "https://dev.epicgames.com/documentation/en-us/unreal-engine/whats-new",
+        "key":  "",
+        "scope":  "Vendor release notes; licensed distribution and no reviewed machine-readable feed."
+    },
+    {
+        "id":  "love",
+        "kind":  "cask",
+        "source":  "https://formulae.brew.sh/api/cask/love.json",
+        "key":  "love",
+        "scope":  "Homebrew LÖVE cask version; not a Windows installer."
+    },
+    {
+        "id":  "cargo",
+        "kind":  "alias",
+        "source":  "rust-toolchain",
+        "key":  "",
+        "scope":  "Bundled toolchain context; Cargo version may differ."
+    },
+    {
+        "id":  "go-modules",
+        "kind":  "alias",
+        "source":  "go-sdk",
+        "key":  "",
+        "scope":  "Bundled Go module management, not independent release."
+    },
+    {
+        "id":  "swift-package-manager",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/swift.json",
+        "key":  "swift",
+        "scope":  "Related Swift distribution version, not an independent SwiftPM release."
+    },
+    {
+        "id":  "dart-pub",
+        "kind":  "dart",
+        "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+        "key":  "",
+        "scope":  "Related Dart SDK version; pub is bundled."
+    },
+    {
+        "id":  "luarocks",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/luarocks.json",
+        "key":  "luarocks",
+        "scope":  "Homebrew-packaged LuaRocks version."
+    },
+    {
+        "id":  "mix",
+        "kind":  "alias",
+        "source":  "elixir",
+        "key":  "",
+        "scope":  "Elixir distribution version; Mix is bundled."
+    },
+    {
+        "id":  "cpanm",
+        "kind":  "cpan",
+        "source":  "https://fastapi.metacpan.org/v1/release/App-cpanminus",
+        "key":  "App-cpanminus",
+        "scope":  "MetaCPAN published distribution version."
+    },
+    {
+        "id":  "zig-build",
+        "kind":  "zig",
+        "source":  "https://ziglang.org/download/index.json",
+        "key":  "",
+        "scope":  "Related Zig release; build is bundled."
+    },
+    {
+        "id":  "android-sdk",
+        "kind":  "reference",
+        "source":  "https://developer.android.com/tools/sdkmanager",
+        "key":  "",
+        "scope":  "SDK consists of independently versioned packages; use sdkmanager, not one invented SDK version."
+    },
+    {
+        "id":  "xcode",
+        "kind":  "apple",
+        "source":  "https://itunes.apple.com/lookup?id=497799835\u0026country=us",
+        "key":  "497799835",
+        "scope":  "Apple US Mac App Store Xcode release; macOS only, not all historical builds."
+    },
+    {
+        "id":  "dart-sdk",
+        "kind":  "dart",
+        "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+        "key":  "",
+        "scope":  "Dart stable SDK release."
+    },
+    {
+        "id":  "ruby-runtime",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/ruby.json",
+        "key":  "ruby",
+        "scope":  "Homebrew-packaged Ruby runtime release."
+    },
+    {
+        "id":  "mysql",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/mysql.json",
+        "key":  "mysql",
+        "scope":  "Homebrew default MySQL formula; not all LTS/innovation tracks."
+    },
+    {
+        "id":  "sql-server",
+        "kind":  "eol",
+        "source":  "https://endoflife.date/api/v1/products/mssqlserver/",
+        "key":  "mssqlserver",
+        "scope":  "Community SQL Server lifecycle release observation."
+    },
+    {
+        "id":  "docker",
+        "kind":  "cask",
+        "source":  "https://formulae.brew.sh/api/cask/docker-desktop.json",
+        "key":  "docker-desktop",
+        "scope":  "Docker Desktop package version; Docker Engine has a different release series."
+    },
+    {
+        "id":  "neon",
+        "kind":  "reference",
+        "source":  "https://neon.com/docs/changelog",
+        "key":  "",
+        "scope":  "Hosted service changelog; no single global database/server version."
+    },
+    {
+        "id":  "supabase",
+        "kind":  "reference",
+        "source":  "https://supabase.com/changelog",
+        "key":  "",
+        "scope":  "Hosted service and independently versioned components; no single global release."
+    },
+    {
+        "id":  "html",
+        "kind":  "reference",
+        "source":  "https://html.spec.whatwg.org/",
+        "key":  "",
+        "scope":  "WHATWG living standard; not a standalone versioned runtime."
+    },
+    {
+        "id":  "css",
+        "kind":  "reference",
+        "source":  "https://www.w3.org/TR/CSS/",
+        "key":  "",
+        "scope":  "CSS modules and snapshots; no single installable release."
+    },
+    {
+        "id":  "sql",
+        "kind":  "reference",
+        "source":  "https://www.iso.org/standard/76583.html",
+        "key":  "",
+        "scope":  "SQL language standard; database implementations differ."
+    },
+    {
+        "id":  "bash",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/bash.json",
+        "key":  "bash",
+        "scope":  "Homebrew-packaged Bash release."
+    },
+    {
+        "id":  "podman",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/podman.json",
+        "key":  "podman",
+        "scope":  "Community fallback: packaged Podman version."
+    },
+    {
+        "id":  "rubygems",
+        "kind":  "gem",
+        "source":  "https://rubygems.org/api/v1/gems/rubygems-update.json",
+        "key":  "rubygems-update",
+        "scope":  "RubyGems registry version of the RubyGems updater package."
+    },
+    {
+        "id":  "erlang-otp",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/erlang.json",
+        "key":  "erlang",
+        "scope":  "Community fallback: packaged Erlang/OTP version."
+    },
+    {
+        "id":  "conda",
+        "kind":  "reference",
+        "source":  "https://docs.conda.io/projects/conda/en/latest/release-notes.html",
+        "key":  "",
+        "scope":  "Conda release notes; Miniconda distribution version is not equivalent."
+    },
+    {
+        "id":  "sqlite",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/sqlite.json",
+        "key":  "sqlite",
+        "scope":  "Community fallback: packaged SQLite version."
+    },
+    {
+        "id":  "mariadb",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/mariadb.json",
+        "key":  "mariadb",
+        "scope":  "Community fallback: packaged MariaDB version."
+    },
+    {
+        "id":  "mongodb",
+        "kind":  "eol",
+        "source":  "https://endoflife.date/api/v1/products/mongodb/",
+        "key":  "mongodb",
+        "scope":  "Community fallback: MongoDB lifecycle versions."
+    },
+    {
+        "id":  "sdkman",
+        "kind":  "reference",
+        "source":  "https://sdkman.io/",
+        "key":  "",
+        "scope":  "SDKMAN official site; no reviewed alternative machine-readable release feed."
+    },
+    {
+        "id":  "apache",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/httpd.json",
+        "key":  "httpd",
+        "scope":  "Community fallback: packaged Apache HTTP Server version."
+    },
+    {
+        "id":  "postgresql",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/postgresql@18.json",
+        "key":  "postgresql@18",
+        "scope":  "Community fallback: PostgreSQL 18 formula only; not global latest major."
+    },
+    {
+        "id":  "nginx",
+        "kind":  "brew",
+        "source":  "https://formulae.brew.sh/api/formula/nginx.json",
+        "key":  "nginx",
+        "scope":  "Community fallback: packaged Nginx version."
+    }
+]

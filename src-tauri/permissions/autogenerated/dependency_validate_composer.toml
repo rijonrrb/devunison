@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-validate-composer"
+description = "Enables the dependency_validate_composer command without any pre-configured scope."
+commands.allow = ["dependency_validate_composer"]
+
+[[permission]]
+identifier = "deny-dependency-validate-composer"
+description = "Denies the dependency_validate_composer command without any pre-configured scope."
+commands.deny = ["dependency_validate_composer"]

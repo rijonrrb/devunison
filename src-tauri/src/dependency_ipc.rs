@@ -491,3 +491,61 @@ pub(crate) async fn dependency_resolve_npm(
         s.generation=s.generation.wrapping_add(1);Ok(s.summary())
     }).await.map_err(|_|lock_error())?
 }
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_composer(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+  let mut s=d.try_lock().map_err(|_|error())?;
+  if s.generation!=generation{return Err(error())}
+  let a=s.project.as_ref().ok_or_else(error)?;
+  let snap=deps::ComposerSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"Composer snapshot is unsupported or changed. Rescan and review custom repositories, platform overrides, aliases and lock metadata. No commands were executed."})?;
+  let c=s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="php")).ok_or_else(error)?;
+  let php=deps::PreparedProbe::prepare(c,"configured").map_err(|_|error())?;
+  let Some(file)=app.dialog().file().set_title("Select a trusted Composer PHAR").add_filter("Composer PHAR",&["phar"]).blocking_pick_file()else{return Ok(s.summary())};
+  let phar=deps::ComposerPhar::prepare(&file.into_path().map_err(|_|error())?).map_err(|_|error())?;
+  let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+  if [php.path(),phar.path()].iter().any(|p|p.to_string_lossy().to_lowercase().starts_with(&root)){return Err(error())}
+  let msg=format!("Validate bounded Composer lock and PHP platform?\n\nPHP: {}\nSHA-256: {}\nComposer PHAR: {}\nSHA-256: {}\nManifest: {}\nLock: {}\n\nRuns a copy of the selected trusted PHAR with configured PHP, plugins/scripts disabled and network disabled best-effort. No original project files or package payloads executed or changed. PHP configuration and loaded extensions must be trusted. Not an OS sandbox.",php.path().display(),php.sha256(),phar.path().display(),phar.sha256(),snap.manifest_sha256(),snap.lock_sha256());
+  if !app.dialog().message(msg).title("Approve native Composer validation").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+  std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+  s.resolution=Some(snap.run(php,phar,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}
+
+#[tauri::command]
+pub(crate) async fn dependency_validate_python(
+    app: AppHandle,
+    generation: u64,
+    path: String,
+    state: State<'_, AppState>,
+) -> Result<Summary, ApiError> {
+    if path.len() > 2048 {
+        return Err(error());
+    }
+    let d = state.dependencies.clone();
+    let scratch = state.data_dir.join("dependency-probes");
+    tauri::async_runtime::spawn_blocking(move||{
+  let mut s=d.try_lock().map_err(|_|error())?;if s.generation!=generation{return Err(error())}
+  let a=s.project.as_ref().ok_or_else(error)?;
+  let snap=deps::PythonMetadataSnapshot::prepare(a).map_err(|_|ApiError{code:"unsupported_snapshot",message:"A bounded root .venv with conventional dist-info metadata is required. Extended .pth/egg/link environments and private URL requirements need manual review. No command executed."})?;
+  let c=s.inventory.as_ref().and_then(|(_,i)|i.candidates.iter().find(|c|c.path==path&&c.tool=="python")).ok_or_else(error)?;
+  let python=deps::PreparedProbe::prepare(c,"clean").map_err(|_|error())?;
+  let pip=deps::PipEntry::prepare(&python).map_err(|_|error())?;
+  let root=a.root.trim_end_matches(['\\','/']).to_lowercase()+"\\";
+  if python.path().to_string_lossy().to_lowercase().starts_with(&root){return Err(error())}
+  let msg=format!("Check captured Python distribution metadata using trusted base Python?\n\nPython: {}\nSHA-256: {}\npip entry: {}\nSHA-256: {}\nDistributions: {}\nMetadata fingerprint: {}\n\nRuns trusted base pip with isolated Python flags on copied metadata only. Does not activate .venv, load project packages or install anything. Marker context is selected base Python, not proof of actual project interpreter. Trust the full base runtime and pip installation.",python.path().display(),python.sha256(),pip.path().display(),pip.sha256(),snap.count(),snap.sha256());
+  if !app.dialog().message(msg).title("Approve native pip metadata verification").buttons(tauri_plugin_dialog::MessageDialogButtons::YesNo).blocking_show(){return Ok(s.summary())}
+  std::fs::create_dir_all(&scratch).map_err(|_|error())?;
+  s.resolution=Some(snap.run(python,pip,&scratch));s.generation=s.generation.wrapping_add(1);Ok(s.summary())
+ }).await.map_err(|_|lock_error())?
+}

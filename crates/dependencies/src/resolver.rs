@@ -17,11 +17,17 @@ pub struct ResolutionEvidence {
     pub status: String,
     pub manager: String,
     pub runtime_sha256: String,
+    #[serde(default)]
+    pub manager_sha256: Option<String>,
     pub manager_version: Option<String>,
     pub workspace_sha256: Option<String>,
     pub workspace_count: usize,
     pub manifest_sha256: String,
     pub lock_sha256: String,
+    #[serde(default)]
+    pub metadata_sha256: Option<String>,
+    #[serde(default)]
+    pub metadata_count: usize,
     pub elapsed_ms: u64,
     pub explanation: String,
 }
@@ -501,8 +507,11 @@ impl NpmSnapshot {
             workspace_count: self.workspaces.len(),
             workspace_sha256: self.workspace_sha256.clone(),
             runtime_sha256: approved.sha256().to_owned(),
+            manager_sha256: None,
             manifest_sha256: self.manifest_sha256,
             lock_sha256: self.lock_sha256,
+            metadata_sha256: None,
+            metadata_count: 0,
             elapsed_ms: now.elapsed().as_millis() as u64,
             explanation: explanation.into(),
         }
@@ -529,6 +538,7 @@ impl NpmSnapshot {
         if !safe_dir(scratch) || !scratch.is_dir() {
             return Err("unsafe_scratch");
         }
+        crate::probe::ensure_scratch(scratch)?;
         let work = scratch.join(format!(
             "npm-{}-{}",
             std::process::id(),

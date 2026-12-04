@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-dependency-validate-python"
+description = "Enables the dependency_validate_python command without any pre-configured scope."
+commands.allow = ["dependency_validate_python"]
+
+[[permission]]
+identifier = "deny-dependency-validate-python"
+description = "Denies the dependency_validate_python command without any pre-configured scope."
+commands.deny = ["dependency_validate_python"]

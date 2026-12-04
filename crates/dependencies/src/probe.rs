@@ -166,6 +166,7 @@ impl PreparedProbe {
         if !safe_dir(scratch) || !scratch.is_dir() {
             return Err("unsafe_scratch");
         }
+        ensure_scratch(scratch)?;
         let work = scratch.join(format!(
             "probe-{}-{}",
             std::process::id(),
@@ -242,11 +243,69 @@ pub(crate) fn isolated_command(exe: &Path, work: &Path) -> Result<Command, &'sta
         .env("GOENV", "off")
         .env("GOPROXY", "off")
         .env("GOSUMDB", "off")
+        .env("NODE_DISABLE_COMPILE_CACHE", "1")
         .stdin(Stdio::null());
     Ok(cmd)
 }
+
+pub(crate) fn scratch_within(root: &Path, max_bytes: u64, max_entries: usize) -> bool {
+    if !safe_dir(root) || !root.is_dir() {
+        return false;
+    }
+    let mut todo = vec![(root.to_path_buf(), 0usize)];
+    let mut bytes = 0u64;
+    let mut entries = 0usize;
+    while let Some((dir, depth)) = todo.pop() {
+        if depth > 12 {
+            return false;
+        }
+        match fs::symlink_metadata(&dir) {
+            Ok(m) if m.is_dir() && !reparse(&m) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            _ => return false,
+        }
+        let list = match fs::read_dir(dir) {
+            Ok(v) => v,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(_) => return false,
+        };
+        for e in list {
+            let Ok(e) = e else { return false };
+            entries += 1;
+            if entries > max_entries {
+                return false;
+            }
+            let m = match fs::symlink_metadata(e.path()) {
+                Ok(v) => v,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(_) => return false,
+            };
+            if reparse(&m) {
+                return false;
+            }
+            if m.is_dir() {
+                todo.push((e.path(), depth + 1))
+            } else if m.is_file() {
+                bytes = bytes.saturating_add(m.len());
+                if bytes > max_bytes {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+    }
+    true
+}
+pub(crate) fn ensure_scratch(scratch: &Path) -> Result<(), &'static str> {
+    if !scratch_within(scratch, 256 * 1024 * 1024, 5000) {
+        return Err("scratch_retention_limit");
+    }
+    Ok(())
+}
+
 pub(crate) fn run_bounded(
-    mut cmd: Command,
+    cmd: Command,
     work: &Path,
     timeout: Duration,
 ) -> Result<(String, String), &'static str> {
@@ -259,67 +318,28 @@ pub(crate) fn run_bounded(
             .open(p)
             .map_err(|_| "scratch_failed")
     };
-    cmd.stdout(Stdio::from(output(&stdout)?))
-        .stderr(Stdio::from(output(&stderr)?));
     #[cfg(windows)]
     {
-        use std::os::windows::process::CommandExt;
-        cmd.creation_flags(0x08000000);
+        let o = output(&stdout)?;
+        let e = output(&stderr)?;
+        crate::contained_process::run(&cmd, work, &o, &e, timeout)?;
     }
-    let mut child = cmd.spawn().map_err(|_| "spawn_failed")?;
-    #[cfg(windows)]
-    let _job = match job::attach(&child) {
-        Ok(j) => j,
-        Err(()) => {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err("job_unavailable");
-        }
-    };
-    let start = Instant::now();
-    loop {
-        if start.elapsed() > timeout
-            || [&stdout, &stderr]
-                .iter()
-                .any(|p| fs::metadata(p).map_or(true, |m| m.len() > 65536))
-        {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err("timeout_or_output_limit");
-        }
-        match child.try_wait() {
-            Ok(Some(s)) => {
-                if !s.success() {
-                    return Err("nonzero_exit");
-                }
-                break;
-            }
-            Ok(None) => std::thread::sleep(Duration::from_millis(25)),
-            Err(_) => {
-                let _ = child.kill();
-                let _ = child.wait();
-                return Err("wait_failed");
-            }
-        }
+    #[cfg(not(windows))]
+    {
+        let _ = (cmd, work, timeout, output);
+        return Err("unsupported_platform");
     }
     #[cfg(windows)]
-    drop(_job);
-    let read = |p: &Path| -> Result<String, &'static str> {
-        let mut bytes = Vec::new();
-        File::open(p)
-            .map_err(|_| "output_failed")?
-            .take(65537)
-            .read_to_end(&mut bytes)
-            .map_err(|_| "output_failed")?;
-        if bytes.len() > 65536 {
-            return Err("output_limit");
-        }
-        String::from_utf8(bytes).map_err(|_| "output_encoding")
-    };
-    let o = read(&stdout)?;
-    let err = read(&stderr)?;
-    Ok((o, err))
+    {
+        let read = |p: &Path| -> Result<String, &'static str> {
+            let root = fs::canonicalize(work).map_err(|_| "output_failed")?;
+            let bytes = crate::fs::bounded_read(&root, p, 65536)?;
+            String::from_utf8(bytes).map_err(|_| "output_encoding")
+        };
+        Ok((read(&stdout)?, read(&stderr)?))
+    }
 }
+
 fn version(s: &str) -> Option<String> {
     let s = s.trim().trim_start_matches('v');
     if s.len() > 80
@@ -370,47 +390,6 @@ fn parse(tool: &str, stdout: &str, stderr: &str) -> Option<ProbeOutput> {
         _ => return None,
     };
     Some((version(s)?, vec![], std::collections::BTreeMap::new()))
-}
-#[cfg(windows)]
-mod job {
-    use std::os::windows::io::AsRawHandle;
-    use windows_sys::Win32::{
-        Foundation::{CloseHandle, HANDLE},
-        System::JobObjects::*,
-    };
-    pub(super) struct Job(HANDLE);
-    impl Drop for Job {
-        fn drop(&mut self) {
-            unsafe { CloseHandle(self.0) };
-        }
-    }
-    pub(super) fn attach(child: &std::process::Child) -> Result<Job, ()> {
-        // Job limits mitigate runaway approved diagnostics, not a security sandbox.
-        let h = unsafe { CreateJobObjectW(std::ptr::null(), std::ptr::null()) };
-        if h.is_null() {
-            return Err(());
-        }
-        let j = Job(h);
-        let mut info: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = unsafe { std::mem::zeroed() };
-        info.BasicLimitInformation.LimitFlags =
-            JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE | JOB_OBJECT_LIMIT_ACTIVE_PROCESS;
-        info.BasicLimitInformation.ActiveProcessLimit = 1;
-        if unsafe {
-            SetInformationJobObject(
-                h,
-                JobObjectExtendedLimitInformation,
-                (&info as *const JOBOBJECT_EXTENDED_LIMIT_INFORMATION).cast(),
-                std::mem::size_of_val(&info) as u32,
-            )
-        } == 0
-        {
-            return Err(());
-        }
-        if unsafe { AssignProcessToJobObject(h, child.as_raw_handle()) } == 0 {
-            return Err(());
-        }
-        Ok(j)
-    }
 }
 #[cfg(test)]
 mod tests {

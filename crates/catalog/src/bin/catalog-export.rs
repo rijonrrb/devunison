@@ -14,6 +14,7 @@ fn main() -> Result<()> {
     )
     .map_err(|_| Error::Cache)?;
     let live = args.iter().any(|x| x == "--live");
+    let scheduled = args.iter().any(|x| x == "--daily");
     let mut results = Vec::new();
     // Each provider uses an independent local SQLite connection; no shared network lock.
     let mut views = Vec::new();
@@ -26,7 +27,11 @@ fn main() -> Result<()> {
                     let path = root.join("catalog-cache.sqlite3");
                     scope.spawn(move || -> Result<View> {
                         let mut cache = Cache::open(&path)?;
-                        if live {
+                        if scheduled
+                            && observations::Daily::open(&path)?.claim_provider(p, now())?
+                        {
+                            cache.refresh(p, now(), false, &Http::with_cache(&path)?)
+                        } else if live && !scheduled {
                             cache.refresh(p, now(), true, &Http::with_cache(&path)?)
                         } else {
                             cache.read(p, now())
@@ -45,7 +50,13 @@ fn main() -> Result<()> {
         println!("{}", summary);
         results.push(v);
     }
-    let data = serde_json::json!({"schema_version":1,"catalog_revision":catalog.revision,"providers":results});
+    let path = root.join("catalog-cache.sqlite3");
+    let daily = observations::Daily::open(&path)?;
+    if live || scheduled {
+        daily.refresh_supplemental(false)?
+    }
+    let observations = daily.observations(&path, now())?.observations;
+    let data = serde_json::json!({"schema_version":1,"catalog_revision":catalog.revision,"providers":results,"observations":observations});
     std::fs::write(
         root.join("releases-v1.json"),
         serde_json::to_vec_pretty(&data).map_err(|_| Error::Invalid)?,

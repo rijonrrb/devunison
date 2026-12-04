@@ -8,6 +8,9 @@ fn main() {
             "catalog_list",
             "catalog_versions",
             "catalog_asset_size",
+            "catalog_observations",
+            "catalog_set_daily",
+            "catalog_refresh_observation",
             "hardware_scan",
             "compatibility_assess",
             "release_asset_check",
@@ -22,6 +25,8 @@ fn main() {
             "dependency_smoke_fixture",
             "dependency_probe_candidate",
             "dependency_resolve_npm",
+            "dependency_validate_composer",
+            "dependency_validate_python",
         ]),
     ))
     .expect("Tauri build configuration");

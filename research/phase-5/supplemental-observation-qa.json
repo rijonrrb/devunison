@@ -1,0 +1,580 @@
+{
+    "observations":  [
+                         {
+                             "entry":  "javascript",
+                             "source":  "https://tc39.es/ecma262/",
+                             "scope":  "ECMAScript standard; JavaScript has no single runtime release.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "python",
+                             "source":  "https://www.python.org/api/v2/downloads/release/?limit=1000",
+                             "scope":  "Python language version via CPython runtime; not every implementation.",
+                             "confidence":  "related_release",
+                             "version":  "3.15.2",
+                             "fetched_at":  1796323726,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "java",
+                             "source":  "https://api.adoptium.net/v3/info/available_releases",
+                             "scope":  "Temurin JDK release, not the Java language standard.",
+                             "confidence":  "related_release",
+                             "version":  "27.0.1+100000004",
+                             "fetched_at":  1796323718,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "csharp",
+                             "source":  "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",
+                             "scope":  "Related .NET SDK release; C# language version is separate.",
+                             "confidence":  "related_release",
+                             "version":  "11.0.100",
+                             "fetched_at":  1796323261,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "php",
+                             "source":  "https://www.php.net/releases/index.php?json\u0026max=5",
+                             "scope":  "PHP implementation release.",
+                             "confidence":  "related_release",
+                             "version":  "8.6.0",
+                             "fetched_at":  1796323726,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "c",
+                             "source":  "https://www.iso.org/standard/82075.html",
+                             "scope":  "ISO C standard; compiler versions are separate.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "cpp",
+                             "source":  "https://isocpp.org/std/the-standard",
+                             "scope":  "ISO C++ standard; compiler versions are separate.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "rust",
+                             "source":  "https://static.rust-lang.org/dist/channel-rust-stable.toml",
+                             "scope":  "Rust toolchain release.",
+                             "confidence":  "related_release",
+                             "version":  "1.100.1",
+                             "fetched_at":  1796323726,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "go",
+                             "source":  "https://go.dev/dl/?mode=json\u0026include=all",
+                             "scope":  "Go toolchain release.",
+                             "confidence":  "related_release",
+                             "version":  "go1.27.4",
+                             "fetched_at":  1796323718,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "dart",
+                             "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+                             "scope":  "Dart stable SDK release.",
+                             "confidence":  "official_metadata",
+                             "version":  "3.14.2",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "swift",
+                             "source":  "https://formulae.brew.sh/api/formula/swift.json",
+                             "scope":  "Homebrew-packaged Swift release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "6.4.3",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "ruby",
+                             "source":  "https://formulae.brew.sh/api/formula/ruby.json",
+                             "scope":  "Homebrew-packaged Ruby runtime release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "4.0.10",
+                             "fetched_at":  1796373148,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "lua",
+                             "source":  "https://formulae.brew.sh/api/formula/lua.json",
+                             "scope":  "Homebrew-packaged Lua runtime release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "5.5.1",
+                             "fetched_at":  1796373145,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "r",
+                             "source":  "https://formulae.brew.sh/api/formula/r.json",
+                             "scope":  "Homebrew-packaged R runtime release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "4.6.2",
+                             "fetched_at":  1796373148,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "scala",
+                             "source":  "https://formulae.brew.sh/api/formula/scala.json",
+                             "scope":  "Homebrew-packaged Scala release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "3.10.1",
+                             "fetched_at":  1796373148,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "zig",
+                             "source":  "https://ziglang.org/download/index.json",
+                             "scope":  "Zig stable release index; no asset lookup here.",
+                             "confidence":  "official_metadata",
+                             "version":  "0.17.1",
+                             "fetched_at":  1796373150,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "perl",
+                             "source":  "https://formulae.brew.sh/api/formula/perl.json",
+                             "scope":  "Homebrew-packaged Perl release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "5.44.0",
+                             "fetched_at":  1796373146,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "jetpack-compose",
+                             "source":  "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/maven-metadata.xml",
+                             "scope":  "Compose UI artifact stable numeric version; not entire Compose BOM.",
+                             "confidence":  "official_metadata",
+                             "version":  "1.13.1",
+                             "fetched_at":  1796373141,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "flutter",
+                             "source":  "https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json",
+                             "scope":  "Flutter SDK release.",
+                             "confidence":  "related_release",
+                             "version":  "3.50.1",
+                             "fetched_at":  1796323261,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "swiftui",
+                             "source":  "https://developer.apple.com/documentation/swiftui",
+                             "scope":  "Apple SDK framework; no independent release series. Xcode and target OS determine availability.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "qt",
+                             "source":  "https://formulae.brew.sh/api/formula/qt.json",
+                             "scope":  "Homebrew-packaged Qt release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "6.12.1",
+                             "fetched_at":  1796373147,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "mojolicious",
+                             "source":  "https://fastapi.metacpan.org/v1/release/Mojolicious",
+                             "scope":  "MetaCPAN published distribution version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "9.54",
+                             "fetched_at":  1796373143,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "unity",
+                             "source":  "https://formulae.brew.sh/api/cask/unity.json",
+                             "scope":  "Homebrew Unity Editor cask version, not Unity Hub or a vendor installer.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "6000.6.12f1",
+                             "fetched_at":  1796373144,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "unreal-engine",
+                             "source":  "https://dev.epicgames.com/documentation/en-us/unreal-engine/whats-new",
+                             "scope":  "Vendor release notes; licensed distribution and no reviewed machine-readable feed.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "love",
+                             "source":  "https://formulae.brew.sh/api/cask/love.json",
+                             "scope":  "Homebrew L├ûVE cask version; not a Windows installer.",
+                             "confidence":  "third_party_metadata",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "unavailable",
+                             "error":  "Invalid catalog or provider response"
+                         },
+                         {
+                             "entry":  "cargo",
+                             "source":  "https://static.rust-lang.org/dist/channel-rust-stable.toml",
+                             "scope":  "Bundled toolchain context; Cargo version may differ.",
+                             "confidence":  "related_release",
+                             "version":  "1.100.1",
+                             "fetched_at":  1796323726,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "go-modules",
+                             "source":  "https://go.dev/dl/?mode=json\u0026include=all",
+                             "scope":  "Bundled Go module management, not independent release.",
+                             "confidence":  "related_release",
+                             "version":  "go1.27.4",
+                             "fetched_at":  1796323718,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "swift-package-manager",
+                             "source":  "https://formulae.brew.sh/api/formula/swift.json",
+                             "scope":  "Related Swift distribution version, not an independent SwiftPM release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "6.4.3",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "dart-pub",
+                             "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+                             "scope":  "Related Dart SDK version; pub is bundled.",
+                             "confidence":  "official_metadata",
+                             "version":  "3.14.2",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "luarocks",
+                             "source":  "https://formulae.brew.sh/api/formula/luarocks.json",
+                             "scope":  "Homebrew-packaged LuaRocks version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "3.13.0",
+                             "fetched_at":  1796373145,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "mix",
+                             "source":  "https://api.github.com/repos/elixir-lang/elixir/releases?per_page=100",
+                             "scope":  "Elixir distribution version; Mix is bundled.",
+                             "confidence":  "related_release",
+                             "version":  "1.20.5",
+                             "fetched_at":  1796323369,
+                             "status":  "stale",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "cpanm",
+                             "source":  "https://fastapi.metacpan.org/v1/release/App-cpanminus",
+                             "scope":  "MetaCPAN published distribution version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "1.7049",
+                             "fetched_at":  1796373143,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "zig-build",
+                             "source":  "https://ziglang.org/download/index.json",
+                             "scope":  "Related Zig release; build is bundled.",
+                             "confidence":  "official_metadata",
+                             "version":  "0.17.1",
+                             "fetched_at":  1796373150,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "android-sdk",
+                             "source":  "https://developer.android.com/tools/sdkmanager",
+                             "scope":  "SDK consists of independently versioned packages; use sdkmanager, not one invented SDK version.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "xcode",
+                             "source":  "https://itunes.apple.com/lookup?id=497799835\u0026country=us",
+                             "scope":  "Apple US Mac App Store Xcode release; macOS only, not all historical builds.",
+                             "confidence":  "official_metadata",
+                             "version":  "27.2",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "dart-sdk",
+                             "source":  "https://storage.googleapis.com/dart-archive/channels/stable/release/latest/VERSION",
+                             "scope":  "Dart stable SDK release.",
+                             "confidence":  "official_metadata",
+                             "version":  "3.14.2",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "ruby-runtime",
+                             "source":  "https://formulae.brew.sh/api/formula/ruby.json",
+                             "scope":  "Homebrew-packaged Ruby runtime release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "4.0.10",
+                             "fetched_at":  1796373148,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "mysql",
+                             "source":  "https://formulae.brew.sh/api/formula/mysql.json",
+                             "scope":  "Homebrew default MySQL formula; not all LTS/innovation tracks.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "26.10.0.1",
+                             "fetched_at":  1796373146,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "sql-server",
+                             "source":  "https://endoflife.date/api/v1/products/mssqlserver/",
+                             "scope":  "Community SQL Server lifecycle release observation.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "17.0.5065.9",
+                             "fetched_at":  1796373142,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "docker",
+                             "source":  "https://formulae.brew.sh/api/cask/docker-desktop.json",
+                             "scope":  "Docker Desktop package version; Docker Engine has a different release series.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "4.101.0",
+                             "fetched_at":  1796373143,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "neon",
+                             "source":  "https://neon.com/docs/changelog",
+                             "scope":  "Hosted service changelog; no single global database/server version.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "supabase",
+                             "source":  "https://supabase.com/changelog",
+                             "scope":  "Hosted service and independently versioned components; no single global release.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "html",
+                             "source":  "https://html.spec.whatwg.org/",
+                             "scope":  "WHATWG living standard; not a standalone versioned runtime.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "css",
+                             "source":  "https://www.w3.org/TR/CSS/",
+                             "scope":  "CSS modules and snapshots; no single installable release.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "sql",
+                             "source":  "https://www.iso.org/standard/76583.html",
+                             "scope":  "SQL language standard; database implementations differ.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "bash",
+                             "source":  "https://formulae.brew.sh/api/formula/bash.json",
+                             "scope":  "Homebrew-packaged Bash release.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "5.3.20",
+                             "fetched_at":  1796373144,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "podman",
+                             "source":  "https://formulae.brew.sh/api/formula/podman.json",
+                             "scope":  "Community fallback: packaged Podman version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "6.2.1",
+                             "fetched_at":  1796373147,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "rubygems",
+                             "source":  "https://rubygems.org/api/v1/gems/rubygems-update.json",
+                             "scope":  "RubyGems registry version of the RubyGems updater package.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "4.1.1",
+                             "fetched_at":  1796373149,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "erlang-otp",
+                             "source":  "https://formulae.brew.sh/api/formula/erlang.json",
+                             "scope":  "Community fallback: packaged Erlang/OTP version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "29.1.3",
+                             "fetched_at":  1796373144,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "conda",
+                             "source":  "https://docs.conda.io/projects/conda/en/latest/release-notes.html",
+                             "scope":  "Conda release notes; Miniconda distribution version is not equivalent.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "sqlite",
+                             "source":  "https://formulae.brew.sh/api/formula/sqlite.json",
+                             "scope":  "Community fallback: packaged SQLite version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "3.54.1",
+                             "fetched_at":  1796373148,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "mariadb",
+                             "source":  "https://formulae.brew.sh/api/formula/mariadb.json",
+                             "scope":  "Community fallback: packaged MariaDB version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "13.1.2",
+                             "fetched_at":  1796373146,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "mongodb",
+                             "source":  "https://endoflife.date/api/v1/products/mongodb/",
+                             "scope":  "Community fallback: MongoDB lifecycle versions.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "9.0.8",
+                             "fetched_at":  1796373142,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "sdkman",
+                             "source":  "https://sdkman.io/",
+                             "scope":  "SDKMAN official site; no reviewed alternative machine-readable release feed.",
+                             "confidence":  "reference_only",
+                             "version":  null,
+                             "fetched_at":  null,
+                             "status":  "not_applicable",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "apache",
+                             "source":  "https://formulae.brew.sh/api/formula/httpd.json",
+                             "scope":  "Community fallback: packaged Apache HTTP Server version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "2.4.71",
+                             "fetched_at":  1796373145,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "postgresql",
+                             "source":  "https://formulae.brew.sh/api/formula/postgresql@18.json",
+                             "scope":  "Community fallback: PostgreSQL 18 formula only; not global latest major.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "18.7",
+                             "fetched_at":  1796373147,
+                             "status":  "fresh",
+                             "error":  null
+                         },
+                         {
+                             "entry":  "nginx",
+                             "source":  "https://formulae.brew.sh/api/formula/nginx.json",
+                             "scope":  "Community fallback: packaged Nginx version.",
+                             "confidence":  "third_party_metadata",
+                             "version":  "1.31.10",
+                             "fetched_at":  1796373146,
+                             "status":  "fresh",
+                             "error":  null
+                         }
+                     ],
+    "daily":  {
+                  "enabled":  false,
+                  "sources":  139,
+                  "attempted_today":  29,
+                  "last_attempt":  1796373150
+              }
+}

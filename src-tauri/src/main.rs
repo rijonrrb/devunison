@@ -91,6 +91,8 @@ struct SmokeResult {
     catalog_rendered: bool,
     catalog_offline: bool,
     invalid_provider_denied: bool,
+    supplemental_catalog_loaded: bool,
+    invalid_observation_denied: bool,
     hardware_loaded: bool,
     compatibility_rendered: bool,
     invalid_profile_denied: bool,
@@ -127,6 +129,8 @@ fn report_smoke(
         && result.catalog_rendered
         && result.catalog_offline
         && result.invalid_provider_denied
+        && result.supplemental_catalog_loaded
+        && result.invalid_observation_denied
         && result.hardware_loaded
         && result.compatibility_rendered
         && result.invalid_profile_denied
@@ -399,6 +403,98 @@ async fn release_asset_check(
     .map_err(|_| lock_error())?
 }
 
+#[tauri::command]
+async fn catalog_observations(
+    state: State<'_, AppState>,
+) -> Result<devunison_catalog::observations::ObservationSet, ApiError> {
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    tauri::async_runtime::spawn_blocking(move || {
+        devunison_catalog::observations::Daily::open(&path)
+            .and_then(|d| d.observations(&path, devunison_catalog::now()))
+            .map_err(catalog_error)
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+#[tauri::command]
+async fn catalog_set_daily(
+    enabled: bool,
+    state: State<'_, AppState>,
+) -> Result<devunison_catalog::observations::DailyStatus, ApiError> {
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    tauri::async_runtime::spawn_blocking(move || {
+        let d = devunison_catalog::observations::Daily::open(&path).map_err(catalog_error)?;
+        d.set_enabled(enabled).map_err(catalog_error)?;
+        d.status(devunison_catalog::now()).map_err(catalog_error)
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+
+#[tauri::command]
+async fn catalog_refresh_observation(
+    entry: String,
+    state: State<'_, AppState>,
+) -> Result<devunison_catalog::observations::ObservationSet, ApiError> {
+    if entry.len() > 64 {
+        return Err(catalog_error(devunison_catalog::Error::Invalid));
+    }
+    let path = state.data_dir.join("catalog-cache.sqlite3");
+    let locks = state.catalog_locks.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let d = devunison_catalog::observations::Daily::open(&path).map_err(catalog_error)?;
+        if let Some(p) = d.related_provider(&entry).map_err(catalog_error)? {
+            let i = devunison_catalog::Provider::ALL
+                .iter()
+                .position(|v| *v == p)
+                .ok_or_else(lock_error)?;
+            let _guard = locks[i].lock().map_err(|_| lock_error())?;
+            let mut c = devunison_catalog::Cache::open(&path).map_err(catalog_error)?;
+            let h = devunison_catalog::Http::with_cache(&path).map_err(catalog_error)?;
+            c.refresh(p, devunison_catalog::now(), false, &h)
+                .map_err(catalog_error)?;
+        } else {
+            d.refresh_entry(&entry).map_err(catalog_error)?;
+        }
+        d.observations(&path, devunison_catalog::now())
+            .map_err(catalog_error)
+    })
+    .await
+    .map_err(|_| lock_error())?
+}
+fn start_catalog_daily(
+    path: PathBuf,
+    locks: std::sync::Arc<[Mutex<()>; devunison_catalog::Provider::ALL.len()]>,
+) {
+    // Process-local worker. No scheduled task, Windows startup change, or privilege elevation.
+    std::thread::spawn(move || loop {
+        if let Ok(daily) = devunison_catalog::observations::Daily::open(&path) {
+            if daily.enabled().unwrap_or(false) {
+                let _ = daily.refresh_supplemental(true);
+                for (index, p) in devunison_catalog::Provider::ALL.iter().copied().enumerate() {
+                    if !daily.enabled().unwrap_or(false) {
+                        break;
+                    }
+                    let Ok(_guard) = locks[index].try_lock() else {
+                        continue;
+                    };
+                    let t = devunison_catalog::now();
+                    if !daily.claim_provider(p, t).unwrap_or(false) {
+                        continue;
+                    }
+                    if let (Ok(mut c), Ok(h)) = (
+                        devunison_catalog::Cache::open(&path),
+                        devunison_catalog::Http::with_cache(&path),
+                    ) {
+                        let _ = c.refresh(p, t, false, &h);
+                    }
+                }
+            }
+        }
+        std::thread::sleep(std::time::Duration::from_secs(60));
+    });
+}
+
 fn main() {
     let smoke = cfg!(debug_assertions) && std::env::args_os().any(|a| a == "--smoke-test");
     tauri::Builder::default()
@@ -422,6 +518,13 @@ fn main() {
             std::fs::create_dir_all(&data_dir)?;
             let store = Store::open(&data_dir.join("devunison.sqlite3"))?;
             store.record_start()?;
+            let catalog_locks = std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(())));
+            if !smoke {
+                start_catalog_daily(
+                    data_dir.join("catalog-cache.sqlite3"),
+                    catalog_locks.clone(),
+                );
+            }
             app.manage(AppState {
                 store: Mutex::new(store),
                 platform: Box::new(Host),
@@ -430,7 +533,7 @@ fn main() {
                 dependencies: std::sync::Arc::new(Mutex::new(
                     dependency_ipc::DependencyState::default(),
                 )),
-                catalog_locks: std::sync::Arc::new(std::array::from_fn(|_| Mutex::new(()))),
+                catalog_locks,
                 hardware_cache: std::sync::Arc::new(Mutex::new(None)),
             });
             Ok(())
@@ -443,6 +546,9 @@ fn main() {
             catalog_list,
             catalog_versions,
             catalog_asset_size,
+            catalog_observations,
+            catalog_set_daily,
+            catalog_refresh_observation,
             hardware_scan,
             compatibility_assess,
             release_asset_check,
@@ -456,6 +562,8 @@ fn main() {
             dependency_ipc::dependency_preset,
             dependency_ipc::dependency_probe_candidate,
             dependency_ipc::dependency_resolve_npm,
+            dependency_ipc::dependency_validate_composer,
+            dependency_ipc::dependency_validate_python,
             dependency_ipc::dependency_smoke_fixture
         ])
         .run(tauri::generate_context!())
