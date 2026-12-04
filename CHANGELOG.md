@@ -20,3 +20,5 @@
 - Phase 5 UX and catalog: beginner setup overview, advanced details, fixed declared build/dev/start/test and Laravel serve hints, separate framework release selection and requirements, hidden roadmap-only menus, 110 configured sources with bounded registry history and rate-limit coordination, official asset HEAD size lookup, website contract update, Windows CI launcher fixes.
 
 - Phase 5: bounded native Composer lock/platform verification and native pip distribution metadata verification with explicit native approval; creation-time Windows job containment, allowlisted stdio inheritance, scratch admission/observation limits; catalog retry evidence.
+
+- Add daily SQLite metadata discovery, supplemental source mapping, confidence and freshness labels, desktop opt-in worker, website daily export, offline and duplicate-check handling.

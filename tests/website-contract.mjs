@@ -19,3 +19,9 @@ for(const p of versions.providers){
  }
 }
 console.log("Website export contract passed:",seed.entries.length,"entries,",versions.providers.length,"providers");
+
+assert.ok(Array.isArray(versions.observations));
+const mapped = new Set(versions.observations.map(o=>o.entry));
+assert.equal(mapped.size,versions.observations.length);
+for(const e of seed.entries.filter(e=>!e.provider))assert.ok(mapped.has(e.id),e.id);
+for(const o of versions.observations){assert.ok(seed.entries.some(e=>e.id===o.entry));assert.ok(["official_metadata","third_party_metadata","related_release","reference_only"].includes(o.confidence));assert.ok(o.source.startsWith("https://"));assert.equal("assets" in o,false);assert.equal("download_url" in o,false);}

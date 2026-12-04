@@ -37,6 +37,23 @@ type View = {
   snapshot: { source: string; fetched_at: number; releases: Release[] } | null;
   retry_at: number | null;
 };
+type Observation = {
+  entry: string;
+  source: string;
+  scope: string;
+  confidence: string;
+  version: string | null;
+  fetched_at: number | null;
+  status: string;
+  error: string | null;
+};
+type DailyStatus = {
+  enabled: boolean;
+  sources: number;
+  attempted_today: number;
+  last_attempt: number | null;
+};
+type ObservationSet = { observations: Observation[]; daily: DailyStatus };
 const label = (x: string) => x.replaceAll("_", " ");
 const date = (x: number) => new Date(x * 1000).toLocaleString();
 export default function TechnologyCatalog() {
@@ -56,6 +73,52 @@ export default function TechnologyCatalog() {
     [offline, setOffline] = useState(false),
     [assetSizes, setAssetSizes] = useState<Record<string, number | null>>({}),
     [checkingSize, setCheckingSize] = useState<string | null>(null);
+  const [observationBusy, setObservationBusy] = useState(false);
+  async function refreshObservation(entry: string) {
+    setObservationBusy(true);
+    setDailyError("");
+    try {
+      setObservations(
+        await invoke<ObservationSet>("catalog_refresh_observation", { entry }),
+      );
+    } catch {
+      setDailyError("Source check unavailable.");
+    } finally {
+      setObservationBusy(false);
+    }
+  }
+  const [observations, setObservations] = useState<ObservationSet | null>(null);
+  const [dailyError, setDailyError] = useState("");
+  const [dailyBusy, setDailyBusy] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const read = () =>
+      invoke<ObservationSet>("catalog_observations")
+        .then((v) => {
+          if (active) setObservations(v);
+        })
+        .catch(() => {
+          if (active) setDailyError("Metadata cache unavailable.");
+        });
+    void read();
+    const timer = setInterval(() => void read(), 15000);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
+  }, []);
+  async function setDaily(enabled: boolean) {
+    setDailyBusy(true);
+    setDailyError("");
+    try {
+      await invoke<DailyStatus>("catalog_set_daily", { enabled });
+      setObservations(await invoke<ObservationSet>("catalog_observations"));
+    } catch {
+      setDailyError("Could not change daily refresh setting.");
+    } finally {
+      setDailyBusy(false);
+    }
+  }
   useEffect(() => {
     let active = true;
     invoke<Catalog>("catalog_list")
@@ -85,6 +148,9 @@ export default function TechnologyCatalog() {
     [catalog, kind, lang, q],
   );
   const entry = catalog?.entries.find((e) => e.id === selected);
+  const observation = observations?.observations.find(
+    (o) => o.entry === entry?.id,
+  );
   const provider = entry?.provider;
   const view = provider ? views[provider] : undefined;
   const metadataOnly = provider?.startsWith("meta_") ?? false;
@@ -167,6 +233,31 @@ export default function TechnologyCatalog() {
           Find official releases, requirements and download references.
           Automatic installation is not available yet.
         </p>
+        {observations && (
+          <div className="catalog-status">
+            <label>
+              <input
+                type="checkbox"
+                checked={observations.daily.enabled}
+                disabled={dailyBusy}
+                onChange={(e) => void setDaily(e.target.checked)}
+              />{" "}
+              Daily automatic metadata refresh
+            </label>
+            <small>
+              {observations.daily.attempted_today}/{observations.daily.sources}{" "}
+              source checks scheduled or attempted in the last 24 hours. Opt in
+              to network refresh while DevUnison is open. Missed checks resume
+              on next launch. Disable for offline use. No installations.
+            </small>
+            {observations.daily.last_attempt && (
+              <small>
+                Last attempt: {date(observations.daily.last_attempt)}
+              </small>
+            )}
+          </div>
+        )}
+        {dailyError && <p role="alert">{dailyError}</p>}
         <div className="catalog-filters">
           <input
             aria-label="Search technologies"
@@ -232,7 +323,14 @@ export default function TechnologyCatalog() {
                 </small>
               </span>
               <span className="tag">
-                {e.provider ? "Version lookup" : "Reference only"}
+                {e.provider
+                  ? "Version lookup"
+                  : observations?.observations.some(
+                        (o) =>
+                          o.entry === e.id && o.confidence !== "reference_only",
+                      )
+                    ? "Source observation"
+                    : "Reference only"}
               </span>
             </button>
           ))}
@@ -262,9 +360,59 @@ export default function TechnologyCatalog() {
                 ? metadataOnly
                   ? "Look up published package or project releases. These are not standalone verified installers."
                   : "Look up official releases and download references."
-                : "Reference information only — no verified version source connected yet."}
+                : observation && observation.confidence !== "reference_only"
+                  ? "View independently sourced or related version metadata below."
+                  : "Reference information only; no independent version feed."}
             </p>
             {entry.docs && <p className="catalog-url">{entry.docs}</p>}
+
+            {observation && (
+              <div className="catalog-status">
+                <strong>
+                  {observation.confidence === "third_party_metadata"
+                    ? "Third-party observation (not vendor-verified)"
+                    : observation.confidence === "related_release"
+                      ? "Related technology release"
+                      : observation.confidence === "official_metadata"
+                        ? "Official version metadata"
+                        : "Reference information"}
+                </strong>
+                <p>{observation.scope}</p>
+                {observation.version && (
+                  <div>
+                    <small>Reported version</small>{" "}
+                    <strong>{observation.version}</strong>
+                  </div>
+                )}
+                <small>
+                  Status: {label(observation.status)}
+                  {observation.fetched_at
+                    ? " · Checked " + date(observation.fetched_at)
+                    : ""}
+                </small>
+                <p className="catalog-url">Source: {observation.source}</p>
+                {observation.error && <p>{observation.error}</p>}
+                {observation.confidence !== "reference_only" && (
+                  <>
+                    <small>
+                      Informational only; this record never authorizes downloads
+                      or installation. A failed refresh preserves the last
+                      successful observation.
+                    </small>
+                    <button
+                      className="secondary"
+                      disabled={observationBusy || offline}
+                      onClick={() => void refreshObservation(observation.entry)}
+                    >
+                      {observationBusy
+                        ? "Checking…"
+                        : "Check source (daily limit)"}
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+
             {view?.snapshot?.source.includes("/tags?") && (
               <p className="muted">
                 Repository tag window only. Tags do not establish release
@@ -305,7 +453,7 @@ export default function TechnologyCatalog() {
                       checked={offline}
                       onChange={(e) => setOffline(e.target.checked)}
                     />{" "}
-                    Offline only
+                    Offline for selected official lookup
                   </label>
                   <button
                     className="secondary"

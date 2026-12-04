@@ -10,6 +10,7 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 mod http_cache;
+pub mod observations;
 pub mod providers;
 mod registry;
 pub const MAX_BODY: usize = 24 * 1024 * 1024;

@@ -171,7 +171,9 @@ function App() {
         document.querySelector('[data-smoke="dashboard"]') !== null;
       let catalog_loaded = false,
         catalog_offline = false,
-        invalid_provider_denied = false;
+        invalid_provider_denied = false,
+        supplemental_catalog_loaded = false,
+        invalid_observation_denied = false;
       try {
         const c = await invoke<{ entries: unknown[]; schema_version: number }>(
           "catalog_list",
@@ -182,6 +184,18 @@ function App() {
           { provider: "node", refresh: false, offline: true },
         );
         catalog_offline = v.status === "empty" && v.snapshot === null;
+        const o = await invoke<{
+          observations: { entry: string; confidence: string }[];
+          daily: { enabled: boolean; sources: number };
+        }>("catalog_observations");
+        supplemental_catalog_loaded =
+          o.observations.length === 57 &&
+          o.daily.sources >= 139 &&
+          !o.daily.enabled &&
+          o.observations.some(
+            (x) =>
+              x.entry === "ruby" && x.confidence === "third_party_metadata",
+          );
       } catch {}
       try {
         await invoke("catalog_versions", {
@@ -191,6 +205,13 @@ function App() {
         });
       } catch {
         invalid_provider_denied = true;
+      }
+      try {
+        await invoke("catalog_refresh_observation", {
+          entry: "https://evil.invalid",
+        });
+      } catch {
+        invalid_observation_denied = true;
       }
       setPage("Technology catalog");
       let catalog_rendered = false;
@@ -390,6 +411,8 @@ function App() {
           catalog_rendered,
           catalog_offline,
           invalid_provider_denied,
+          supplemental_catalog_loaded,
+          invalid_observation_denied,
           hardware_loaded,
           compatibility_rendered,
           invalid_profile_denied,

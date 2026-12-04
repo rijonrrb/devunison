@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-catalog-set-daily"
+description = "Enables the catalog_set_daily command without any pre-configured scope."
+commands.allow = ["catalog_set_daily"]
+
+[[permission]]
+identifier = "deny-catalog-set-daily"
+description = "Denies the catalog_set_daily command without any pre-configured scope."
+commands.deny = ["catalog_set_daily"]
