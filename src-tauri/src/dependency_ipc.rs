@@ -20,6 +20,7 @@ pub(crate) struct DependencyState {
 pub(crate) struct Summary {
     generation: u64,
     root: Option<String>,
+    root_files: Vec<String>,
     frameworks: Vec<String>,
     inventory_ready: bool,
     native_architecture: Option<String>,
@@ -32,6 +33,8 @@ pub(crate) struct Summary {
     resolution: Option<deps::ResolutionEvidence>,
     files: usize,
     installed: usize,
+    lock_installed: usize,
+    lock_installed_partial: bool,
     requirements: usize,
     locked: usize,
     edges: usize,
@@ -53,6 +56,15 @@ impl DependencyState {
         Summary {
             generation: self.generation,
             root: a.map(|x| x.root.clone()),
+            root_files: a
+                .map(|x| {
+                    x.files
+                        .iter()
+                        .filter(|f| !f.path.contains('/') && f.status == "parsed")
+                        .map(|f| f.path.clone())
+                        .collect()
+                })
+                .unwrap_or_default(),
             frameworks: a.map(|x| x.frameworks.clone()).unwrap_or_default(),
             inventory_ready: i.is_some(),
             native_architecture: i.and_then(|x| x.native_architecture.clone()),
@@ -65,6 +77,8 @@ impl DependencyState {
             resolution: self.resolution.clone(),
             files: a.map_or(0, |x| x.files.len()),
             installed: a.map_or(0, |x| x.installed.len()),
+            lock_installed: a.map_or(0, |x| x.lock_installed.len()),
+            lock_installed_partial: a.is_some_and(|x| x.lock_installed_partial),
             requirements: a.map_or(0, |x| x.requirements.len()),
             locked: a.map_or(0, |x| x.locked.len()),
             edges: a.map_or(0, |x| x.edges.len()),
@@ -83,6 +97,7 @@ impl DependencyState {
             .is_none_or(|(t, _)| t.elapsed() > Duration::from_secs(if refresh { 5 } else { 60 }));
         if stale {
             self.inventory = Some((Instant::now(), deps::discover()));
+            self.resolution = None;
             self.replan();
             self.generation = self.generation.wrapping_add(1)
         }
@@ -186,6 +201,7 @@ pub(crate) enum Table {
     Files,
     Requirements,
     Installed,
+    LockInstalled,
     Locked,
     Edges,
     Issues,
@@ -283,6 +299,14 @@ pub(crate) async fn dependency_page(
                 limit,
                 &n,
                 |r| format!("{} {} {}", r.name, r.module, r.status),
+                generation,
+            ),
+            Table::LockInstalled => rows(
+                a.map_or(&[][..], |x| &x.lock_installed),
+                offset,
+                limit,
+                &n,
+                |r| format!("{} {} {} {}", r.name, r.locator, r.status, r.source),
                 generation,
             ),
             Table::Locked => rows(

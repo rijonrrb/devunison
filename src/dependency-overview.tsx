@@ -4,11 +4,14 @@ import {
   packageOverview,
   statusLabel,
   nextAction,
+  verificationActions,
+  verificationCandidates,
   type EvidenceRow,
 } from "./dependency-overview-model";
 type Summary = {
   generation: number;
   root: string | null;
+  root_files: string[];
   frameworks: string[];
   truncated: boolean;
   requirements: number;
@@ -43,7 +46,74 @@ const tables = [
 ] as const;
 const show = (x: unknown) =>
   typeof x === "string" && x !== "." ? x : x === "." ? "Project root" : "—";
-export default function ProjectOverview({ summary }: { summary: Summary }) {
+
+function VerifyTools({
+  tool,
+  candidates,
+  files,
+  generation,
+  busy,
+  run,
+}: {
+  tool: unknown;
+  candidates: EvidenceRow[];
+  files: string[];
+  generation: number;
+  busy: boolean;
+  run: (command: string, args: Record<string, unknown>) => void;
+}) {
+  const choices = verificationCandidates(tool, candidates);
+  const [selected, setSelected] = useState("");
+  const path = choices.length === 1 ? String(choices[0]?.path ?? "") : selected;
+  const actions = verificationActions(String(tool), files);
+  if (!choices.length || !actions.length) return null;
+  return (
+    <div className="deps-actions">
+      {choices.length > 1 && (
+        <select
+          aria-label={"Select " + String(tool) + " executable"}
+          value={selected}
+          disabled={busy}
+          onChange={(e) => setSelected(e.target.value)}
+        >
+          <option value="">Choose executable</option>
+          {choices.map((c) => (
+            <option key={String(c.path)} value={String(c.path)}>
+              {String(c.path)}
+            </option>
+          ))}
+        </select>
+      )}
+      {actions.map((a) => (
+        <button
+          key={a.command + String(a.mode)}
+          className="secondary"
+          disabled={busy || !path || !choices.some((c) => c.path === path)}
+          onClick={() =>
+            run(
+              a.command,
+              a.mode
+                ? { generation, path, tool, mode: a.mode }
+                : { generation, path },
+            )
+          }
+        >
+          {a.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function ProjectOverview({
+  summary,
+  busy,
+  run,
+}: {
+  summary: Summary;
+  busy: boolean;
+  run: (command: string, args: Record<string, unknown>) => void;
+}) {
   const [data, setData] = useState<Data | null>(null),
     [error, setError] = useState(false);
   useEffect(() => {
@@ -156,6 +226,14 @@ export default function ProjectOverview({ summary }: { summary: Summary }) {
                 <td>
                   {statusLabel(r.status)}
                   <div className="muted">{show(r.explanation)}</div>
+                  <VerifyTools
+                    tool={r.tool}
+                    candidates={data.candidates}
+                    files={summary.root_files}
+                    generation={summary.generation}
+                    busy={busy}
+                    run={run}
+                  />
                 </td>
               </tr>
             ))}

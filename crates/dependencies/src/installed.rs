@@ -310,3 +310,182 @@ mod tests {
         assert!(metadata_fields("Name: x\nName: y\nVersion: 1").is_none());
     }
 }
+
+// Lockfile-vs-installed evidence is separate from direct manifest requirements.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LockInstalled {
+    pub source: String,
+    pub module: String,
+    pub name: String,
+    pub locator: String,
+    pub locked_version: String,
+    pub observed_version: Option<String>,
+    pub status: String,
+}
+pub(crate) fn inspect_lock(root: &Path, a: &Analysis) -> (Vec<LockInstalled>, bool) {
+    use sha2::{Digest, Sha256};
+    use std::time::{Duration, Instant};
+    let start = Instant::now();
+    let mut out = vec![];
+    let mut partial = false;
+    let mut bytes = 0u64;
+    for file in a.files.iter().filter(|f| {
+        f.status == "parsed"
+            && (f.path.ends_with("package-lock.json")
+                || f.path.ends_with("npm-shrinkwrap.json")
+                || f.path.ends_with("composer.lock"))
+    }) {
+        if out.len() >= 1500
+            || bytes >= 16 * 1024 * 1024
+            || start.elapsed() > Duration::from_secs(12)
+        {
+            partial = true;
+            break;
+        }
+        let path = root.join(&file.path);
+        let Some(module) = path.parent() else {
+            partial = true;
+            continue;
+        };
+        let Ok(data) = bounded_read(root, &path, 8 * 1024 * 1024) else {
+            partial = true;
+            continue;
+        };
+        bytes = bytes.saturating_add(data.len() as u64);
+        if file.sha256.as_deref() != Some(&format!("{:x}", Sha256::digest(&data))) {
+            partial = true;
+            continue;
+        }
+        let Some(v) = std::str::from_utf8(&data)
+            .ok()
+            .and_then(|s| crate::manifests::json(s.trim_start_matches('\u{feff}')).ok())
+        else {
+            partial = true;
+            continue;
+        };
+        let module_label = module
+            .strip_prefix(root)
+            .ok()
+            .filter(|p| !p.as_os_str().is_empty())
+            .map(|p| p.to_string_lossy().replace('\\', "/"))
+            .unwrap_or(".".into());
+        if file.path.ends_with("composer.lock") {
+            let installed = composer(root, module);
+            let dev: BTreeSet<_> = v["packages-dev"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|x| x["name"].as_str())
+                .collect();
+            for row in a.locked.iter().filter(|r| r.source == file.path) {
+                if out.len() >= 1500 || start.elapsed() > Duration::from_secs(12) {
+                    partial = true;
+                    break;
+                }
+                let observed = installed.get(&row.name).cloned().unwrap_or_default();
+                let status = if observed.len() > 1 {
+                    "ambiguous"
+                } else if observed.is_empty() {
+                    if dev.contains(row.name.as_str()) {
+                        "conditional_review"
+                    } else {
+                        "not_observed"
+                    }
+                } else if observed[0].trim_start_matches('v') == row.version.trim_start_matches('v')
+                {
+                    "lock_metadata_match"
+                } else {
+                    "lock_metadata_mismatch"
+                };
+                out.push(LockInstalled {
+                    source: file.path.clone(),
+                    module: module_label.clone(),
+                    name: row.name.clone(),
+                    locator: row.locator.clone(),
+                    locked_version: row.version.clone(),
+                    observed_version: if observed.len() == 1 {
+                        Some(observed[0].clone())
+                    } else {
+                        None
+                    },
+                    status: status.into(),
+                });
+            }
+            continue;
+        }
+        let Some(packages) = v["packages"].as_object() else {
+            partial = true;
+            continue;
+        };
+        for (key, value) in packages {
+            if key.is_empty() {
+                continue;
+            }
+            if out.len() >= 1500
+                || bytes >= 16 * 1024 * 1024
+                || start.elapsed() > Duration::from_secs(12)
+            {
+                partial = true;
+                break;
+            }
+            let Some(rest) = key.strip_prefix("node_modules/") else {
+                partial = true;
+                continue;
+            };
+            let parts: Vec<_> = rest.split("/node_modules/").collect();
+            if key.len() > 512 || parts.len() > 32 || parts.iter().any(|s| !npm_name(s)) {
+                partial = true;
+                continue;
+            }
+            let name = parts.last().copied().unwrap_or("");
+            if value["link"] == true {
+                partial = true;
+                continue;
+            }
+            let Some(locked) = value["version"].as_str().and_then(ver) else {
+                partial = true;
+                continue;
+            };
+            let observed = if value["link"] == true {
+                None
+            } else {
+                let p = module.join(key).join("package.json");
+                bounded_read(root, &p, 128 * 1024).ok().and_then(|b| {
+                    bytes = bytes.saturating_add(b.len() as u64);
+                    let v = crate::manifests::json(std::str::from_utf8(&b).ok()?).ok()?;
+                    if v["name"].as_str() != Some(name) {
+                        return None;
+                    }
+                    ver(v["version"].as_str()?)
+                })
+            };
+            let status = if value["link"] == true {
+                "unsupported_reference"
+            } else if value["optional"] == true
+                || value.get("os").is_some()
+                || value.get("cpu").is_some()
+                || value.get("libc").is_some()
+            {
+                "conditional_review"
+            } else if let Some(o) = &observed {
+                if o == &locked {
+                    "lock_metadata_match"
+                } else {
+                    "lock_metadata_mismatch"
+                }
+            } else {
+                "not_observed"
+            };
+            out.push(LockInstalled {
+                source: file.path.clone(),
+                module: module_label.clone(),
+                name: name.into(),
+                locator: key.clone(),
+                locked_version: locked,
+                observed_version: observed,
+                status: status.into(),
+            });
+        }
+    }
+    (out, partial)
+}

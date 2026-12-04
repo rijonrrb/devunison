@@ -5,6 +5,7 @@ import { readableError } from "./ui-model";
 type Summary = {
   generation: number;
   root: string | null;
+  root_files: string[];
   frameworks: string[];
   inventory_ready: boolean;
   native_architecture: string | null;
@@ -14,6 +15,8 @@ type Summary = {
   analysis_ms: number | null;
   candidates: number;
   installed: number;
+  lock_installed: number;
+  lock_installed_partial: boolean;
   probes: {
     tool: string;
     path: string;
@@ -60,6 +63,7 @@ type Table =
   | "candidates"
   | "files"
   | "installed"
+  | "lock_installed"
   | "requirements"
   | "locked"
   | "edges"
@@ -112,6 +116,7 @@ const headings: Record<Table, string> = {
   files: "Inspected files",
   requirements: "Declared requirements",
   installed: "Installed package evidence",
+  lock_installed: "Locked vs installed metadata",
   locked: "Locked package inventory",
   edges: "Lock dependency edges",
   issues: "Review and conflicts",
@@ -149,6 +154,14 @@ const columns: Record<Table, [string, string][]> = {
     ["version", "Observed"],
     ["status", "Evidence status"],
     ["evidence", "Source"],
+  ],
+  lock_installed: [
+    ["source", "Lockfile"],
+    ["name", "Package"],
+    ["locator", "Location / entry"],
+    ["locked_version", "Locked"],
+    ["observed_version", "Observed"],
+    ["status", "Evidence"],
   ],
   locked: [
     ["module", "Module"],
@@ -299,6 +312,7 @@ function Paged({
           "files",
           "requirements",
           "installed",
+          "lock_installed",
           "locked",
           "edges",
           "issues",
@@ -368,6 +382,16 @@ function Paged({
           Edges reflect declared lock references. Exact lock identities and
           unique candidates are not proof of an effective runtime resolution;
           ambiguous versions remain unresolved.
+        </p>
+      )}
+      {table === "lock_installed" && (
+        <p className="muted">
+          npm and Composer transitive lock metadata only. No package code or
+          payload checked.{" "}
+          {summary.lock_installed_partial
+            ? "Some entries were outside scan limits or unsupported."
+            : ""}{" "}
+          A missing optional dependency is not an installation failure.
         </p>
       )}
       {table === "locked" && (
@@ -465,6 +489,35 @@ function Paged({
                             }
                           >
                             Verify configured PHP
+                          </button>
+                        )}
+                        {tool === "php" &&
+                          summary.root_files.includes("composer.lock") && (
+                            <button
+                              className="secondary"
+                              disabled={working}
+                              onClick={() =>
+                                run("dependency_validate_composer", {
+                                  generation: summary.generation,
+                                  path,
+                                })
+                              }
+                            >
+                              Validate Composer lock
+                            </button>
+                          )}
+                        {tool === "python" && summary.root && (
+                          <button
+                            className="secondary"
+                            disabled={working}
+                            onClick={() =>
+                              run("dependency_validate_python", {
+                                generation: summary.generation,
+                                path,
+                              })
+                            }
+                          >
+                            Check .venv package metadata
                           </button>
                         )}
                         {tool === "node" && summary.root && (
@@ -962,6 +1015,7 @@ export default function Dependencies({
                   ["Manifest files", summary.files],
                   ["Requirements", summary.requirements],
                   ["Installed evidence", summary.installed],
+                  ["Locked vs installed", summary.lock_installed],
                   ["Locked records", summary.locked],
                   ["Edges", summary.edges],
                   ["Review items", summary.issues],
@@ -1002,7 +1056,12 @@ export default function Dependencies({
         )}
       </section>
       {summary?.root && (
-        <ProjectOverview key={summary.generation} summary={summary} />
+        <ProjectOverview
+          key={summary.generation}
+          summary={summary}
+          busy={busy}
+          run={(command, args) => void load(command, args)}
+        />
       )}
       {summary && summary.probes.length > 0 && (
         <section className="panel deps-panel">
@@ -1076,18 +1135,34 @@ export default function Dependencies({
           </p>
           <details>
             <summary>Snapshot fingerprints</summary>
+            {summary.resolution.manager_sha256 && (
+              <p>
+                Manager: <code>{summary.resolution.manager_sha256}</code>
+              </p>
+            )}
+            {summary.resolution.metadata_sha256 && (
+              <p>
+                Metadata ({summary.resolution.metadata_count ?? 0}{" "}
+                distributions):{" "}
+                <code>{summary.resolution.metadata_sha256}</code>
+              </p>
+            )}
             {summary.resolution.workspace_sha256 && (
               <p>
                 Workspace aggregate:{" "}
                 <code>{summary.resolution.workspace_sha256}</code>
               </p>
             )}
-            <p>
-              Manifest: <code>{summary.resolution.manifest_sha256}</code>
-            </p>
-            <p>
-              Lock: <code>{summary.resolution.lock_sha256}</code>
-            </p>
+            {summary.resolution.manifest_sha256 && (
+              <p>
+                Manifest: <code>{summary.resolution.manifest_sha256}</code>
+              </p>
+            )}
+            {summary.resolution.lock_sha256 && (
+              <p>
+                Lock: <code>{summary.resolution.lock_sha256}</code>
+              </p>
+            )}
             <p>
               Runtime: <code>{summary.resolution.runtime_sha256}</code>
             </p>

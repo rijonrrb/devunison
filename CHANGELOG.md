@@ -24,3 +24,5 @@
 - Add daily SQLite metadata discovery, supplemental source mapping, confidence and freshness labels, desktop opt-in worker, website daily export, offline and duplicate-check handling.
 
 - Add exact Cargo, NuGet and pnpm v9 lock identity edges and scoped native pnpm v10 frozen lock validation.
+
+- Improve Windows local project scan performance, show runtime/native verification actions in the overview, add separate nested npm and Composer lock-vs-installed metadata checks.

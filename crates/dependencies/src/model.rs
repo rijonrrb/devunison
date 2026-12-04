@@ -78,6 +78,10 @@ pub struct Analysis {
     pub artisan_modules: Vec<String>,
     pub files: Vec<Manifest>,
     pub installed: Vec<crate::installed::InstalledCheck>,
+    #[serde(default)]
+    pub lock_installed: Vec<crate::installed::LockInstalled>,
+    #[serde(default)]
+    pub lock_installed_partial: bool,
     pub requirements: Vec<Requirement>,
     pub locked: Vec<Locked>,
     pub lock_roots: Vec<String>,

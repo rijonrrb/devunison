@@ -7,7 +7,7 @@ pub use composer_native::{ComposerPhar, ComposerSnapshot};
 mod fs;
 mod installed;
 mod inventory;
-pub use installed::InstalledCheck;
+pub use installed::{InstalledCheck, LockInstalled};
 mod lock_graph;
 mod manifests;
 mod model;

@@ -681,3 +681,50 @@ snapshots:
         && e.status == "unsupported_reference"
         && e.candidate.is_none()));
 }
+
+#[test]
+fn local_transitive_lock_evidence_preserves_nested_paths_and_optional_scope() {
+    let f = Fixture::new();
+    f.write("package.json", r#"{"dependencies":{"a":"1.0.0"}}"#);
+    f.write("package-lock.json",r#"{"lockfileVersion":3,"packages":{"":{},"node_modules/a":{"version":"1.0.0","dependencies":{"b":"2.0.0"}},"node_modules/b":{"version":"1.0.0"},"node_modules/a/node_modules/b":{"version":"2.0.0"},"node_modules/optional":{"version":"1.0.0","optional":true}}}"#);
+    f.write(
+        "node_modules/a/package.json",
+        r#"{"name":"a","version":"1.0.0"}"#,
+    );
+    f.write(
+        "node_modules/b/package.json",
+        r#"{"name":"b","version":"1.0.0"}"#,
+    );
+    f.write(
+        "node_modules/a/node_modules/b/package.json",
+        r#"{"name":"b","version":"3.0.0"}"#,
+    );
+    f.write("composer.lock",r#"{"packages":[{"name":"vendor/a","version":"v1.0.0","require":{"vendor/b":"^1"}},{"name":"vendor/b","version":"v1.0.0"}]}"#);
+    f.write(
+        "vendor/composer/installed.json",
+        r#"{"packages":[{"name":"vendor/a","version":"1.0.0"}]}"#,
+    );
+    let a = f.scan();
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.locator == "node_modules/a/node_modules/b"
+            && r.status == "lock_metadata_mismatch"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.locator == "node_modules/b" && r.status == "lock_metadata_match"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "optional" && r.status == "conditional_review"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "vendor/a" && r.status == "lock_metadata_match"));
+    assert!(a
+        .lock_installed
+        .iter()
+        .any(|r| r.name == "vendor/b" && r.status == "not_observed"));
+    assert!(!a.lock_installed_partial);
+}

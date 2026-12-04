@@ -4,6 +4,8 @@ import {
   packageOverview,
   statusLabel,
   nextAction,
+  verificationActions,
+  verificationCandidates,
 } from "../../src/dependency-overview-model.ts";
 test("same package status respects module, ecosystem and required version", () => {
   const req = {
@@ -41,4 +43,36 @@ test("blockers and incomplete scans cannot imply readiness", () => {
   );
   assert.match(nextAction([], [], [], true), /Verify/);
   assert.equal(statusLabel("not_observed"), "Not found in scan");
+});
+
+test("local verification commands match the selected ecosystem and root lock", () => {
+  assert.deepEqual(
+    verificationActions("node", ["package.json", "pnpm-lock.yaml"]).map(
+      (x) => x.command,
+    ),
+    ["dependency_probe_candidate", "dependency_validate_pnpm"],
+  );
+  assert.ok(
+    verificationActions("php", ["composer.json", "composer.lock"]).some(
+      (x) => x.command === "dependency_validate_composer",
+    ),
+  );
+  assert.ok(
+    verificationActions("python", ["pyproject.toml"]).some(
+      (x) => x.command === "dependency_validate_python",
+    ),
+  );
+  assert.equal(
+    verificationActions("node", ["child/package-lock.json"]).length,
+    1,
+  );
+  assert.equal(verificationActions("npm", ["package.json"]).length, 0);
+  assert.equal(
+    verificationCandidates("node", [
+      { tool: "node", path: "C:/node.exe", wrapper: false },
+      { tool: "node", path: "C:/node.cmd", wrapper: true },
+      { tool: "php", path: "C:/php.exe", wrapper: false },
+    ]).length,
+    1,
+  );
 });

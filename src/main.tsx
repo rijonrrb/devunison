@@ -303,7 +303,9 @@ function App() {
         invalid_target_denied = false,
         invalid_probe_denied = false,
         invalid_resolver_denied = false,
-        installed_evidence_loaded = false;
+        installed_evidence_loaded = false,
+        lock_metadata_loaded = false,
+        invalid_native_adapters_denied = false;
       try {
         const d = await invoke<{
           generation: number;
@@ -360,6 +362,34 @@ function App() {
         );
         installed_evidence_loaded =
           installed.total > 0 && installed.rows.length > 0;
+        const lp = await invoke<{ total: number; rows: { status: string }[] }>(
+          "dependency_page",
+          {
+            table: "lock_installed",
+            generation: d.generation,
+            offset: 0,
+            limit: 10,
+            search: "",
+          },
+        );
+        lock_metadata_loaded =
+          lp.total === 2 && lp.rows.every((r) => r.status === "not_observed");
+        let denied = 0;
+        for (const cmd of [
+          "dependency_validate_composer",
+          "dependency_validate_python",
+          "dependency_validate_pnpm",
+        ]) {
+          try {
+            await invoke(cmd, {
+              generation: d.generation,
+              path: "invalid.exe",
+            });
+          } catch {
+            denied++;
+          }
+        }
+        invalid_native_adapters_denied = denied === 3;
         try {
           await invoke("dependency_probe_candidate", {
             generation: d.generation,
@@ -427,6 +457,8 @@ function App() {
           invalid_probe_denied,
           invalid_resolver_denied,
           installed_evidence_loaded,
+          lock_metadata_loaded,
+          invalid_native_adapters_denied,
         },
       }).catch((e) => setError(readableError(e)));
     })();
